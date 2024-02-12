@@ -1,0 +1,7 @@
+Start command: "ng serve"
+
+Git Flow:
+1. git pull
+2. git change +
+3. git commit
+4. git push
