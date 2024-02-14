@@ -2,7 +2,7 @@ export const json = {
     "logoPosition": "right",
     "pages": [
         {
-            "name": "page1",
+            "name": "page1",  
             "elements": [
                 {
                     "type": "text",
@@ -86,8 +86,9 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_34",
-                    "title": "Je gaf net aan dat (4) de grootste afstand was, en (3) de tweede grootste. Hoeveel kleiner is afstand (3) dan afstand (4)?",
-                    "inputType": "number"
+                    "title": "Je gaf net aan dat (4) de grootste afstand was, en (3) de tweede grootste. Hoeveel keer kleiner is afstand (3) dan afstand (4)?",
+                    "inputType": "number",
+                    "isRequired": true
                 }
             ]
         },
@@ -99,23 +100,25 @@ export const json = {
                     "name": "Akkoord_afstanden_34",
                     "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true
                 },
                 {
                     "type": "html",
-                    "name": "question5",     //Dit is de visualisatie met lijnstuk
-                    "html": "<script>\n  // Function to update the visualization based on the entered fraction\n  function updateVisualization() {\n    // Get the entered fraction from the previous question\n    var enteredFraction = parseFloat(survey.data[\"question1\"]);\n\n    // Check if the enteredFraction is a valid number\n    if (!isNaN(enteredFraction)) {\n      // Create a horizontal line with endmarks and the entered fraction position\n      var visualizationHTML = `\n        <svg height=\"50\" width=\"100%\">\n          <line x1=\"0%\" y1=\"50%\" x2=\"100%\" y2=\"50%\" stroke=\"black\" stroke-width=\"2\" />\n          <circle cx=\"${enteredFraction * 100}%\" cy=\"50%\" r=\"5\" fill=\"black\" />\n          <text x=\"${enteredFraction * 100}%\" y=\"40%\" font-size=\"12\" text-anchor=\"middle\">Fraction</text>\n          <text x=\"0%\" y=\"40%\" font-size=\"12\" text-anchor=\"start\">A</text>\n          <text x=\"100%\" y=\"40%\" font-size=\"12\" text-anchor=\"end\">B</text>\n        </svg>\n      `;\n\n      // Display the visualization in the HTML question\n      document.getElementById(\"visualization-container\").innerHTML = visualizationHTML;\n    }\n  }\n\n  // Call the updateVisualization function when the page loads\n  document.addEventListener(\"DOMContentLoaded\", updateVisualization);\n\n  // Call the updateVisualization function when the value of question1 changes\n  survey\n    .onValueChanged.add(function (sender, options) {\n      if (options.name === \"question1\") {\n        updateVisualization();\n      }\n    });\n</script>\n\n<!-- Container to display the visualization -->\n<div id=\"visualization-container\"></div>"
+                    "name": "vis_afstanden_34",     //Dit is de visualisatie met lijnstuk. 
+                    "html": "..."
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34",
                     "visibleIf": "{Akkoord_afstanden_34} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
+                    "endText": "Heel zeker",
+                    "isRequired": true
                 }
             ]
          
@@ -128,33 +131,36 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_34bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel kleiner is de afstand (3) dan (4)?",
+                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (3) dan (4)?",
                     "inputType": "number"
                 },
-                
-            ]
-        },
-        {
-            "name": "page6",
-            "visibleIf": "{Akkoord_afstanden_34} = false",
-            "elements": [
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_34bis",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
+                    "visibleIf": "{Afstanden_34bis} notempty",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Akkoord_afstanden_34bis}"
+                        }
+                    ]
                 },
                 {
                     "type": "html",
-                    "name": "question5",     //Dit is de visualisatie met lijnstuk
-                    "html": "<script>\n  // Function to update the visualization based on the entered fraction\n  function updateVisualization() {\n    // Get the entered fraction from the previous question\n    var enteredFraction = parseFloat(survey.data[\"question1\"]);\n\n    // Check if the enteredFraction is a valid number\n    if (!isNaN(enteredFraction)) {\n      // Create a horizontal line with endmarks and the entered fraction position\n      var visualizationHTML = `\n        <svg height=\"50\" width=\"100%\">\n          <line x1=\"0%\" y1=\"50%\" x2=\"100%\" y2=\"50%\" stroke=\"black\" stroke-width=\"2\" />\n          <circle cx=\"${enteredFraction * 100}%\" cy=\"50%\" r=\"5\" fill=\"black\" />\n          <text x=\"${enteredFraction * 100}%\" y=\"40%\" font-size=\"12\" text-anchor=\"middle\">Fraction</text>\n          <text x=\"0%\" y=\"40%\" font-size=\"12\" text-anchor=\"start\">A</text>\n          <text x=\"100%\" y=\"40%\" font-size=\"12\" text-anchor=\"end\">B</text>\n        </svg>\n      `;\n\n      // Display the visualization in the HTML question\n      document.getElementById(\"visualization-container\").innerHTML = visualizationHTML;\n    }\n  }\n\n  // Call the updateVisualization function when the page loads\n  document.addEventListener(\"DOMContentLoaded\", updateVisualization);\n\n  // Call the updateVisualization function when the value of question1 changes\n  survey\n    .onValueChanged.add(function (sender, options) {\n      if (options.name === \"question1\") {\n        updateVisualization();\n      }\n    });\n</script>\n\n<!-- Container to display the visualization -->\n<div id=\"visualization-container\"></div>"
+                    "name": "vis_afstanden_34bis",     //Dit is de hernieuwde visualisatie met lijnstuk. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
+                    "html": "...",
+                    "visibleIf": "{Afstanden_34bis} notempty",
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34bis",
                     "visibleIf": "{Akkoord_afstanden_34bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -166,18 +172,18 @@ export const json = {
         },
         //DISTANCES 2 VERSUS 3 (1)
         {
-            "name": "page7",
+            "name": "page6",
             "elements": [
                 {
                     "type": "text",
                     "name": "Afstanden_23",
-                    "title": "Je gaf daarnet ook aan dat de afstand (2) nog kleiner is dan (3). Hoeveel kleiner is afstand (2) dan afstand (3)?",
+                    "title": "Je gaf daarnet ook aan dat de afstand (2) nog kleiner is dan (3). Hoeveel keer kleiner is afstand (2) dan afstand (3)?",
                     "inputType": "number"
                 }
             ]
         },
         {
-            "name": "page8",
+            "name": "page7",
             "elements": [
                 {
                     "type": "boolean",
@@ -188,14 +194,14 @@ export const json = {
                 },
                 {
                     "type": "html",
-                    "name": "question5",     //Dit is de visualisatie met lijnstuk
-                    "html": "<script>\n  // Function to update the visualization based on the entered fraction\n  function updateVisualization() {\n    // Get the entered fraction from the previous question\n    var enteredFraction = parseFloat(survey.data[\"question1\"]);\n\n    // Check if the enteredFraction is a valid number\n    if (!isNaN(enteredFraction)) {\n      // Create a horizontal line with endmarks and the entered fraction position\n      var visualizationHTML = `\n        <svg height=\"50\" width=\"100%\">\n          <line x1=\"0%\" y1=\"50%\" x2=\"100%\" y2=\"50%\" stroke=\"black\" stroke-width=\"2\" />\n          <circle cx=\"${enteredFraction * 100}%\" cy=\"50%\" r=\"5\" fill=\"black\" />\n          <text x=\"${enteredFraction * 100}%\" y=\"40%\" font-size=\"12\" text-anchor=\"middle\">Fraction</text>\n          <text x=\"0%\" y=\"40%\" font-size=\"12\" text-anchor=\"start\">A</text>\n          <text x=\"100%\" y=\"40%\" font-size=\"12\" text-anchor=\"end\">B</text>\n        </svg>\n      `;\n\n      // Display the visualization in the HTML question\n      document.getElementById(\"visualization-container\").innerHTML = visualizationHTML;\n    }\n  }\n\n  // Call the updateVisualization function when the page loads\n  document.addEventListener(\"DOMContentLoaded\", updateVisualization);\n\n  // Call the updateVisualization function when the value of question1 changes\n  survey\n    .onValueChanged.add(function (sender, options) {\n      if (options.name === \"question1\") {\n        updateVisualization();\n      }\n    });\n</script>\n\n<!-- Container to display the visualization -->\n<div id=\"visualization-container\"></div>"
+                    "name": "vis_afstanden_23",     //Dit is de visualisatie met lijnstuk
+                    "html": "..."
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23",
                     "visibleIf": "{Akkoord_afstanden_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -207,39 +213,42 @@ export const json = {
         },
         //DISTANCES 2 VERSUS 3 (2)
         {
-            "name": "page9",
+            "name": "page8",
             "visibleIf": "{Akkoord_afstanden_23} = false",   //nieuwe kans om fractie in te geven
             "elements": [
                 {
                     "type": "text",
                     "name": "Afstanden_23bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel kleiner is de afstand (2) dan (3)?",
+                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (2) dan (3)?",
                     "inputType": "number"
                 },
-                
-            ]
-        },
-        {
-            "name": "page10",
-            "visibleIf": "{Akkoord_afstanden_23} = false",
-            "elements": [
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_23bis",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
+                    "visibleIf": "{Afstanden_23bis} notempty",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.", //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Akkoord_afstanden_23bis}"
+                        }
+                    ]
                 },
                 {
                     "type": "html",
-                    "name": "question5",     //Dit is de visualisatie met lijnstuk
-                    "html": "<script>\n  // Function to update the visualization based on the entered fraction\n  function updateVisualization() {\n    // Get the entered fraction from the previous question\n    var enteredFraction = parseFloat(survey.data[\"question1\"]);\n\n    // Check if the enteredFraction is a valid number\n    if (!isNaN(enteredFraction)) {\n      // Create a horizontal line with endmarks and the entered fraction position\n      var visualizationHTML = `\n        <svg height=\"50\" width=\"100%\">\n          <line x1=\"0%\" y1=\"50%\" x2=\"100%\" y2=\"50%\" stroke=\"black\" stroke-width=\"2\" />\n          <circle cx=\"${enteredFraction * 100}%\" cy=\"50%\" r=\"5\" fill=\"black\" />\n          <text x=\"${enteredFraction * 100}%\" y=\"40%\" font-size=\"12\" text-anchor=\"middle\">Fraction</text>\n          <text x=\"0%\" y=\"40%\" font-size=\"12\" text-anchor=\"start\">A</text>\n          <text x=\"100%\" y=\"40%\" font-size=\"12\" text-anchor=\"end\">B</text>\n        </svg>\n      `;\n\n      // Display the visualization in the HTML question\n      document.getElementById(\"visualization-container\").innerHTML = visualizationHTML;\n    }\n  }\n\n  // Call the updateVisualization function when the page loads\n  document.addEventListener(\"DOMContentLoaded\", updateVisualization);\n\n  // Call the updateVisualization function when the value of question1 changes\n  survey\n    .onValueChanged.add(function (sender, options) {\n      if (options.name === \"question1\") {\n        updateVisualization();\n      }\n    });\n</script>\n\n<!-- Container to display the visualization -->\n<div id=\"visualization-container\"></div>"
+                    "name": "vis_afstanden_23bis",     //Dit is de hernieuwde visualisatie met lijnstuk. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
+                    "html": "...",
+                    "visibleIf": "{Afstanden_23bis} notempty",
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23bis",
                     "visibleIf": "{Akkoord_afstanden_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",    //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -251,18 +260,18 @@ export const json = {
         },
         //DISTANCES 1 VERSUS 2 (1)
         {
-            "name": "page11",
+            "name": "page9",
             "elements": [
                 {
                     "type": "text",
                     "name": "Afstanden_12",
-                    "title": "Je gaf daarnet ook aan dat de afstand (1) nog kleiner is dan (2). Hoeveel kleiner is afstand (1) dan afstand (2)?",
+                    "title": "Je gaf daarnet ook aan dat de afstand (1) nog kleiner is dan (2). Hoeveel keer kleiner is afstand (1) dan afstand (2)?",
                     "inputType": "number"
                 }
             ]
         },
         {
-            "name": "page12",
+            "name": "page10",
             "elements": [
                 {
                     "type": "boolean",
@@ -273,8 +282,8 @@ export const json = {
                 },
                 {
                     "type": "html",
-                    "name": "question5",     //Dit is de visualisatie met lijnstuk
-                    "html": "<script>\n  // Function to update the visualization based on the entered fraction\n  function updateVisualization() {\n    // Get the entered fraction from the previous question\n    var enteredFraction = parseFloat(survey.data[\"question1\"]);\n\n    // Check if the enteredFraction is a valid number\n    if (!isNaN(enteredFraction)) {\n      // Create a horizontal line with endmarks and the entered fraction position\n      var visualizationHTML = `\n        <svg height=\"50\" width=\"100%\">\n          <line x1=\"0%\" y1=\"50%\" x2=\"100%\" y2=\"50%\" stroke=\"black\" stroke-width=\"2\" />\n          <circle cx=\"${enteredFraction * 100}%\" cy=\"50%\" r=\"5\" fill=\"black\" />\n          <text x=\"${enteredFraction * 100}%\" y=\"40%\" font-size=\"12\" text-anchor=\"middle\">Fraction</text>\n          <text x=\"0%\" y=\"40%\" font-size=\"12\" text-anchor=\"start\">A</text>\n          <text x=\"100%\" y=\"40%\" font-size=\"12\" text-anchor=\"end\">B</text>\n        </svg>\n      `;\n\n      // Display the visualization in the HTML question\n      document.getElementById(\"visualization-container\").innerHTML = visualizationHTML;\n    }\n  }\n\n  // Call the updateVisualization function when the page loads\n  document.addEventListener(\"DOMContentLoaded\", updateVisualization);\n\n  // Call the updateVisualization function when the value of question1 changes\n  survey\n    .onValueChanged.add(function (sender, options) {\n      if (options.name === \"question1\") {\n        updateVisualization();\n      }\n    });\n</script>\n\n<!-- Container to display the visualization -->\n<div id=\"visualization-container\"></div>"
+                    "name": "vis_afstanden_12",     //Dit is de visualisatie met lijnstuk
+                    "html": "..."
                 },
                 {
                     "type": "text",
@@ -292,33 +301,36 @@ export const json = {
         },
         //DISTANCES 1 VERSUS 2 (2)
         {
-            "name": "page13",
+            "name": "page11",
             "visibleIf": "{Akkoord_afstanden_12} = false",   //nieuwe kans om fractie in te geven
             "elements": [
                 {
                     "type": "text",
                     "name": "Afstanden_12bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel kleiner is de afstand (1) dan (2)?",
+                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (1) dan (2)?",
                     "inputType": "number"
                 },
-                
-            ]
-        },
-        {
-            "name": "page14",
-            "visibleIf": "{Akkoord_afstanden_12} = false",
-            "elements": [
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_12bis",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
+                    "visibleIf": "{Afstanden_12bis} notempty",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",    //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Akkoord_afstanden_12bis}"
+                        }
+                    ]
                 },
                 {
                     "type": "html",
-                    "name": "question5",     //Dit is de visualisatie met lijnstuk
-                    "html": "<script>\n  // Function to update the visualization based on the entered fraction\n  function updateVisualization() {\n    // Get the entered fraction from the previous question\n    var enteredFraction = parseFloat(survey.data[\"question1\"]);\n\n    // Check if the enteredFraction is a valid number\n    if (!isNaN(enteredFraction)) {\n      // Create a horizontal line with endmarks and the entered fraction position\n      var visualizationHTML = `\n        <svg height=\"50\" width=\"100%\">\n          <line x1=\"0%\" y1=\"50%\" x2=\"100%\" y2=\"50%\" stroke=\"black\" stroke-width=\"2\" />\n          <circle cx=\"${enteredFraction * 100}%\" cy=\"50%\" r=\"5\" fill=\"black\" />\n          <text x=\"${enteredFraction * 100}%\" y=\"40%\" font-size=\"12\" text-anchor=\"middle\">Fraction</text>\n          <text x=\"0%\" y=\"40%\" font-size=\"12\" text-anchor=\"start\">A</text>\n          <text x=\"100%\" y=\"40%\" font-size=\"12\" text-anchor=\"end\">B</text>\n        </svg>\n      `;\n\n      // Display the visualization in the HTML question\n      document.getElementById(\"visualization-container\").innerHTML = visualizationHTML;\n    }\n  }\n\n  // Call the updateVisualization function when the page loads\n  document.addEventListener(\"DOMContentLoaded\", updateVisualization);\n\n  // Call the updateVisualization function when the value of question1 changes\n  survey\n    .onValueChanged.add(function (sender, options) {\n      if (options.name === \"question1\") {\n        updateVisualization();\n      }\n    });\n</script>\n\n<!-- Container to display the visualization -->\n<div id=\"visualization-container\"></div>"
+                    "name": "vis_afstanden_12bis",     //Dit is de hernieuwde visualisatie met lijnstuk. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
+                    "html": "...",
+                    "visibleIf": "{Afstanden_12bis} notempty"
                 },
                 {
                     "type": "text",
@@ -336,31 +348,180 @@ export const json = {
         },
         //SIZES 2 VERSUS 3 (1)
         {
-            "name": "page9",
+            "name": "page12",
             "elements": [
                 {
                     "type": "text",
-                    "name": "question14",
-                    "title": "Hoeveel kleiner is de straal van A dan de straal van B?"
-                },
+                    "name": "Groottes_23",
+                    "title": "Je gaf daarnet aan dat de straal van (2) kleiner is dan die van (3). Hoeveel keer kleiner is de straal van (2) dan de straal van (3)?",
+                    "inputType": "number"
+                }
+            ]
+        },
+        {
+            "name": "page13",
+            "elements": [
                 {
                     "type": "boolean",
-                    "name": "question15",
-                    "title": "Still agree with visualization?"
+                    "name": "Akkoord_groottes_23",
+                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
+                    "labelTrue": "Ja",
+                    "labelFalse": "Nee"
                 },
                 {
                     "type": "html",
-                    "name": "question16",
-                    "html": "<script>\n  // Function to update the visualization based on the entered fraction\n  function updateVisualization() {\n    // Get the entered fraction from the previous question\n    var enteredFraction = parseFloat(survey.data[\"question1\"]);\n\n    // Check if the enteredFraction is a valid number\n    if (!isNaN(enteredFraction)) {\n      // Create a horizontal line with endmarks and the entered fraction position\n      var visualizationHTML = `\n        <svg height=\"50\" width=\"100%\">\n          <line x1=\"0%\" y1=\"50%\" x2=\"100%\" y2=\"50%\" stroke=\"black\" stroke-width=\"2\" />\n          <circle cx=\"${enteredFraction * 100}%\" cy=\"50%\" r=\"5\" fill=\"black\" />\n          <text x=\"${enteredFraction * 100}%\" y=\"40%\" font-size=\"12\" text-anchor=\"middle\">Fraction</text>\n          <text x=\"0%\" y=\"40%\" font-size=\"12\" text-anchor=\"start\">A</text>\n          <text x=\"100%\" y=\"40%\" font-size=\"12\" text-anchor=\"end\">B</text>\n        </svg>\n      `;\n\n      // Display the visualization in the HTML question\n      document.getElementById(\"visualization-container\").innerHTML = visualizationHTML;\n    }\n  }\n\n  // Call the updateVisualization function when the page loads\n  document.addEventListener(\"DOMContentLoaded\", updateVisualization);\n\n  // Call the updateVisualization function when the value of question1 changes\n  survey\n    .onValueChanged.add(function (sender, options) {\n      if (options.name === \"question1\") {\n        updateVisualization();\n      }\n    });\n</script>\n\n<!-- Container to display the visualization -->\n<div id=\"visualization-container\"></div>"
+                    "name": "vis_groottes_23",     //Dit is de visualisatie met bollen
+                    "html": "..."
                 },
                 {
                     "type": "text",
-                    "name": "question17",
-                    "title": "How sure?",
-                    "inputType": "range"
+                    "name": "Zekerheid_groottes_23",
+                    "visibleIf": "{Akkoord_groottes_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+         
+        },
+        //SIZES 2 VERSUS 3 (2)
+        {
+            "name": "page14",
+            "visibleIf": "{Akkoord_groottes_23} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "text",
+                    "name": "Groottes_23bis",
+                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de straal van (2) dan die van (3)?",
+                    "inputType": "number"
+                },
+                {
+                    "type": "boolean",
+                    "name": "Akkoord_groottes_23bis",
+                    "visibleIf": "{Groottes_23bis} notempty",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
+                    "labelTrue": "Ja",
+                    "labelFalse": "Nee",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Akkoord_groottes_23bis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "html",
+                    "name": "vis_groottes_23bis",     //Dit is de hernieuwde visualisatie met bollen. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
+                    "html": "...",
+                    "visibleIf": "{Groottes_23bis} notempty",
+                },
+                {
+                    "type": "text",
+                    "name": "Zekerheid_groottes_23bis",
+                    "visibleIf": "{Akkoord_groottes_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+         
+        },
+        //SIZES 1 VERSUS 2 (1)
+        {
+            "name": "page15",
+            "elements": [
+                {
+                    "type": "text",
+                    "name": "Groottes_12",
+                    "title": "Je gaf daarnet aan dat de straal van (1) kleiner is dan die van (2). Hoeveel keer kleiner is de straal van (1) dan de straal van (2)?",
+                    "inputType": "number"
+                }
+            ]
+        },
+        {
+            "name": "page16",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Akkoord_groottes_12",
+                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
+                    "labelTrue": "Ja",
+                    "labelFalse": "Nee"
+                },
+                {
+                    "type": "html",
+                    "name": "vis_groottes_12",     //Dit is de visualisatie met bollen
+                    "html": "..."
+                },
+                {
+                    "type": "text",
+                    "name": "Zekerheid_groottes_12",
+                    "visibleIf": "{Akkoord_groottes_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+         
+        },
+        //SIZES 2 VERSUS 3 (2)
+        {
+            "name": "page17",
+            "visibleIf": "{Akkoord_groottes_12} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "text",
+                    "name": "Groottes_12bis",
+                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel kleiner is de straal van (1) dan die van (2)?",
+                    "inputType": "number"
+                },
+                {
+                    "type": "boolean",
+                    "name": "Akkoord_groottes_12bis",
+                    "visibleIf": "{Groottes_12bis} notempty",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
+                    "labelTrue": "Ja",
+                    "labelFalse": "Nee",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Akkoord_groottes_12bis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "html",
+                    "name": "vis_groottes_12bis",     //Dit is de hernieuwde visualisatie met bollen. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
+                    "html": "...",
+                    "visibleIf": "{Groottes_12bis} notempty"
+                },
+                {
+                    "type": "text",
+                    "name": "Zekerheid_groottes_12bis",
+                    "visibleIf": "{Akkoord_groottes_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
                 }
             ]
         }
+         
     ],
     "allowResizeComment": false
 }
