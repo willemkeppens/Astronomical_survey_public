@@ -8,14 +8,14 @@ export const json = {
                     "type": "text",
                     "name": "Naam",
                     "title": "Naam:",
-                    "isRequired": true
+                    // "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Leeftijd",
                     "title": "Leeftijd:",
                     "inputType": "number",
-                    "isRequired": true
+                    // "isRequired": true
 
                 },
                 {
@@ -29,19 +29,19 @@ export const json = {
                         "Zeg ik liever niet",
                     ],
                     "otherText": "F",
-                    "isRequired": true
+                    // "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "School",
                     "title": "School:",
-                    "isRequired": true
+                    // "isRequired": true
                 },
                 {
                     "type": "comment",
                     "name": "Astronomie",
                     "title": "Astronomie geleerd op school? Wat en wanneer?",
-                    "isRequired": true
+                    // "isRequired": true
                 }
             ],
             "description": "Inleiding",
@@ -61,7 +61,8 @@ export const json = {
                         "Zon - volgende ster",
                         "Aarde - Maan"
                     ],
-                    "isRequired": true
+                    "isRequired": true,
+                    "choicesOrder": "random",
                 },
                 {
                     "type": "ranking",
@@ -73,7 +74,8 @@ export const json = {
                         "Zon",
                         "Volgende ster"
                     ],
-                    "isRequired": true
+                    "isRequired": true,
+                    "choicesOrder": "random",
                 }
             ],
             "description": "Rangschikkingsvragen",
@@ -86,7 +88,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_34",
-                    "title": "Je gaf net aan dat (4) de grootste afstand was, en (3) de tweede grootste. Hoeveel keer kleiner is afstand (3) dan afstand (4)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
                     "isRequired": true
                 }
@@ -106,13 +108,14 @@ export const json = {
                 {
                     "type": "html",
                     "name": "vis_afstanden_34",     //Dit is de visualisatie met lijnstuk. 
-                    "html": "..."
+                    "html": `<div id="container">container</div>`
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34",
                     "visibleIf": "{Akkoord_afstanden_34} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
