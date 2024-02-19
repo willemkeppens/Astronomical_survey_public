@@ -132,7 +132,8 @@ export const json = {
                     "type": "text",
                     "name": "Afstanden_34bis",
                     "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (3) dan (4)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 },
                 {
                     "type": "boolean",
@@ -164,6 +165,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -178,7 +180,8 @@ export const json = {
                     "type": "text",
                     "name": "Afstanden_23",
                     "title": "Je gaf daarnet ook aan dat de afstand (2) nog kleiner is dan (3). Hoeveel keer kleiner is afstand (2) dan afstand (3)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 }
             ]
         },
@@ -190,7 +193,8 @@ export const json = {
                     "name": "Akkoord_afstanden_23",
                     "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true
                 },
                 {
                     "type": "html",
@@ -205,6 +209,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -220,7 +225,8 @@ export const json = {
                     "type": "text",
                     "name": "Afstanden_23bis",
                     "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (2) dan (3)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 },
                 {
                     "type": "boolean",
@@ -252,6 +258,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -266,7 +273,8 @@ export const json = {
                     "type": "text",
                     "name": "Afstanden_12",
                     "title": "Je gaf daarnet ook aan dat de afstand (1) nog kleiner is dan (2). Hoeveel keer kleiner is afstand (1) dan afstand (2)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 }
             ]
         },
@@ -278,7 +286,8 @@ export const json = {
                     "name": "Akkoord_afstanden_12",
                     "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true
                 },
                 {
                     "type": "html",
@@ -293,6 +302,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -308,7 +318,8 @@ export const json = {
                     "type": "text",
                     "name": "Afstanden_12bis",
                     "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (1) dan (2)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 },
                 {
                     "type": "boolean",
@@ -340,6 +351,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -354,7 +366,8 @@ export const json = {
                     "type": "text",
                     "name": "Groottes_23",
                     "title": "Je gaf daarnet aan dat de straal van (2) kleiner is dan die van (3). Hoeveel keer kleiner is de straal van (2) dan de straal van (3)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 }
             ]
         },
@@ -366,7 +379,8 @@ export const json = {
                     "name": "Akkoord_groottes_23",
                     "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true
                 },
                 {
                     "type": "html",
@@ -381,6 +395,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -396,7 +411,8 @@ export const json = {
                     "type": "text",
                     "name": "Groottes_23bis",
                     "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de straal van (2) dan die van (3)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 },
                 {
                     "type": "boolean",
@@ -428,6 +444,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -442,7 +459,8 @@ export const json = {
                     "type": "text",
                     "name": "Groottes_12",
                     "title": "Je gaf daarnet aan dat de straal van (1) kleiner is dan die van (2). Hoeveel keer kleiner is de straal van (1) dan de straal van (2)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 }
             ]
         },
@@ -454,7 +472,8 @@ export const json = {
                     "name": "Akkoord_groottes_12",
                     "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
                     "labelTrue": "Ja",
-                    "labelFalse": "Nee"
+                    "labelFalse": "Nee",
+                    "isRequired": true
                 },
                 {
                     "type": "html",
@@ -469,6 +488,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
@@ -484,7 +504,8 @@ export const json = {
                     "type": "text",
                     "name": "Groottes_12bis",
                     "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel kleiner is de straal van (1) dan die van (2)?",
-                    "inputType": "number"
+                    "inputType": "number",
+                    "isRequired": true
                 },
                 {
                     "type": "boolean",
@@ -516,6 +537,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
