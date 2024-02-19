@@ -86,7 +86,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_34",
-                    "title": "Je gaf net aan dat (4) de grootste afstand was, en (3) de tweede grootste. Hoeveel keer kleiner is afstand (3) dan afstand (4)?",
+                    "title": "Je gaf net aan dat {rangschikking_afstanden{0}} de grootste afstand was, en {rangschikking_afstanden(0)} de tweede grootste. Hoeveel keer kleiner is afstand (3) dan afstand (4)?",
                     "inputType": "number",
                     "isRequired": true
                 }
@@ -116,6 +116,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "default": 500,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker",
                     "isRequired": true
@@ -165,6 +166,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "default": "500",
                     "isRequired": true,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
