@@ -15,6 +15,13 @@ export const json = {
                     "name": "Leeftijd",
                     "title": "Leeftijd:",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 1,
+                          "text": "Voer een leeftijd groter dan 0 in."
+                        }
+                      ]
                     // "isRequired": true
 
                 },
@@ -58,7 +65,7 @@ export const json = {
                     "choices": [
                         "Zon - Aarde",
                         "Zon - Neptunus",
-                        "Zon - volgende ster",
+                        "Zon - Volgende ster",
                         "Aarde - Maan"
                     ],
                     "isRequired": true,
@@ -67,12 +74,12 @@ export const json = {
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
-                    "title": "Rangschik van kleinste (1) naar grootste (4) hemellichaam",
+                    "title": "Rangschik van kleinste (1) naar grootste (3) hemellichaam",
                     "choices": [
                         "Aarde",
                         "Maan",
                         "Zon",
-                        "Volgende ster"
+                        //"Volgende ster" voorlopig weggelaten omdat dat de vraagstellingen die volgen bemoeilijkt
                     ],
                     "isRequired": true,
                     "choicesOrder": "random",
@@ -88,12 +95,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_34",
-<<<<<<< HEAD
-                    "title": "Je gaf net aan dat {rangschikking_afstanden{0}} de grootste afstand was, en {rangschikking_afstanden(0)} de tweede grootste. Hoeveel keer kleiner is afstand (3) dan afstand (4)?",
-=======
                     "title": "Wordt geformuleerd in app.component.ts",
->>>>>>> 608b2e71671b259b47725595ec1d9c99c0ee85ee
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 }
             ]
@@ -123,13 +133,11 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
-                    "default": 500,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker",
                     "isRequired": true
                 }
             ]
-         
         },
         //DISTANCES 3 VERSUS 4 (2)
         {
@@ -139,8 +147,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_34bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (3) dan (4)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 },
                 {
@@ -169,7 +184,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34bis",
                     "visibleIf": "{Akkoord_afstanden_34bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "title": "Hoe zeker ben je van je antwoord?", 
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -188,8 +204,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_23",
-                    "title": "Je gaf daarnet ook aan dat de afstand (2) nog kleiner is dan (3). Hoeveel keer kleiner is afstand (2) dan afstand (3)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 }
             ]
@@ -214,7 +237,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23",
                     "visibleIf": "{Akkoord_afstanden_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "title": "Hoe zeker ben je van je antwoord?", 
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -233,8 +257,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_23bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (2) dan (3)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 },
                 {
@@ -263,7 +294,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23bis",
                     "visibleIf": "{Akkoord_afstanden_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",    //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "title": "Hoe zeker ben je van je antwoord?", 
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -281,8 +313,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_12",
-                    "title": "Je gaf daarnet ook aan dat de afstand (1) nog kleiner is dan (2). Hoeveel keer kleiner is afstand (1) dan afstand (2)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 }
             ]
@@ -307,7 +346,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_12",
                     "visibleIf": "{Akkoord_afstanden_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -326,8 +366,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Afstanden_12bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand (1) dan (2)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 },
                 {
@@ -356,7 +403,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_12bis",
                     "visibleIf": "{Akkoord_afstanden_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -374,8 +422,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_23",
-                    "title": "Je gaf daarnet aan dat de straal van (2) kleiner is dan die van (3). Hoeveel keer kleiner is de straal van (2) dan de straal van (3)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 }
             ]
@@ -400,7 +455,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_23",
                     "visibleIf": "{Akkoord_groottes_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -419,8 +475,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_23bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de straal van (2) dan die van (3)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 },
                 {
@@ -449,7 +512,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -467,8 +531,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_12",
-                    "title": "Je gaf daarnet aan dat de straal van (1) kleiner is dan die van (2). Hoeveel keer kleiner is de straal van (1) dan de straal van (2)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 }
             ]
@@ -493,7 +564,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_12",
                     "visibleIf": "{Akkoord_groottes_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
@@ -512,8 +584,15 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_12bis",
-                    "title": "Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel kleiner is de straal van (1) dan die van (2)?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    "validators": [
+                        {
+                          "type": "numeric",
+                          "minValue": 0,
+                          "text": "Voer een getal groter dan 0 in."
+                        }
+                      ],
                     "isRequired": true
                 },
                 {
@@ -542,7 +621,8 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord? (Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
