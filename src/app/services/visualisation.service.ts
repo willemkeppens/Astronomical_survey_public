@@ -5,14 +5,18 @@ import { Subject } from 'rxjs';
   providedIn: 'root'
 })
 export class VisualisationService {
-  private showVisualisationSource = new Subject<number>();
+  private showVisualisationSource = new Subject<any>();
   private hideVisualisationSource = new Subject<void>();
 
   showVisualisation$ = this.showVisualisationSource.asObservable();
   hideVisualisation$ = this.hideVisualisationSource.asObservable();
 
-  triggerVisualisation(value: number) {
-    this.showVisualisationSource.next(value);
+  triggerVisualisation(value: number, option: string) {
+    const input = {
+      value,
+      option
+    }
+    this.showVisualisationSource.next(input);
   }
 
   triggerHideVisualisation() {

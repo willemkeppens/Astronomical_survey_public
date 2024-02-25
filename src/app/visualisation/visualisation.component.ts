@@ -12,7 +12,14 @@ import { Subscription } from 'rxjs';
 })
 export class VisualisationComponent implements OnInit, OnDestroy {
   isVisible: boolean = false;
+  isSize: boolean = false;
+  isDistance: boolean  = false;
   private subscription!: Subscription;
+  inp1: number = 1;
+  inp2!: number;
+
+  box1Size!: string;
+  box2Size!: string;
 
   constructor(private visualizationService: VisualisationService) { }
 
@@ -30,12 +37,32 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     this.subscription.unsubscribe();
   }
 
-  showVisualization(value: number){
-    this.isVisible = true;
-    console.log(value);
+  showVisualization(input: any){    
+    console.log(input);
+    if (input.option === "size") {      
+      this.resize(input.value);
+      this.isVisible = true;
+      this.isSize = true;
+    } else if (input.option === "distance") {      
+      this.resize(input.value);
+      this.isVisible = true;
+      this.isDistance = true;
+    }
   }
 
   hideVisualization(): void {
     this.isVisible = false;
+  }
+
+  resize(value: number){
+    this.inp2 = value;
+    this.box1Size = this.inp1 + "em";
+    this.box2Size = (this.inp2 / this.inp1) * this.inp1 + "em";
+    
+  }
+
+  setSize(box: HTMLElement, size: string): void {
+    box.style.height = size;
+    box.style.width = size;
   }
 }
