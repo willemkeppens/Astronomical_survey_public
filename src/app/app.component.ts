@@ -1,3 +1,4 @@
+import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from "@angular/core";
 import { Model } from "survey-core";
 import {json} from "./json";
@@ -13,6 +14,9 @@ export class AppComponent implements OnInit {
   title = "My First Survey";
   currentSize = 0;
   surveyModel!: Model;
+
+  constructor (public visualisationService:VisualisationService ){}
+
   alertResults(sender: { data: any; }) {
     const results = JSON.stringify(sender.data);
     alert(results);
@@ -83,7 +87,7 @@ export class AppComponent implements OnInit {
     survey.onAfterRenderPage.add((sender:any, options:any) => {
       let object = options.page.jsonObj;
       if (object.name === "page4") {
-        console.log(this.currentSize);
+        this.visualisationService.triggerVisualisation(this.currentSize);
       }
     })
     survey.onComplete.add(this.alertResults);
