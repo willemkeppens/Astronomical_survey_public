@@ -39,11 +39,11 @@ export class VisualisationComponent implements OnInit, OnDestroy {
 
   showVisualization(input: any){    
     console.log(input);
-    if (input.option === "size") {      
+    if (input.option === "size") {
       this.resize(input.value);
       this.isVisible = true;
       this.isSize = true;
-    } else if (input.option === "distance") {      
+    } else if (input.option === "distance") {
       this.resize(input.value);
       this.isVisible = true;
       this.isDistance = true;
