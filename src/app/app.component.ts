@@ -27,7 +27,7 @@ export class AppComponent implements OnInit {
         let value = options.value;
 
         // Set the title of the text question dynamically
-        survey.getQuestionByName("Afstanden_34").title = `Je gaf net aan dat '${value[3]}' de grootste afstand was, en '${value[2]}' de tweede grootste. Hoeveel keer kleiner is de afstand '${value[2]}' dan afstand '${value[3]}' denk je?`;
+        survey.getQuestionByName("Afstanden_34").title = `Je gaf net aan dat '${value[3]}' de grootste afstand was, en '${value[2]}' de tweede grootste. Hoeveel keer kleiner is de afstand '${value[2]}' dan de afstand '${value[3]}' denk je?`;
         survey.getQuestionByName("Afstanden_34").description = `Bijvoorbeeld: 2 betekent dat '${value[2]}' de helft is van '${value[3]}', 10 betekent dat het 1/10e is, enzovoort.`;
 
         survey.getQuestionByName("Afstanden_34bis").title =  `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand '${value[2]}' dan de afstand '${value[3]}'? `
@@ -64,7 +64,7 @@ export class AppComponent implements OnInit {
         survey.getQuestionByName("Groottes_23bis").title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de straal van de ${value2[1]} dan de straal van de ${value2[2]}?`;
         survey.getQuestionByName("Groottes_23bis").description = `Bijvoorbeeld: 2 betekent dat de straal van de ${value2[1]} de helft is van de straal van de ${value2[2]}, 10 betekent dat het 1/10e is, enzovoort.`;
 
-        survey.getQuestionByName("Groottes_12").title = `Je gaf daarnet aan dat de straal van de ${value2[0]} kleiner is dan die van de ${value2[1]}. Hoeveel keer kleiner is de straal van de ${value2[0]} dan de straal van de ${value2[1]} denk je?`;
+        survey.getQuestionByName("Groottes_12").title = `Je gaf daarnet ook aan dat de straal van de ${value2[0]} nogkleiner is dan die van de ${value2[1]}. Hoeveel keer kleiner is de straal van de ${value2[0]} dan de straal van de ${value2[1]} denk je?`;
         survey.getQuestionByName("Groottes_12").description = `Bijvoorbeeld: 2 betekent dat de straal van de ${value2[0]} de helft is van de straal van de ${value2[1]}, 10 betekent dat het 1/10e is, enzovoort.`;
 
         survey.getQuestionByName("Groottes_12bis").title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de straal van de ${value2[0]} dan de straal van de ${value2[1]}?`;
@@ -78,7 +78,86 @@ export class AppComponent implements OnInit {
       }
       })
   
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Afstanden_34") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_afstanden_34").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
 
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Afstanden_34bis") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_afstanden_34bis").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Afstanden_23") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_afstanden_23").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Afstanden_23bis") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_afstanden_23bis").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Afstanden_12") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_afstanden_12").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Afstanden_12bis") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_afstanden_12bis").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Groottes_23") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_groottes_23").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Groottes_23bis") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_groottes_23bis").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Groottes_12") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_groottes_12").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+
+    survey.onValueChanged.add((sender:any, options:any) => {
+      if (options.name === "Groottes_12bis") {
+        // Get the selected values
+        let value = options.value;
+        survey.getQuestionByName("Zekerheid_groottes_12bis").title = `Je hebt net ${value} geantwoord. Hoe zeker ben je dat het exacte antwoord tussen ${value*0.50} en ${value*1.50} ligt?`;
+        }
+      })
+  
 
     survey.onAfterRenderPage.add((sender:any, options:any) => {
       let object = options.page.jsonObj;
