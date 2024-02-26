@@ -120,11 +120,6 @@ export const json = {
                     "isRequired": true
                 },
                 {
-                    "type": "html",
-                    "name": "vis_afstanden_34",     //Dit is de visualisatie met lijnstuk. 
-                    "html": `<div id="container">container</div>`
-                },
-                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34",
                     "visibleIf": "{Akkoord_afstanden_34} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
@@ -175,12 +170,6 @@ export const json = {
                     ]
                 },
                 {
-                    "type": "html",
-                    "name": "vis_afstanden_34bis",     //Dit is de hernieuwde visualisatie met lijnstuk. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
-                    "html": "...",
-                    "visibleIf": "{Afstanden_34bis} notempty",
-                },
-                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34bis",
                     "visibleIf": "{Akkoord_afstanden_34bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
@@ -227,11 +216,6 @@ export const json = {
                     "labelTrue": "Ja",
                     "labelFalse": "Nee",
                     "isRequired": true
-                },
-                {
-                    "type": "html",
-                    "name": "vis_afstanden_23",     //Dit is de visualisatie met lijnstuk
-                    "html": "..."
                 },
                 {
                     "type": "text",
@@ -285,12 +269,6 @@ export const json = {
                     ]
                 },
                 {
-                    "type": "html",
-                    "name": "vis_afstanden_23bis",     //Dit is de hernieuwde visualisatie met lijnstuk. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
-                    "html": "...",
-                    "visibleIf": "{Afstanden_23bis} notempty",
-                },
-                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23bis",
                     "visibleIf": "{Akkoord_afstanden_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
@@ -336,11 +314,6 @@ export const json = {
                     "labelTrue": "Ja",
                     "labelFalse": "Nee",
                     "isRequired": true
-                },
-                {
-                    "type": "html",
-                    "name": "vis_afstanden_12",     //Dit is de visualisatie met lijnstuk
-                    "html": "..."
                 },
                 {
                     "type": "text",
@@ -394,12 +367,6 @@ export const json = {
                     ]
                 },
                 {
-                    "type": "html",
-                    "name": "vis_afstanden_12bis",     //Dit is de hernieuwde visualisatie met lijnstuk. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
-                    "html": "...",
-                    "visibleIf": "{Afstanden_12bis} notempty"
-                },
-                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_12bis",
                     "visibleIf": "{Akkoord_afstanden_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
@@ -445,11 +412,6 @@ export const json = {
                     "labelTrue": "Ja",
                     "labelFalse": "Nee",
                     "isRequired": true
-                },
-                {
-                    "type": "html",
-                    "name": "vis_groottes_23",     //Dit is de visualisatie met bollen
-                    "html": "..."
                 },
                 {
                     "type": "text",
@@ -503,12 +465,6 @@ export const json = {
                     ]
                 },
                 {
-                    "type": "html",
-                    "name": "vis_groottes_23bis",     //Dit is de hernieuwde visualisatie met bollen. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
-                    "html": "...",
-                    "visibleIf": "{Groottes_23bis} notempty",
-                },
-                {
                     "type": "text",
                     "name": "Zekerheid_groottes_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
@@ -554,11 +510,6 @@ export const json = {
                     "labelTrue": "Ja",
                     "labelFalse": "Nee",
                     "isRequired": true
-                },
-                {
-                    "type": "html",
-                    "name": "vis_groottes_12",     //Dit is de visualisatie met bollen
-                    "html": "..."
                 },
                 {
                     "type": "text",
@@ -610,12 +561,6 @@ export const json = {
                             "expression": "{Akkoord_groottes_12bis}"
                         }
                     ]
-                },
-                {
-                    "type": "html",
-                    "name": "vis_groottes_12bis",     //Dit is de hernieuwde visualisatie met bollen. Leerling mag deze nu direct zien op dezelfde pagina (en kan hem 'live' updaten)
-                    "html": "...",
-                    "visibleIf": "{Groottes_12bis} notempty"
                 },
                 {
                     "type": "text",

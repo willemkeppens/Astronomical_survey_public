@@ -1,1 +1,17 @@
-<p>visualisation works!</p>
+<div *ngIf="isVisible && isSize">
+  <div class="container">
+    <div class="box" id="box1" [style.height]="box1Size" [style.width]="box1Size"></div>
+    <div class="box" id="box2" [style.height]="box2Size" [style.width]="box2Size"></div>
+  </div>
+</div>
+
+<div *ngIf="isVisible && isDistance">
+  <div class="container">
+    <div class="box" id="box1"></div>
+    <div class="earth"></div>
+    <div class="sun"></div>
+    <div class="indicator" id="indicator"></div>
+    <div class="line" id="line"></div>
+    <div class="box" id="box2"></div>
+  </div>
+</div>
