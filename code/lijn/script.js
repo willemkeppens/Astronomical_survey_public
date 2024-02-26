@@ -6,7 +6,7 @@ window.onload = (event => {
         let input1 = parseInt(document.getElementById('inp1').value);
         let percent = (1 / input1) * 100;
         console.log(percent);
-        indicator.style.left = `calc(${percent}% - 20px)`
+        indicator.style.left = `calc(${percent}% + 4.5px)`
 
 
     }
