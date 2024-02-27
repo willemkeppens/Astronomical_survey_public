@@ -15,8 +15,6 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   isSize: boolean = false;
   isDistance: boolean = false;
   private subscription!: Subscription;
-  inp1: number = 1;
-  inp2!: number;
 
   box1Size!: string;
   box2Size!: string;
@@ -62,16 +60,19 @@ export class VisualisationComponent implements OnInit, OnDestroy {
 
   hideVisualization(): void {
     this.isVisible = false;
+    this.isSize = false;
+    this.isDistance = false;
   }
 
   resize(value: number) {
-    this.inp2 = value;
-    this.box1Size = this.inp1 + 'em';
-    this.box2Size = (this.inp2 / this.inp1) * this.inp1 + 'em';
-  }
-
-  setSize(box: HTMLElement, size: string): void {
-    box.style.height = size;
-    box.style.width = size;
+    let inp1 = 5;
+    let inp2 = value;
+    if (inp2 > 250) {
+      inp1 = 1;
+    } else if (inp2 < 30){
+      inp1 = 25;
+    }
+    this.box1Size = inp1 + 'px';
+    this.box2Size = inp2 * inp1 + 'px';    
   }
 }
