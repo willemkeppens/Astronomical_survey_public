@@ -114,9 +114,9 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_34",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true
                 },
                 {
@@ -158,13 +158,13 @@ export const json = {
                     "name": "Akkoord_afstanden_34bis",
                     "visibleIf": "{Afstanden_34bis} notempty",
                     "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_afstanden_34bis}"
                         }
                     ]
@@ -212,9 +212,9 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_23",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true
                 },
                 {
@@ -257,13 +257,13 @@ export const json = {
                     "name": "Akkoord_afstanden_23bis",
                     "visibleIf": "{Afstanden_23bis} notempty",
                     "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.", //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.", //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_afstanden_23bis}"
                         }
                     ]
@@ -310,9 +310,9 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_12",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true
                 },
                 {
@@ -355,13 +355,13 @@ export const json = {
                     "name": "Akkoord_afstanden_12bis",
                     "visibleIf": "{Afstanden_12bis} notempty",
                     "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",    //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",    //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_afstanden_12bis}"
                         }
                     ]
@@ -408,9 +408,10 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true
                 },
                 {
@@ -452,14 +453,15 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23bis",
                     "visibleIf": "{Groottes_23bis} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_groottes_23bis}"
                         }
                     ]
@@ -506,9 +508,10 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie ('Ja')? Of zou je je antwoord liever toch nog veranderen ('Nee')?", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true
                 },
                 {
@@ -551,13 +554,14 @@ export const json = {
                     "name": "Akkoord_groottes_12bis",
                     "visibleIf": "{Groottes_12bis} notempty",
                     "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
-                    "labelTrue": "Ja",
-                    "labelFalse": "Nee",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Ja' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_groottes_12bis}"
                         }
                     ]
