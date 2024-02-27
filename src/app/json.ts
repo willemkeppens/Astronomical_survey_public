@@ -114,7 +114,8 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_34",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
                     "isRequired": true
@@ -128,6 +129,7 @@ export const json = {
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
+                    "defaultValueExpression": 500,
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker",
                     "isRequired": true
@@ -157,7 +159,8 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_34bis",
                     "visibleIf": "{Afstanden_34bis} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
                     "isRequired": true,
@@ -212,7 +215,8 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_23",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
                     "isRequired": true
@@ -256,7 +260,8 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_23bis",
                     "visibleIf": "{Afstanden_23bis} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
                     "isRequired": true,
@@ -310,7 +315,8 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_12",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
                     "isRequired": true
@@ -354,7 +360,8 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_12bis",
                     "visibleIf": "{Afstanden_12bis} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
                     "isRequired": true,
@@ -408,7 +415,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -453,7 +460,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23bis",
                     "visibleIf": "{Groottes_23bis} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -508,7 +515,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12",
-                    "title": "Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Ben je akkoord met deze visualisatie? Of zou je je antwoord liever toch nog veranderen?", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -553,7 +560,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12bis",
                     "visibleIf": "{Groottes_12bis} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met deze visualisatie? Indien niet, pas dan je antwoord hierboven aan tot de visualisatie er realistisch uitziet voor jou.", 
+                    "title": "Wordt geformuleerd in app.component.ts", 
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
