@@ -97,15 +97,23 @@ export class AppComponent implements OnInit {
 
     if (this.goeie_rang === true) {
       if (options.name === 'Afstanden_34') {
-        this.updateQuestionTitles4(value, 'Zekerheid_afstanden_23')
-      }  
+        this.updateQuestionTitles4(value, 'Zekerheid_afstanden_34')
+      }
+      if (options.name === 'Afstanden_34bis') {
+        this.updateQuestionTitles4(value, 'Zekerheid_afstanden_34bis')
+      } 
     }
-    //if (options.name === 'Afstanden_34') {
-      //this.updateQuestionTitles3(value, 'Zekerheid_afstanden_34')
-    //} else 
-    if (options.name === 'Afstanden_34bis') {
+    else {
+      if (options.name === 'Afstanden_34'){
+      this.updateQuestionTitles3(value, 'Zekerheid_afstanden_34')
+      }
+      if (options.name === 'Afstanden_34bis') {
       this.updateQuestionTitles3(value, 'Zekerheid_afstanden_34bis')
-    } else if (options.name === 'Afstanden_23') {
+      }
+      }
+    
+  
+    if (options.name === 'Afstanden_23') {
       this.updateQuestionTitles3(value, 'Zekerheid_afstanden_23')
     }else if (options.name === 'Afstanden_23bis') {
       this.updateQuestionTitles3(value, 'Zekerheid_afstanden_23bis')
