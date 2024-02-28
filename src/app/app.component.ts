@@ -105,7 +105,24 @@ export class AppComponent implements OnInit {
 
     }
 
+    else if (
+      options.name === 'Groottes_12' ||
+      options.name === 'Groottes_12bis'
+    ) {
+      console.log('test')
+      this.currentSize = value;
+      if (options.name === 'Groottes_12bis') {
+        this.visualisationService.triggerVisualisation(
+          this.currentSize,
+          'size'
+        );
+      }
+
+    }
+
     else if (options.name === 'rangschikking_groottes') {
+      let index = value.indexOf('Volgende ster');
+      value.splice(index, 1);
       this.updateQuestionTitles2(value, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);
       this.updateQuestionTitles2(value, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
     }
@@ -151,7 +168,7 @@ export class AppComponent implements OnInit {
   updateQuestionTitles(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(
       question1
-    ).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' kleiner is dat de afstand '${value[value1]}'. Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}' denk je?`;
+    ).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' kleiner is dan de afstand '${value[value1]}'. Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}' denk je?`;
     this.surveyModel.getQuestionByName(
       question1
       //).description = `Bijvoorbeeld: 2 betekent dat '${value[value2]}' de helft is van '${value[value1]}', 10 betekent dat het 1/10e is, enzovoort.`;
@@ -162,7 +179,9 @@ export class AppComponent implements OnInit {
     ).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}'? `;
     this.surveyModel.getQuestionByName(
       question2
-    ).description = `Bijvoorbeeld: 2 betekent dat '${value[value2]}' de helft is van '${value[value1]}', 10 betekent dat het 1/10e is, enzovoort.`;
+      //).description = `Bijvoorbeeld: 2 betekent dat '${value[value2]}' de helft is van '${value[value1]}', 10 betekent dat het 1/10e is, enzovoort.`;
+    ).description = `Voorbeeld ter verduidelijking: de afstand 'Brussel - Antwerpen' (± 50km) is ongeveer 4 keer kleiner dan de afstand 'Brussel - Amsterdam' (± 200km).`;
+
 
     this.surveyModel.getQuestionByName(
       question3
@@ -186,7 +205,9 @@ export class AppComponent implements OnInit {
     ).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de straal van de ${value[value2]} dan de straal van de ${value[value1]}? `;
     this.surveyModel.getQuestionByName(
       question2
-    ).description = `Bijvoorbeeld: 2 betekent dat de straal van de ${value[value2]} de helft is van die van de ${value[value1]}, 10 betekent dat het 1/10e is, enzovoort.`;
+      //).description = `Bijvoorbeeld: 2 betekent dat de straal van de ${value[value2]} de helft is van die van de ${value[value1]}, 10 betekent dat het 1/10e is, enzovoort.`;
+    ).description = `Voorbeeld ter verduidelijking: de straal van een tennisbal (± 3cm) is ongeveer 4 keer kleiner dan de straal van een basketbal (± 12cm).`;
+
 
     this.surveyModel.getQuestionByName(
       question3

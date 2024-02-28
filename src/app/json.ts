@@ -2,7 +2,7 @@ export const json = {
     "logoPosition": "right",
     "pages": [
         {
-            "name": "page1",  
+            "name": "page1",
             "elements": [
                 {
                     "type": "text",
@@ -17,11 +17,11 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 1,
-                          "text": "Voer een leeftijd groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 1,
+                            "text": "Voer een leeftijd groter dan 0 in."
                         }
-                      ]
+                    ]
                     // "isRequired": true
 
                 },
@@ -79,7 +79,7 @@ export const json = {
                         "Aarde",
                         "Maan",
                         "Zon",
-                        //"Volgende ster" voorlopig weggelaten omdat dat de vraagstellingen die volgen bemoeilijkt
+                        "Volgende ster"
                     ],
                     "isRequired": true,
                     "choicesOrder": "random",
@@ -99,11 +99,11 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 }
             ]
@@ -114,7 +114,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_34",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -148,18 +148,18 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_34bis",
                     "visibleIf": "{Afstanden_34bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -176,7 +176,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34bis",
                     "visibleIf": "{Akkoord_afstanden_34bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?", 
+                    "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -187,7 +187,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //DISTANCES 2 VERSUS 3 (1)
         {
@@ -200,11 +200,11 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 }
             ]
@@ -215,7 +215,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_23",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -225,7 +225,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23",
                     "visibleIf": "{Akkoord_afstanden_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?", 
+                    "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -235,7 +235,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //DISTANCES 2 VERSUS 3 (2)
         {
@@ -249,18 +249,18 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_23bis",
                     "visibleIf": "{Afstanden_23bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -277,7 +277,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23bis",
                     "visibleIf": "{Akkoord_afstanden_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?", 
+                    "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -287,7 +287,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //DISTANCES 1 VERSUS 2 (1)
         {
@@ -300,11 +300,11 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 }
             ]
@@ -315,7 +315,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_12",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -335,7 +335,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //DISTANCES 1 VERSUS 2 (2)
         {
@@ -349,18 +349,18 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_12bis",
                     "visibleIf": "{Afstanden_12bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -387,7 +387,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //SIZES 2 VERSUS 3 (1)
         {
@@ -400,11 +400,11 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 }
             ]
@@ -415,7 +415,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -435,7 +435,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //SIZES 2 VERSUS 3 (2)
         {
@@ -449,11 +449,11 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 },
                 {
@@ -487,7 +487,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //SIZES 1 VERSUS 2 (1)
         {
@@ -500,11 +500,11 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 }
             ]
@@ -515,7 +515,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -535,7 +535,7 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
-         
+
         },
         //SIZES 2 VERSUS 3 (2)
         {
@@ -549,18 +549,18 @@ export const json = {
                     "inputType": "number",
                     "validators": [
                         {
-                          "type": "numeric",
-                          "minValue": 0,
-                          "text": "Voer een getal groter dan 0 in."
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
                         }
-                      ],
+                    ],
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12bis",
                     "visibleIf": "{Groottes_12bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts", 
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -587,8 +587,58 @@ export const json = {
                     "endText": "Heel zeker"
                 }
             ]
+        },
+
+        {
+            "name": "page7",
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_afstanden_34",
+                    "title": "Als een reis X 4 jaar duurt, hoe lang duurt een reis Y?",
+                    "items": [
+                        {
+                            "name": "seconds",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minutes",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "hours",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                        {
+                            "name": "days",
+                            "inputType": "number",
+                            "title": "dagen"
+                        },
+                        {
+                            "name": "weeks",
+                            "inputType": "number",
+                            "title": "weken"
+                        },
+                        {
+                            "name": "months",
+                            "inputType": "number",
+                            "title": "maanden"
+                        },
+                        {
+                            "name": "years",
+                            "inputType": "number",
+                            "title": "jaren"
+                        }
+                    ]
+                }
+            ]
         }
-         
     ],
     "allowResizeComment": false
 }
