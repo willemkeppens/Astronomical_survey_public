@@ -100,8 +100,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -149,8 +149,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -201,8 +201,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -250,8 +250,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -301,8 +301,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -350,8 +350,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -401,8 +401,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -450,8 +450,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -501,8 +501,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -550,8 +550,8 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "minValue": 1,
+                            "text": "Voer een getal groter dan 1 in."
                         }
                     ],
                     "isRequired": true
@@ -589,13 +589,15 @@ export const json = {
             ]
         },
 
+        //AFSTANDEN MET REISTIJDEN
+        //REISTIJD AFSTANDEN 34 (1)
         {
-            "name": "page7",
+            "name": "page18",
             "elements": [
                 {
                     "type": "multipletext",
                     "name": "Reistijd_afstanden_34",
-                    "title": "Als een reis X 4 jaar duurt, hoe lang duurt een reis Y?",
+                    "title": "Wordt geformuleerd in app.component.ts",
                     "items": [
                         {
                             "name": "seconds",
@@ -617,28 +619,320 @@ export const json = {
                         },
                         {
                             "name": "days",
+                            "placeholder": "0",
                             "inputType": "number",
                             "title": "dagen"
                         },
                         {
                             "name": "weeks",
+                            "placeholder": "0",
                             "inputType": "number",
                             "title": "weken"
                         },
                         {
                             "name": "months",
+                            "placeholder": "0",
                             "inputType": "number",
                             "title": "maanden"
                         },
                         {
                             "name": "years",
+                            "placeholder": "0",
                             "inputType": "number",
                             "title": "jaren"
                         }
                     ]
                 }
             ]
-        }
+        },
+        {
+            "name": "page19",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_afstanden_34",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_afstanden_34",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_34} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "defaultValueExpression": 500,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker",
+                    "isRequired": true
+                }
+            ]
+        },
+        //REISTIJD AFSTANDEN 34 (2)
+        {
+            "name": "page20",
+            "visibleIf": "{Reistijd_akkoord_afstanden_34} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_afstanden_34bis",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconds",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minutes",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "hours",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                        {
+                            "name": "days",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "dagen"
+                        },
+                        {
+                            "name": "weeks",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "weken"
+                        },
+                        {
+                            "name": "months",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "maanden"
+                        },
+                        {
+                            "name": "years",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "jaren"
+                        }
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_afstanden_34bis",
+                    "visibleIf": "{Reistijd_afstanden_34bis} notempty",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Reistijd_akkoord_afstanden_34bis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_afstanden_34bis",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_34bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "default": "500",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+
+        },
+
+        //REISTIJD AFSTANDEN 23 (1)
+        {
+            "name": "page21",
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_afstanden_23",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconds",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minutes",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "hours",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                        {
+                            "name": "days",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "dagen"
+                        },
+                        {
+                            "name": "weeks",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "weken"
+                        },
+                        {
+                            "name": "months",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "maanden"
+                        },
+                        {
+                            "name": "years",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "jaren"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "page22",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_afstanden_23",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_afstanden_23",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "defaultValueExpression": 500,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker",
+                    "isRequired": true
+                }
+            ]
+        },
+        //REISTIJD AFSTANDEN 23 (2)
+        {
+            "name": "page23",
+            "visibleIf": "{Reistijd_akkoord_afstanden_23} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_afstanden_23bis",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconds",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minutes",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "hours",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                        {
+                            "name": "days",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "dagen"
+                        },
+                        {
+                            "name": "weeks",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "weken"
+                        },
+                        {
+                            "name": "months",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "maanden"
+                        },
+                        {
+                            "name": "years",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "jaren"
+                        }
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_afstanden_23bis",
+                    "visibleIf": "{Reistijd_afstanden_23bis} notempty",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Reistijd_akkoord_afstanden_23bis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_afstanden_23bis",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "default": "500",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+
+        },
     ],
     "allowResizeComment": false
 }
