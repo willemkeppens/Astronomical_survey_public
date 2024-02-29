@@ -3,9 +3,24 @@ import { Component, OnInit } from '@angular/core';
 import { Model } from 'survey-core';
 import { json } from './json';
 
-let eerstereistijd = 0;
+let eerstereistijd = {"seconds": 2, "hours": 5, "months": 3};   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 function changeGlobal(newVal: any) {
   eerstereistijd = newVal;
+}
+
+function formatObject(obj: { [key: string]: number }): string {      //FUNCTIE OM REISTIJDEN NETJES UIT TE SCHRIJVEN IN VRAAGSTELLINGEN
+  const parts: string[] = [];
+  for (const key in obj) {
+      if (obj.hasOwnProperty(key)) {
+          parts.push(`${obj[key]} ${key}`);
+      }
+  }
+  const formattedString = parts.join(', ');
+  const lastIndex = formattedString.lastIndexOf(',');
+  if (lastIndex !== -1) {
+      return `${formattedString.slice(0, lastIndex)} and${formattedString.slice(lastIndex + 1)}`;
+  }
+  return formattedString;
 }
 
 @Component({
@@ -20,18 +35,19 @@ export class AppComponent implements OnInit {
   goeie_rang = false;
   surveyModel!: Model;
   conversionFactors: { [key: string]: number } = {
-    "seconds": 1,
-    "minutes": 60,
-    "hours": 3600,
-    "days": 86400,
-    "weeks": 604800,
-    "months": 2628000,
-    "years": 31536000
+    "seconden": 1,
+    "minuten": 60,
+    "uren": 3600,
+    "dagen": 86400,
+    "weken": 604800,
+    "maanden": 2628000,
+    "jaren": 31536000
   };
   TotalSeconds = 0;
   TotalSeconds2 = 0;
   reistijdratio = 0;
   reistijdratio2 = 0;
+  gerangschikte_afstanden = 0;
   //eerstereistijd = 0;
   constructor(public visualisationService: VisualisationService) { }
 
@@ -67,7 +83,8 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles(value, 'Afstanden_23', 'Afstanden_23bis', 'Akkoord_afstanden_23', 'Akkoord_afstanden_23bis', 2, 1);
       this.updateQuestionTitles(value, 'Afstanden_12', 'Afstanden_12bis', 'Akkoord_afstanden_12', 'Akkoord_afstanden_12bis', 1, 0);
       this.updateQuestionTitlesRTafst(value, 'Reistijd_afstanden_34', 'Reistijd_afstanden_34bis', 'Reistijd_akkoord_afstanden_34', 'Reistijd_akkoord_afstanden_34bis', 3, 2);
-      this.updateQuestionTitlesRTafst2(value, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
+      this.gerangschikte_afstanden = value
+      //this.updateQuestionTitlesRTafst2(value, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
       if (value[3] === 'Zon - Volgende ster') {
         this.goeie_rang = true;
       }
@@ -121,9 +138,7 @@ export class AppComponent implements OnInit {
       options.name === 'Reistijd_afstanden_34bis'
     ) {
       this.currentSize = value;
-      console.log(eerstereistijd)
-      changeGlobal("5 maanden");
-      console.log(eerstereistijd);
+      changeGlobal(value);
       this.TotalSeconds = 0;
       this.reistijdratio = 0;
       Object.entries(this.currentSize).forEach(([unit, value]) => {
@@ -139,8 +154,9 @@ export class AppComponent implements OnInit {
           'distance'
         );
       }
+      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
     }
-    
+
     else if (
       options.name === 'Reistijd_afstanden_23' ||
       options.name === 'Reistijd_afstanden_23bis'
@@ -258,8 +274,8 @@ export class AppComponent implements OnInit {
   }
 
   updateQuestionTitlesRTafst2(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
-    this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de afstand '${value[value1]}' groter was dan de afstand'${value[value2]}'. Stel je voor dat je vorige antwoord exact juist is, en dat de denkbeeldige raket de afstand '${value[value1]}' dus kan afleggen op ${eerstereistijd}. Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
-    this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij ${eerstereistijd} doet over de afstand '${value[value1]}'?`;
+    this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' nog kleiner was dan de afstand'${value[value1]}'. Stel je voor dat je vorige antwoord exact juist was, en dat de denkbeeldige raket de afstand '${value[value1]}' dus kan afleggen op ${formatObject(eerstereistijd)}. Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
+    this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij ${formatObject(eerstereistijd)} doet over de afstand '${value[value1]}'?`;
     this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
     this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
   }

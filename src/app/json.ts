@@ -600,43 +600,43 @@ export const json = {
                     "title": "Wordt geformuleerd in app.component.ts",
                     "items": [
                         {
-                            "name": "seconds",
+                            "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconden"
                         },
                         {
-                            "name": "minutes",
+                            "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minuten"
                         },
                         {
-                            "name": "hours",
+                            "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "uren"
                         },
                         {
-                            "name": "days",
+                            "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "dagen"
                         },
                         {
-                            "name": "weeks",
+                            "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weken"
                         },
                         {
-                            "name": "months",
+                            "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "maanden"
                         },
                         {
-                            "name": "years",
+                            "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "jaren"
@@ -684,43 +684,43 @@ export const json = {
                     "title": "Wordt geformuleerd in app.component.ts",
                     "items": [
                         {
-                            "name": "seconds",
+                            "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconden"
                         },
                         {
-                            "name": "minutes",
+                            "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minuten"
                         },
                         {
-                            "name": "hours",
+                            "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "uren"
                         },
                         {
-                            "name": "days",
+                            "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "dagen"
                         },
                         {
-                            "name": "weeks",
+                            "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weken"
                         },
                         {
-                            "name": "months",
+                            "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "maanden"
                         },
                         {
-                            "name": "years",
+                            "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "jaren"
@@ -772,43 +772,43 @@ export const json = {
                     "title": "Wordt geformuleerd in app.component.ts",
                     "items": [
                         {
-                            "name": "seconds",
+                            "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconden"
                         },
                         {
-                            "name": "minutes",
+                            "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minuten"
                         },
                         {
-                            "name": "hours",
+                            "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "uren"
                         },
                         {
-                            "name": "days",
+                            "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "dagen"
                         },
                         {
-                            "name": "weeks",
+                            "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weken"
                         },
                         {
-                            "name": "months",
+                            "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "maanden"
                         },
                         {
-                            "name": "years",
+                            "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "jaren"
@@ -856,43 +856,43 @@ export const json = {
                     "title": "Wordt geformuleerd in app.component.ts",
                     "items": [
                         {
-                            "name": "seconds",
+                            "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconden"
                         },
                         {
-                            "name": "minutes",
+                            "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minuten"
                         },
                         {
-                            "name": "hours",
+                            "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "uren"
                         },
                         {
-                            "name": "days",
+                            "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "dagen"
                         },
                         {
-                            "name": "weeks",
+                            "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weken"
                         },
                         {
-                            "name": "months",
+                            "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "maanden"
                         },
                         {
-                            "name": "years",
+                            "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "jaren"
