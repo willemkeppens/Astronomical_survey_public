@@ -603,45 +603,94 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "dagen"
+                            "title": "dagen",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "weken"
+                            "title": "weken",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "maanden"
+                            "title": "maanden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "jaren"
+                            "title": "jaren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         }
-                    ]
+                    ],
                 }
             ]
         },
@@ -687,43 +736,92 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "dagen"
+                            "title": "dagen",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "weken"
+                            "title": "weken",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "maanden"
+                            "title": "maanden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "jaren"
+                            "title": "jaren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -775,43 +873,92 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "dagen"
+                            "title": "dagen",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "weken"
+                            "title": "weken",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "maanden"
+                            "title": "maanden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "jaren"
+                            "title": "jaren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         }
                     ]
                 }
@@ -859,43 +1006,92 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "dagen"
+                            "title": "dagen",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "weken"
+                            "title": "weken",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "maanden"
+                            "title": "maanden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "jaren"
+                            "title": "jaren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -947,43 +1143,92 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "dagen"
+                            "title": "dagen",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "weken"
+                            "title": "weken",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "maanden"
+                            "title": "maanden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "jaren"
+                            "title": "jaren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         }
                     ]
                 }
@@ -1031,43 +1276,92 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "dagen",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "dagen"
+                            "title": "dagen",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "weken",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "weken"
+                            "title": "weken",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "maanden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "maanden"
+                            "title": "maanden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "jaren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "jaren"
+                            "title": "jaren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         }
                     ]
                 },
@@ -1118,19 +1412,40 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                     ]
                 }
@@ -1178,19 +1493,40 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                     ]
                 },
@@ -1242,19 +1578,40 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                     ]
                 }
@@ -1302,19 +1659,40 @@ export const json = {
                             "name": "seconden",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "seconden"
+                            "title": "seconden",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "minuten",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "minuten"
+                            "title": "minuten",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                         {
                             "name": "uren",
                             "placeholder": "0",
                             "inputType": "number",
-                            "title": "uren"
+                            "title": "uren",
+                            "validators": [
+                                {
+                                    "type": "numeric",
+                                    "minValue": 0,
+                                    "text": "Voer een getal groter dan 0 in."
+                                }
+                            ]
                         },
                     ]
                 },

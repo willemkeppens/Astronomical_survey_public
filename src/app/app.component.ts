@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Model } from 'survey-core';
 import { json } from './json';
 
+
 let eerstereistijd = {"seconds": 2, "hours": 5, "months": 3};   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let tweedereistijd = {"seconds": 2, "hours": 5, "months": 1};   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let derdereistijd = {"seconds": 2, "hours": 5, "months": 1};
@@ -190,7 +191,8 @@ export class AppComponent implements OnInit {
         }
       });
       this.reistijdratio = 126144000 / this.TotalSeconds
-      if (this.reistijdratio < 1) { throw new Error("De reistijd kan niet groter zijn dan 4 jaar. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (this.reistijdratio < 1) {throw new Error("De reistijd kan niet groter zijn dan 4 jaar. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+     
       if (options.name === 'Reistijd_afstanden_34bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio,
