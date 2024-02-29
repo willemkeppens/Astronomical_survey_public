@@ -316,7 +316,7 @@ export class AppComponent implements OnInit {
       });
       this.reistijdratio2 = this.TotalSeconds / this.TotalSeconds2
       if (this.reistijdratio2 < 1) { throw new Error("De reistijd kan niet groter zijn dan 1 dag. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
-      if (options.name === 'Reistijd_groottes_23bis') {
+      if (options.name === 'Reistijd_groottes_12bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
           'size'
