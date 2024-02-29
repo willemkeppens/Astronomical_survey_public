@@ -933,6 +933,425 @@ export const json = {
             ]
 
         },
+
+        //REISTIJD AFSTANDEN 12 (1)
+        {
+            "name": "page24",
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_afstanden_12",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minuten",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "uren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                        {
+                            "name": "dagen",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "dagen"
+                        },
+                        {
+                            "name": "weken",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "weken"
+                        },
+                        {
+                            "name": "maanden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "maanden"
+                        },
+                        {
+                            "name": "jaren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "jaren"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "page25",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_afstanden_12",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_afstanden_12",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "defaultValueExpression": 500,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker",
+                    "isRequired": true
+                }
+            ]
+        },
+        //REISTIJD AFSTANDEN 12 (2)
+        {
+            "name": "page26",
+            "visibleIf": "{Reistijd_akkoord_afstanden_12} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_afstanden_12bis",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minuten",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "uren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                        {
+                            "name": "dagen",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "dagen"
+                        },
+                        {
+                            "name": "weken",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "weken"
+                        },
+                        {
+                            "name": "maanden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "maanden"
+                        },
+                        {
+                            "name": "jaren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "jaren"
+                        }
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_afstanden_12bis",
+                    "visibleIf": "{Reistijd_afstanden_12bis} notempty",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Reistijd_akkoord_afstanden_12bis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_afstanden_12bis",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "default": "500",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+
+        },
+        //REISTIJD GROOTTES 23 (1)
+        {
+            "name": "page27",
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_groottes_23",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minuten",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "uren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "page28",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_groottes_23",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_groottes_23",
+                    "visibleIf": "{Reistijd_akkoord_groottes_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "defaultValueExpression": 500,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker",
+                    "isRequired": true
+                }
+            ]
+        },
+        //REISTIJD GROOTTES 23 (2)
+        {
+            "name": "page29",
+            "visibleIf": "{Reistijd_akkoord_groottes_23} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_groottes_23bis",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minuten",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "uren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_groottes_23bis",
+                    "visibleIf": "{Reistijd_groottes_23bis} notempty",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Reistijd_akkoord_groottes_23bis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_groottes_23bis",
+                    "visibleIf": "{Reistijd_akkoord_groottes_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "default": "500",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+
+        },
+
+        //REISTIJD GROOTTES 12 (1)
+        {
+            "name": "page30",
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_groottes_12",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minuten",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "uren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "page31",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_groottes_12",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_groottes_12",
+                    "visibleIf": "{Reistijd_akkoord_groottes_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "defaultValueExpression": 500,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker",
+                    "isRequired": true
+                }
+            ]
+        },
+        //REISTIJD GROOTTES 12 (2)
+        {
+            "name": "page32",
+            "visibleIf": "{Reistijd_akkoord_groottes_12} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "multipletext",
+                    "name": "Reistijd_groottes_12bis",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "items": [
+                        {
+                            "name": "seconden",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "seconden"
+                        },
+                        {
+                            "name": "minuten",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "minuten"
+                        },
+                        {
+                            "name": "uren",
+                            "placeholder": "0",
+                            "inputType": "number",
+                            "title": "uren"
+                        },
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "name": "Reistijd_akkoord_groottes_12bis",
+                    "visibleIf": "{Reistijd_groottes_12bis} notempty",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Reistijd_akkoord_groottes_12bis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "name": "Reistijd_zekerheid_groottes_12bis",
+                    "visibleIf": "{Reistijd_akkoord_groottes_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "default": "500",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ]
+
+        },
     ],
     "allowResizeComment": false
 }

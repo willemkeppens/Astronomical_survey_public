@@ -4,24 +4,61 @@ import { Model } from 'survey-core';
 import { json } from './json';
 
 let eerstereistijd = {"seconds": 2, "hours": 5, "months": 3};   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
-function changeGlobal(newVal: any) {
+let tweedereistijd = {"seconds": 2, "hours": 5, "months": 1};   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
+let derdereistijd = {"seconds": 2, "hours": 5, "months": 1};
+
+function changeGlobal(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
   eerstereistijd = newVal;
 }
+function changeGlobal2(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
+  tweedereistijd = newVal;
+}
+function changeGlobal3(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
+  derdereistijd = newVal;
+}
 
-function formatObject(obj: { [key: string]: number }): string {      //FUNCTIE OM REISTIJDEN NETJES UIT TE SCHRIJVEN IN VRAAGSTELLINGEN
+function formatObject(obj: { [key: string]: number }): string {
   const parts: string[] = [];
   for (const key in obj) {
       if (obj.hasOwnProperty(key)) {
-          parts.push(`${obj[key]} ${key}`);
+          const value = obj[key];
+          if (value === 0) {
+              continue; // Skip zero values
+          }
+          const unit = value === 1 ? getSingularForm(key) : key;
+          parts.push(`${value} ${unit}`);
       }
   }
   const formattedString = parts.join(', ');
   const lastIndex = formattedString.lastIndexOf(',');
   if (lastIndex !== -1) {
-      return `${formattedString.slice(0, lastIndex)} and${formattedString.slice(lastIndex + 1)}`;
+      return `${formattedString.slice(0, lastIndex)} en${formattedString.slice(lastIndex + 1)}`;
   }
   return formattedString;
 }
+
+// Function to get singular form of Dutch time units
+function getSingularForm(pluralForm: string): string {
+  switch (pluralForm) {
+      case "seconden":
+          return "seconde";
+      case "minuten":
+          return "minuut";
+      case "uren":
+          return "uur";
+      case "dagen":
+          return "dag";
+      case "weken":
+          return "week";
+      case "maanden":
+          return "maand";
+      case "jaren":
+          return "jaar";
+      default:
+          return pluralForm;
+  }
+}
+
 
 @Component({
   selector: 'app-root',
@@ -34,6 +71,7 @@ export class AppComponent implements OnInit {
   currentSize = 0;
   goeie_rang = false;
   surveyModel!: Model;
+
   conversionFactors: { [key: string]: number } = {
     "seconden": 1,
     "minuten": 60,
@@ -43,12 +81,15 @@ export class AppComponent implements OnInit {
     "maanden": 2628000,
     "jaren": 31536000
   };
+
   TotalSeconds = 0;
   TotalSeconds2 = 0;
+  TotalSeconds3 = 0;
   reistijdratio = 0;
   reistijdratio2 = 0;
+  reistijdratio3 = 0;
   gerangschikte_afstanden = 0;
-  //eerstereistijd = 0;
+  gerangschikte_groottes = 0;
   constructor(public visualisationService: VisualisationService) { }
 
   ngOnInit() {
@@ -94,6 +135,8 @@ export class AppComponent implements OnInit {
       value.splice(index, 1);
       this.updateQuestionTitles2(value, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
+      this.updateQuestionTitlesRTgrts(value, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
+      this.gerangschikte_groottes = value
     }
 
     else if (
@@ -154,7 +197,7 @@ export class AppComponent implements OnInit {
           'distance'
         );
       }
-      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
+      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, eerstereistijd, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
     }
 
     else if (
@@ -162,6 +205,7 @@ export class AppComponent implements OnInit {
       options.name === 'Reistijd_afstanden_23bis'
     ) {
       this.currentSize = value;
+      changeGlobal2(value)
       this.TotalSeconds2 = 0;
       this.reistijdratio2 = 0;
       Object.entries(this.currentSize).forEach(([unit, value]) => {
@@ -174,6 +218,29 @@ export class AppComponent implements OnInit {
       if (options.name === 'Reistijd_afstanden_23bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
+          'distance'
+        );
+      }
+      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, tweedereistijd, 'Reistijd_afstanden_12', 'Reistijd_afstanden_12bis', 'Reistijd_akkoord_afstanden_12', 'Reistijd_akkoord_afstanden_12bis', 1, 0)
+    }
+
+    else if (
+      options.name === 'Reistijd_afstanden_12' ||
+      options.name === 'Reistijd_afstanden_12bis'
+    ) {
+      this.currentSize = value;
+      this.TotalSeconds3 = 0;
+      this.reistijdratio3 = 0;
+      Object.entries(this.currentSize).forEach(([unit, value]) => {
+        if (this.conversionFactors.hasOwnProperty(unit)) {
+          this.TotalSeconds3 += value * this.conversionFactors[unit];
+        }
+      });
+      this.reistijdratio3 = this.TotalSeconds2 / this.TotalSeconds3
+      if (this.reistijdratio3 < 1) { throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (options.name === 'Reistijd_afstanden_12bis') {
+        this.visualisationService.triggerVisualisation(
+          this.reistijdratio3,
           'distance'
         );
       }
@@ -206,7 +273,53 @@ export class AppComponent implements OnInit {
           'size'
         );
       }
+    }
 
+    if (
+      options.name === 'Reistijd_groottes_23' ||                         //TRIGGER VISUALISATIE VAN GROOTTE VRAGEN - REISTIJDEN
+      options.name === 'Reistijd_groottes_23bis'
+    ) {
+      this.currentSize = value;
+      changeGlobal3(value);
+      this.TotalSeconds = 0;
+      this.reistijdratio = 0;
+      Object.entries(this.currentSize).forEach(([unit, value]) => {
+        if (this.conversionFactors.hasOwnProperty(unit)) {
+          this.TotalSeconds += value * this.conversionFactors[unit];
+        }
+      });
+      this.reistijdratio = 86400 / this.TotalSeconds
+      if (this.reistijdratio < 1) { throw new Error("De reistijd kan niet groter zijn dan 1 dag. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (options.name === 'Reistijd_groottes_23bis') {
+        this.visualisationService.triggerVisualisation(
+          this.reistijdratio,
+          'size'
+        );
+      }
+      this.updateQuestionTitlesRTgrts2(this.gerangschikte_groottes, derdereistijd, 'Reistijd_groottes_12', 'Reistijd_groottes_12bis', 'Reistijd_akkoord_groottes_12', 'Reistijd_akkoord_groottes_12bis', 1, 0)
+    }
+
+    if (
+      options.name === 'Reistijd_groottes_12' ||                         //TRIGGER VISUALISATIE VAN GROOTTE VRAGEN - REISTIJDEN
+      options.name === 'Reistijd_groottes_12bis'
+    ) {
+      this.currentSize = value;
+      //changeGlobal3(value);
+      this.TotalSeconds2 = 0;
+      this.reistijdratio2 = 0;
+      Object.entries(this.currentSize).forEach(([unit, value]) => {
+        if (this.conversionFactors.hasOwnProperty(unit)) {
+          this.TotalSeconds2 += value * this.conversionFactors[unit];
+        }
+      });
+      this.reistijdratio2 = this.TotalSeconds / this.TotalSeconds2
+      if (this.reistijdratio2 < 1) { throw new Error("De reistijd kan niet groter zijn dan 1 dag. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (options.name === 'Reistijd_groottes_23bis') {
+        this.visualisationService.triggerVisualisation(
+          this.reistijdratio2,
+          'size'
+        );
+      }
     }
 
     if (this.goeie_rang === true) {                                                 //FORMULERING ZEKERHEID VRAGEN: VERIFIEER OF ZON-STER GROOTSTE IS
@@ -273,11 +386,26 @@ export class AppComponent implements OnInit {
     this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
   }
 
-  updateQuestionTitlesRTafst2(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
-    this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' nog kleiner was dan de afstand'${value[value1]}'. Stel je voor dat je vorige antwoord exact juist was, en dat de denkbeeldige raket de afstand '${value[value1]}' dus kan afleggen op ${formatObject(eerstereistijd)}. Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
-    this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij ${formatObject(eerstereistijd)} doet over de afstand '${value[value1]}'?`;
+  updateQuestionTitlesRTafst2(value: any, reistijd: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
+    this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' nog kleiner was dan de afstand '${value[value1]}'. Stel je voor dat je vorige antwoord exact juist was, en dat de denkbeeldige raket de afstand '${value[value1]}' dus kan afleggen op ${formatObject(reistijd)}. Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
+    this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij ${formatObject(reistijd)} doet over de afstand '${value[value1]}'?`;
     this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
     this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+  }
+
+  updateQuestionTitlesRTgrts(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
+    this.surveyModel.getQuestionByName(question1).title = `Je rangschikte daarnet de ${value[value2]} als een kleiner hemellichaam dan de de ${value[value1]}. Stel je voor dat een denkbeeldig vliegtuig een volledig toertje rond de ${value[value1]} kan vliegen op 1 dag tijd (24 uur). Hoe lang zou dat vliegtuig er dan over doen om een volledig toertje rond de ${value[value2]} te vliegen?`;
+    this.surveyModel.getQuestionByName(question1).description = `Het vliegtuig vliegt steeds vlak boven het oppervlak van de hemellichamen, dus je hoeft geen rekening te houden met extra afstand vanwege de hoogte van de vlucht.`
+    this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet het vliegtuig over een toertje rond de ${value[value2]}, als je weet dat hij 1 dag doet over een toertje rond de ${value[value1]}?`;
+    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+    this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+  }
+  updateQuestionTitlesRTgrts2(value: any, reistijd: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
+    this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value2]} nog kleiner was dan de ${value[value1]}. Stel je voor dat je vorige antwoord exact juist was, en dat het denkbeeldige vliegtuig dus een toertje rond de ${value[value1]} kan vliegen op ${formatObject(reistijd)}. Hoe lang zou het vliegtuig dan doen over een toertje rond de ${value[value2]}?`;
+    this.surveyModel.getQuestionByName(question1).description = `Het vliegtuig vliegt steeds vlak boven het oppervlak van de hemellichamen, dus je hoeft geen rekening te houden met extra afstand vanwege de hoogte van de vlucht.`
+    this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet het vliegtuig over een toertje rond de ${value[value2]}, als je weet dat hij ${formatObject(reistijd)} doet over een toertje rond de ${value[value1]}?`;
+    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+    this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
   }
 
   //UITSCHRIJVEN VAN GROOTTE VRAGEN FORMULERING
@@ -330,19 +458,38 @@ export class AppComponent implements OnInit {
         'distance'
       );
     }
+    if (object.name === 'page25') {
+      this.visualisationService.triggerVisualisation(
+        this.reistijdratio3,
+        'distance'
+      );
+    }
     if (object.name === 'page13' || object.name === 'page16') {
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         'size'
       )
     }
-    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22') {
+    if (object.name === 'page28') {
+      this.visualisationService.triggerVisualisation(
+        this.reistijdratio,
+        'size'
+      )
+    }
+    if (object.name === 'page31') {
+      this.visualisationService.triggerVisualisation(
+        this.reistijdratio2,
+        'size'
+      )
+    }
+
+    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31') {
       this.visualisationService.triggerHideVisualisation();
     }
   }
 
   handleAfterRenderQuestion(options: any) {
-    if (options.question.jsonObj.name === 'Akkoord_afstanden_34bis' || options.question.jsonObj.name === 'Akkoord_afstanden_23bis' || options.question.jsonObj.name === 'Akkoord_afstanden_12bis') {
+    if (options.question.jsonObj.name === 'Akkoord_afstanden_34bis' || options.question.jsonObj.name === 'Akkoord_afstanden_23bis' || options.question.jsonObj.name === 'Akkoord_afstanden_12bis') {               //waarom is er geen analoog van deze code voor sizes??
       console.log(options.question.jsonObj);
       this.visualisationService.triggerVisualisation(
         this.currentSize,
@@ -361,6 +508,27 @@ export class AppComponent implements OnInit {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
         'distance'
+      );
+    }
+    if (options.question.jsonObj.name === 'Reistijd_akkoord_afstanden_12bis') {
+      console.log(options.question.jsonObj);
+      this.visualisationService.triggerVisualisation(
+        this.reistijdratio3,
+        'distance'
+      );
+    }
+    if (options.question.jsonObj.name === 'Reistijd_akkoord_groottes_23bis') {
+      console.log(options.question.jsonObj);
+      this.visualisationService.triggerVisualisation(
+        this.reistijdratio,
+        'size'
+      );
+    }
+    if (options.question.jsonObj.name === 'Reistijd_akkoord_groottes_12bis') {
+      console.log(options.question.jsonObj);
+      this.visualisationService.triggerVisualisation(
+        this.reistijdratio2,
+        'size'
       );
     }
   }
