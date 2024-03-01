@@ -74,7 +74,7 @@ export const json = {
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
-                    "title": "Rangschik van kleinste (1) naar grootste (3) hemellichaam",
+                    "title": "Rangschik van kleinste (1) naar grootste (4) hemellichaam",
                     "choices": [
                         "Aarde",
                         "Maan",
@@ -598,6 +598,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_afstanden_34",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -737,6 +738,7 @@ export const json = {
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconden",
+                            "isRequired": true,
                             "validators": [
                                 {
                                     "type": "numeric",
@@ -868,6 +870,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_afstanden_23",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -1001,6 +1004,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_afstanden_23bis",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -1138,6 +1142,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_afstanden_12",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -1271,6 +1276,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_afstanden_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -1407,6 +1413,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_groottes_23",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -1488,6 +1495,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_groottes_23bis",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -1573,6 +1581,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_groottes_12",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
@@ -1654,6 +1663,7 @@ export const json = {
                     "type": "multipletext",
                     "name": "Reistijd_groottes_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
+                    "isRequired": true,
                     "items": [
                         {
                             "name": "seconden",
