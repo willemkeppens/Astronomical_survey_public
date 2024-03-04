@@ -384,14 +384,14 @@ export class AppComponent implements OnInit {
   updateQuestionTitlesRTafst(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat '${value[value1]}' de grootste afstand uit de rij was, en de afstand '${value[value2]}' de tweede grootste. Stel je voor dat een denkbeeldige raket de afstand '${value[value1]}' kan afleggen op 4 jaar tijd (± 1500 dagen). Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
     this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij 4 jaar doet over de afstand '${value[value1]}'?`;
-    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
+    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van de raket omrekenen naar een afstand en op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
     this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
   }
 
   updateQuestionTitlesRTafst2(value: any, reistijd: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' nog kleiner was dan de afstand '${value[value1]}'. Stel je voor dat je vorige antwoord exact juist was, en dat de denkbeeldige raket de afstand '${value[value1]}' dus kan afleggen op ${formatObject(reistijd)}. Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
     this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij ${formatObject(reistijd)} doet over de afstand '${value[value1]}'?`;
-    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
+    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van de raket omrekenen naar een afstand en op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
     this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
   }
 
@@ -399,14 +399,14 @@ export class AppComponent implements OnInit {
     this.surveyModel.getQuestionByName(question1).title = `Je rangschikte daarnet de ${value[value2]} als een kleiner hemellichaam dan de de ${value[value1]}. Stel je voor dat een denkbeeldig vliegtuig een volledig toertje rond de ${value[value1]} kan vliegen op 1 dag tijd (24 uur). Hoe lang zou dat vliegtuig er dan over doen om een volledig toertje rond de ${value[value2]} te vliegen?`;
     this.surveyModel.getQuestionByName(question1).description = `Het vliegtuig vliegt steeds vlak boven het oppervlak van de hemellichamen, dus je hoeft geen rekening te houden met extra afstand vanwege de hoogte van de vlucht.`
     this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet het vliegtuig over een toertje rond de ${value[value2]}, als je weet dat hij 1 dag doet over een toertje rond de ${value[value1]}?`;
-    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van het vliegtuig omrekenen naar een afstand en op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
     this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
   }
   updateQuestionTitlesRTgrts2(value: any, reistijd: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value2]} nog kleiner was dan de ${value[value1]}. Stel je voor dat je vorige antwoord exact juist was, en dat het denkbeeldige vliegtuig dus een toertje rond de ${value[value1]} kan vliegen op ${formatObject(reistijd)}. Hoe lang zou het vliegtuig dan doen over een toertje rond de ${value[value2]}?`;
     this.surveyModel.getQuestionByName(question1).description = `Het vliegtuig vliegt steeds vlak boven het oppervlak van de hemellichamen, dus je hoeft geen rekening te houden met extra afstand vanwege de hoogte van de vlucht.`
     this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet het vliegtuig over een toertje rond de ${value[value2]}, als je weet dat hij ${formatObject(reistijd)} doet over een toertje rond de ${value[value1]}?`;
-    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+    this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van het vliegtuig omrekenen naar een afstand en op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
     this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
   }
 
@@ -430,13 +430,17 @@ export class AppComponent implements OnInit {
   }
 
   updateQuestionTitles3(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
+    const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
+    const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
     this.surveyModel.getQuestionByName(
-      question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${value * 0.5} en ${value * 1.5} ligt?`;
+      question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
   }
 
   updateQuestionTitles4(value: number, question1: string) {          //UITSCHRIJVEN VAN ZEKERHEID VRAAG ALS ZON-STER GROOTSTE IS
+    const minValue = (value * 0.1 % 1 === 0 ? (value * 0.1) : (value * 0.1).toFixed(1));
+    const maxValue = (value * 10 % 1 === 0 ? (value * 10) : (value * 10).toFixed(1));
     this.surveyModel.getQuestionByName(
-      question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${value * 0.1} en ${value * 10} ligt?`;
+      question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
   }
 
 

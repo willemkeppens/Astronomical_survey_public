@@ -47,12 +47,22 @@ export const json = {
                 {
                     "type": "comment",
                     "name": "Astronomie",
-                    "title": "Astronomie geleerd op school? Wat en wanneer?",
+                    "title": "Heb je ooit iets over sterrenkunde geleerd op school? Zo ja, wat en wanneer?",
                     // "isRequired": true
                 }
             ],
             "description": "Inleiding",
             "title": "Enquête: Astronomische groottes en afstanden "
+        },
+        {
+            "name": "page100",
+            "elements": [
+             {
+              "type": "expression",
+              "name": "question24",
+              "title": "In deze enquête willen we graag jouw inschattingen over groottes en afstanden in de ruimte meten. De resultaten van deze test zijn volstrekt anoniem, jouw naam zal dus nooit genoemd worden. Het is goed mogelijk dat je het antwoord op sommige vragen echt niet weet, en dat je dus moet gokken. Dat is helemaal niet erg. We geven je regelmatig de kans om aan te geven of een bepaald antwoord een willekeurige gok was. Als je antwoord geen willekeurige gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
+             }
+            ]
         },
         //RANKING QUESTIONS
         {
@@ -608,7 +618,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -621,7 +631,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -634,7 +644,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -647,7 +657,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -660,20 +670,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
-                                    "text": "Voer een getal groter dan 0 in."
-                                }
-                            ]
-                        },
-                        {
-                            "name": "maanden",
-                            "placeholder": "0",
-                            "inputType": "number",
-                            "title": "maanden",
-                            "validators": [
-                                {
-                                    "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -686,7 +683,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -742,7 +739,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -755,7 +752,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -768,7 +765,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -781,7 +778,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -794,20 +791,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
-                                    "text": "Voer een getal groter dan 0 in."
-                                }
-                            ]
-                        },
-                        {
-                            "name": "maanden",
-                            "placeholder": "0",
-                            "inputType": "number",
-                            "title": "maanden",
-                            "validators": [
-                                {
-                                    "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -820,7 +804,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -880,7 +864,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -893,7 +877,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -906,7 +890,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -919,7 +903,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -932,20 +916,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
-                                    "text": "Voer een getal groter dan 0 in."
-                                }
-                            ]
-                        },
-                        {
-                            "name": "maanden",
-                            "placeholder": "0",
-                            "inputType": "number",
-                            "title": "maanden",
-                            "validators": [
-                                {
-                                    "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -958,7 +929,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1014,7 +985,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1027,7 +998,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1040,7 +1011,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1053,7 +1024,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1066,20 +1037,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
-                                    "text": "Voer een getal groter dan 0 in."
-                                }
-                            ]
-                        },
-                        {
-                            "name": "maanden",
-                            "placeholder": "0",
-                            "inputType": "number",
-                            "title": "maanden",
-                            "validators": [
-                                {
-                                    "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1092,7 +1050,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1152,7 +1110,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1165,7 +1123,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1178,7 +1136,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1191,7 +1149,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1204,20 +1162,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
-                                    "text": "Voer een getal groter dan 0 in."
-                                }
-                            ]
-                        },
-                        {
-                            "name": "maanden",
-                            "placeholder": "0",
-                            "inputType": "number",
-                            "title": "maanden",
-                            "validators": [
-                                {
-                                    "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1230,7 +1175,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1286,7 +1231,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1299,7 +1244,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1312,7 +1257,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1325,7 +1270,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1338,20 +1283,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
-                                    "text": "Voer een getal groter dan 0 in."
-                                }
-                            ]
-                        },
-                        {
-                            "name": "maanden",
-                            "placeholder": "0",
-                            "inputType": "number",
-                            "title": "maanden",
-                            "validators": [
-                                {
-                                    "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1364,7 +1296,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1423,7 +1355,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1436,7 +1368,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1449,7 +1381,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1505,7 +1437,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1518,7 +1450,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1531,7 +1463,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1591,7 +1523,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1604,7 +1536,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1617,7 +1549,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1673,7 +1605,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1686,7 +1618,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]
@@ -1699,7 +1631,7 @@ export const json = {
                             "validators": [
                                 {
                                     "type": "numeric",
-                                    "minValue": 0,
+                                    "minValue": 1e-100,
                                     "text": "Voer een getal groter dan 0 in."
                                 }
                             ]

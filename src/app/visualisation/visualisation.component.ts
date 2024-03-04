@@ -56,6 +56,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   changline(value: number) {
     let percent = (1 / value) * 100;
     this.indicatorLeft = `calc(${percent}% + 5.5px)`;
+    //this.indicatorLeft = `calc(${percent}% * (100% - 11px) + 5.5px)`;       //to correct for right edge when percent is close to 100. does not work
   }
 
   hideVisualization(): void {
