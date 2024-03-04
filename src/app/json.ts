@@ -1673,5 +1673,9 @@ export const json = {
 
         },
     ],
-    "allowResizeComment": false
+    "allowResizeComment": false,
+    "showPrevButton": false,
+    "pagePrevText": "Vorige",
+    "pageNextText": "Volgende",
+    "completeText": "Voltooien"
 }
