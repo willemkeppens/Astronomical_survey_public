@@ -148,9 +148,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_afstanden_34",
+                    "visibleIf": "{Akkoord_afstanden_34} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34",
-                    "visibleIf": "{Akkoord_afstanden_34} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Gok_afstanden_34} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -200,9 +209,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_afstanden_34bis",
+                    "visibleIf": "{Akkoord_afstanden_34bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34bis",
-                    "visibleIf": "{Akkoord_afstanden_34bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Gok_afstanden_34bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
