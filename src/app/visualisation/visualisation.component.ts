@@ -68,9 +68,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   resize(value: number) {
     let inp1 = 5;
     let inp2 = value;
-    if (inp2 > 800) {
-      inp1 = 1
-    } else if (inp2 > 250) {
+    if (inp2 > 250) {
       inp1 = 2;
     } else if (inp2 < 30){
       inp1 = 25;
