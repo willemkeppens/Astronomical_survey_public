@@ -19,24 +19,26 @@ function changeGlobal3(newVal: any) {                //FUNCTIE OM GLOBAL VARIABL
 }
 
 function formatObject(obj: { [key: string]: number }): string {
+  const unitOrder: string[] = ["jaren", "maanden", "weken", "dagen", "uren", "minuten", "seconden"];
   const parts: string[] = [];
-  for (const key in obj) {
-      if (obj.hasOwnProperty(key)) {
-          const value = obj[key];
-          if (value === 0) {
-              continue; // Skip zero values
-          }
-          const unit = value === 1 ? getSingularForm(key) : key;
-          parts.push(`${value} ${unit}`);
-      }
+
+  for (const unit of unitOrder) {
+    if (obj[unit]) {
+      const value = obj[unit];
+      const unitString = value === 1 ? getSingularForm(unit) : unit;
+      parts.push(`${value} ${unitString}`);
+    }
   }
+
   const formattedString = parts.join(', ');
   const lastIndex = formattedString.lastIndexOf(',');
   if (lastIndex !== -1) {
-      return `${formattedString.slice(0, lastIndex)} en${formattedString.slice(lastIndex + 1)}`;
+    return `${formattedString.slice(0, lastIndex)} en${formattedString.slice(lastIndex + 1)}`;
   }
   return formattedString;
 }
+
+
 
 // Function to get singular form of Dutch time units
 function getSingularForm(pluralForm: string): string {
@@ -51,14 +53,50 @@ function getSingularForm(pluralForm: string): string {
           return "dag";
       case "weken":
           return "week";
-      case "maanden":
-          return "maand";
       case "jaren":
           return "jaar";
       default:
           return pluralForm;
   }
 }
+
+const conversionFactors: { [key: string]: number } = {
+  "seconden": 1,
+  "minuten": 60,
+  "uren": 3600,
+  "dagen": 86400,
+  "weken": 604800,
+  "jaren": 31536000
+};
+
+function convertSeconds(seconds: number): { [key: string]: number } {
+  const result: { [key: string]: number } = {};
+
+  // Iterate through conversion factors in reverse order
+  const units = Object.keys(conversionFactors).reverse();
+
+  // Iterate through units
+  for (const unit of units) {
+      const factor = conversionFactors[unit];
+      // Calculate the amount of unit
+      const amount = Math.floor(seconds / factor);
+      // Update result with the integer part
+      result[unit] = amount;
+      // Update remaining seconds
+      seconds -= amount * factor;
+  }
+
+  // Handle fractional part
+  if (seconds > 0) {
+      // Calculate the number of decimal places needed
+      const decimalPlaces = Math.max(0, Math.ceil(-Math.log10(seconds))+1);
+      // Limit fractional part to the calculated number of decimal places
+      result["seconden"] = (result["seconden"] || 0) + parseFloat(seconds.toFixed(decimalPlaces));
+  }
+
+  return result;
+}
+
 
 
 @Component({
@@ -79,7 +117,6 @@ export class AppComponent implements OnInit {
     "uren": 3600,
     "dagen": 86400,
     "weken": 604800,
-    "maanden": 2628000,
     "jaren": 31536000
   };
 
@@ -199,7 +236,16 @@ export class AppComponent implements OnInit {
           'distance'
         );
       }
-      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, eerstereistijd, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
+      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, eerstereistijd, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1);
+      console.log(this.goeie_rang)
+      if (this.goeie_rang === true) {
+        this.updateQuestionTitles6(this.TotalSeconds, 'Reistijd_zekerheid_afstanden_34');
+        this.updateQuestionTitles6(this.TotalSeconds, 'Reistijd_zekerheid_afstanden_34bis');
+      }
+      else {
+        this.updateQuestionTitles5(this.TotalSeconds, 'Reistijd_zekerheid_afstanden_34');
+        this.updateQuestionTitles5(this.TotalSeconds, 'Reistijd_zekerheid_afstanden_34bis');
+      }
     }
 
     else if (
@@ -223,7 +269,9 @@ export class AppComponent implements OnInit {
           'distance'
         );
       }
-      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, tweedereistijd, 'Reistijd_afstanden_12', 'Reistijd_afstanden_12bis', 'Reistijd_akkoord_afstanden_12', 'Reistijd_akkoord_afstanden_12bis', 1, 0)
+      this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, tweedereistijd, 'Reistijd_afstanden_12', 'Reistijd_afstanden_12bis', 'Reistijd_akkoord_afstanden_12', 'Reistijd_akkoord_afstanden_12bis', 1, 0);
+      this.updateQuestionTitles5(this.TotalSeconds2, 'Reistijd_zekerheid_afstanden_23');
+      this.updateQuestionTitles5(this.TotalSeconds2, 'Reistijd_zekerheid_afstanden_23bis');
     }
 
     else if (
@@ -246,6 +294,8 @@ export class AppComponent implements OnInit {
           'distance'
         );
       }
+      this.updateQuestionTitles5(this.TotalSeconds3, 'Reistijd_zekerheid_afstanden_12');
+      this.updateQuestionTitles5(this.TotalSeconds3, 'Reistijd_zekerheid_afstanden_12bis');
     }
 
     else if (
@@ -299,6 +349,8 @@ export class AppComponent implements OnInit {
         );
       }
       this.updateQuestionTitlesRTgrts2(this.gerangschikte_groottes, derdereistijd, 'Reistijd_groottes_12', 'Reistijd_groottes_12bis', 'Reistijd_akkoord_groottes_12', 'Reistijd_akkoord_groottes_12bis', 1, 0)
+      this.updateQuestionTitles5(this.TotalSeconds, 'Reistijd_zekerheid_groottes_23');
+      this.updateQuestionTitles5(this.TotalSeconds, 'Reistijd_zekerheid_groottes_23bis');
     }
 
     if (
@@ -322,6 +374,8 @@ export class AppComponent implements OnInit {
           'size'
         );
       }
+      this.updateQuestionTitles5(this.TotalSeconds2, 'Reistijd_zekerheid_groottes_12');
+      this.updateQuestionTitles5(this.TotalSeconds2, 'Reistijd_zekerheid_groottes_12bis');
     }
 
     if (this.goeie_rang === true) {                                                 //FORMULERING ZEKERHEID VRAGEN: VERIFIEER OF ZON-STER GROOTSTE IS
@@ -358,7 +412,7 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles3(value, 'Zekerheid_groottes_12')
     } else if (options.name === 'Groottes_12bis') {
       this.updateQuestionTitles3(value, 'Zekerheid_groottes_12bis')
-    }
+    } 
   }
 
   //UITSCHRIJVEN VAN AFSTANDEN VRAGEN FORMULERING
@@ -444,6 +498,16 @@ export class AppComponent implements OnInit {
     const maxValue = (value * 10 % 1 === 0 ? (value * 10) : (value * 10).toFixed(1));
     this.surveyModel.getQuestionByName(
       question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+  }
+
+  updateQuestionTitles5(value: number, question1: string) {          //UITSCHRIJVEN VAN ZEKERHEID VRAAG ALS ZON-STER GROOTSTE IS
+    this.surveyModel.getQuestionByName(
+      question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value*0.5))}, maar minder is dan ${formatObject(convertSeconds(value*1.5))}?`;
+  }
+
+  updateQuestionTitles6(value: number, question1: string) {          //UITSCHRIJVEN VAN ZEKERHEID VRAAG ALS ZON-STER GROOTSTE IS
+    this.surveyModel.getQuestionByName(
+      question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value*0.1))}, maar minder is dan ${formatObject(convertSeconds(value*10))}?`;
   }
 
 

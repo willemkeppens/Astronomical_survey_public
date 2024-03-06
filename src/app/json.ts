@@ -159,7 +159,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34",
-                    "visibleIf": "{Gok_afstanden_34} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_afstanden_34} = true && {Gok_afstanden_34} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -220,7 +220,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34bis",
-                    "visibleIf": "{Gok_afstanden_34bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_afstanden_34bis} = true && {Gok_afstanden_34bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -267,9 +267,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_afstanden_23",
+                    "visibleIf": "{Akkoord_afstanden_23} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23",
-                    "visibleIf": "{Akkoord_afstanden_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_afstanden_23} = true && {Gok_afstanden_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -319,9 +328,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_afstanden_23bis",
+                    "visibleIf": "{Akkoord_afstanden_23bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_23bis",
-                    "visibleIf": "{Akkoord_afstanden_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_afstanden_23bis} = true && {Gok_afstanden_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -367,9 +385,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_afstanden_12",
+                    "visibleIf": "{Akkoord_afstanden_12} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_12",
-                    "visibleIf": "{Akkoord_afstanden_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_afstanden_12} = true && {Gok_afstanden_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -419,9 +446,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_afstanden_12bis",
+                    "visibleIf": "{Akkoord_afstanden_12bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_afstanden_12bis",
-                    "visibleIf": "{Akkoord_afstanden_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_afstanden_12bis} = true && {Gok_afstanden_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -478,9 +514,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_groottes_23",
+                    "visibleIf": "{Akkoord_groottes_23} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_groottes_23",
-                    "visibleIf": "{Akkoord_groottes_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_groottes_23} = true && {Gok_groottes_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -530,9 +575,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_groottes_23bis",
+                    "visibleIf": "{Akkoord_groottes_23bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_groottes_23bis",
-                    "visibleIf": "{Akkoord_groottes_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_groottes_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -578,9 +632,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_groottes_12",
+                    "visibleIf": "{Akkoord_groottes_12} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_groottes_12",
-                    "visibleIf": "{Akkoord_groottes_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_groottes_12} = true && {Gok_groottes_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -630,9 +693,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Gok_groottes_12bis",
+                    "visibleIf": "{Akkoord_groottes_12bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Zekerheid_groottes_12bis",
-                    "visibleIf": "{Akkoord_groottes_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_groottes_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -761,9 +833,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_afstanden_34",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_34} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_afstanden_34",
-                    "visibleIf": "{Reistijd_akkoord_afstanden_34} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_afstanden_34} = true && {Reistijd_gok_afstanden_34} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -791,7 +872,6 @@ export const json = {
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconden",
-                            "isRequired": true,
                             "validators": [
                                 {
                                     "type": "numeric",
@@ -885,9 +965,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_afstanden_34bis",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_34bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_afstanden_34bis",
-                    "visibleIf": "{Reistijd_akkoord_afstanden_34bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_afstanden_34bis} = true && {Reistijd_gok_afstanden_34bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1007,9 +1096,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_afstanden_23",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_23} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_afstanden_23",
-                    "visibleIf": "{Reistijd_akkoord_afstanden_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_afstanden_23} = true && {Reistijd_gok_afstanden_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1131,9 +1229,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_afstanden_23bis",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_23bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_afstanden_23bis",
-                    "visibleIf": "{Reistijd_akkoord_afstanden_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_afstanden_23bis} = true && {Reistijd_gok_afstanden_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1253,9 +1360,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_afstanden_12",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_12} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_afstanden_12",
-                    "visibleIf": "{Reistijd_akkoord_afstanden_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_afstanden_12} = true && {Reistijd_gok_afstanden_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1377,9 +1493,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_afstanden_12bis",
+                    "visibleIf": "{Reistijd_akkoord_afstanden_12bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_afstanden_12bis",
-                    "visibleIf": "{Reistijd_akkoord_afstanden_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_afstanden_12bis} = true && {Reistijd_gok_afstanden_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1470,9 +1595,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_groottes_23",
+                    "visibleIf": "{Reistijd_akkoord_groottes_23} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_groottes_23",
-                    "visibleIf": "{Reistijd_akkoord_groottes_23} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_groottes_23} = true && {Reistijd_gok_groottes_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1555,9 +1689,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_groottes_23bis",
+                    "visibleIf": "{Reistijd_akkoord_groottes_23bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_groottes_23bis",
-                    "visibleIf": "{Reistijd_akkoord_groottes_23bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_groottes_23bis} = true && {Reistijd_gok_groottes_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1638,9 +1781,18 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_groottes_12",
+                    "visibleIf": "{Reistijd_akkoord_groottes_12} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_groottes_12",
-                    "visibleIf": "{Reistijd_akkoord_groottes_12} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_groottes_12} = true && {Reistijd_gok_groottes_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
@@ -1723,9 +1875,18 @@ export const json = {
                     ]
                 },
                 {
+                    "type": "boolean",
+                    "name": "Reistijd_gok_groottes_12bis",
+                    "visibleIf": "{Reistijd_akkoord_groottes_12bis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
                     "type": "text",
                     "name": "Reistijd_zekerheid_groottes_12bis",
-                    "visibleIf": "{Reistijd_akkoord_groottes_12bis} = true",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "visibleIf": "{Reistijd_akkoord_groottes_12bis} = true && {Reistijd_gok_groottes_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
