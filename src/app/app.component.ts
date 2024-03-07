@@ -1,12 +1,14 @@
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
-import { Model } from 'survey-core';
+import { Model, FunctionFactory } from 'survey-core';
 import { json } from './json';
 
+let tijdValidator = true;
+let tempTijdValidator = tijdValidator;
 
-let eerstereistijd = {"seconds": 2, "hours": 5, "months": 3};   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
-let tweedereistijd = {"seconds": 2, "hours": 5, "months": 1};   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
-let derdereistijd = {"seconds": 2, "hours": 5, "months": 1};
+let eerstereistijd = { "seconds": 2, "hours": 5, "months": 3 };   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
+let tweedereistijd = { "seconds": 2, "hours": 5, "months": 1 };   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
+let derdereistijd = { "seconds": 2, "hours": 5, "months": 1 };
 
 function changeGlobal(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
   eerstereistijd = newVal;
@@ -39,24 +41,28 @@ function formatObject(obj: { [key: string]: number }): string {
 }
 
 
+function validateTime() {
+  return tijdValidator;
+}
 
+FunctionFactory.Instance.register("validateTime", validateTime);
 // Function to get singular form of Dutch time units
 function getSingularForm(pluralForm: string): string {
   switch (pluralForm) {
-      case "seconden":
-          return "seconde";
-      case "minuten":
-          return "minuut";
-      case "uren":
-          return "uur";
-      case "dagen":
-          return "dag";
-      case "weken":
-          return "week";
-      case "jaren":
-          return "jaar";
-      default:
-          return pluralForm;
+    case "seconden":
+      return "seconde";
+    case "minuten":
+      return "minuut";
+    case "uren":
+      return "uur";
+    case "dagen":
+      return "dag";
+    case "weken":
+      return "week";
+    case "jaren":
+      return "jaar";
+    default:
+      return pluralForm;
   }
 }
 
@@ -77,21 +83,21 @@ function convertSeconds(seconds: number): { [key: string]: number } {
 
   // Iterate through units
   for (const unit of units) {
-      const factor = conversionFactors[unit];
-      // Calculate the amount of unit
-      const amount = Math.floor(seconds / factor);
-      // Update result with the integer part
-      result[unit] = amount;
-      // Update remaining seconds
-      seconds -= amount * factor;
+    const factor = conversionFactors[unit];
+    // Calculate the amount of unit
+    const amount = Math.floor(seconds / factor);
+    // Update result with the integer part
+    result[unit] = amount;
+    // Update remaining seconds
+    seconds -= amount * factor;
   }
 
   // Handle fractional part
   if (seconds > 0) {
-      // Calculate the number of decimal places needed
-      const decimalPlaces = Math.max(0, Math.ceil(-Math.log10(seconds))+1);
-      // Limit fractional part to the calculated number of decimal places
-      result["seconden"] = (result["seconden"] || 0) + parseFloat(seconds.toFixed(decimalPlaces));
+    // Calculate the number of decimal places needed
+    const decimalPlaces = Math.max(0, Math.ceil(-Math.log10(seconds)) + 1);
+    // Limit fractional part to the calculated number of decimal places
+    result["seconden"] = (result["seconden"] || 0) + parseFloat(seconds.toFixed(decimalPlaces));
   }
 
   return result;
@@ -140,6 +146,9 @@ export class AppComponent implements OnInit {
     survey.focusFirstQuestionAutomatic = false;
 
     survey.onValueChanged.add((sender: any, options: any) => {
+      tijdValidator = tempTijdValidator;
+      console.log(tijdValidator, tempTijdValidator);
+      survey.getQuestionByName("Reistijd_afstanden_34").validate();
       this.handleValueChanged(options);
     });
 
@@ -228,8 +237,16 @@ export class AppComponent implements OnInit {
         }
       });
       this.reistijdratio = 126144000 / this.TotalSeconds
-      if (this.reistijdratio < 1) {throw new Error("De reistijd kan niet groter zijn dan 4 jaar. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
-     
+      console.log(this.TotalSeconds);
+      console.log(this.reistijdratio);
+      if (this.reistijdratio < 1) {  // throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); 
+        console.log(false);
+        tempTijdValidator = false;
+      } else {
+        console.log(true);
+        tempTijdValidator = true;
+      }
+
       if (options.name === 'Reistijd_afstanden_34bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio,
@@ -237,7 +254,6 @@ export class AppComponent implements OnInit {
         );
       }
       this.updateQuestionTitlesRTafst2(this.gerangschikte_afstanden, eerstereistijd, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1);
-      console.log(this.goeie_rang)
       if (this.goeie_rang === true) {
         this.updateQuestionTitles6(this.TotalSeconds, 'Reistijd_zekerheid_afstanden_34');
         this.updateQuestionTitles6(this.TotalSeconds, 'Reistijd_zekerheid_afstanden_34bis');
@@ -262,7 +278,12 @@ export class AppComponent implements OnInit {
         }
       });
       this.reistijdratio2 = this.TotalSeconds / this.TotalSeconds2
-      if (this.reistijdratio2 < 1) { throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (this.reistijdratio2 < 1) {
+        // throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); 
+        tempTijdValidator = false;
+      } else {
+        tempTijdValidator = true;
+      }
       if (options.name === 'Reistijd_afstanden_23bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
@@ -287,7 +308,11 @@ export class AppComponent implements OnInit {
         }
       });
       this.reistijdratio3 = this.TotalSeconds2 / this.TotalSeconds3
-      if (this.reistijdratio3 < 1) { throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (this.reistijdratio3 < 1) {  // throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); 
+        tempTijdValidator = false;
+      } else {
+        tempTijdValidator = true;
+      }          //Error werkt nog niet
       if (options.name === 'Reistijd_afstanden_12bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio3,
@@ -341,7 +366,11 @@ export class AppComponent implements OnInit {
         }
       });
       this.reistijdratio = 86400 / this.TotalSeconds
-      if (this.reistijdratio < 1) { throw new Error("De reistijd kan niet groter zijn dan 1 dag. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (this.reistijdratio < 1) {  // throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); 
+        tempTijdValidator = false;
+      } else {
+        tempTijdValidator = true;
+      }
       if (options.name === 'Reistijd_groottes_23bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio,
@@ -367,7 +396,11 @@ export class AppComponent implements OnInit {
         }
       });
       this.reistijdratio2 = this.TotalSeconds / this.TotalSeconds2
-      if (this.reistijdratio2 < 1) { throw new Error("De reistijd kan niet groter zijn dan 1 dag. Geef een nieuwe, kleinere reistijd in."); }            //Error werkt nog niet
+      if (this.reistijdratio2 < 1) { // throw new Error("De reistijd kan niet groter zijn dan de vorige. Geef een nieuwe, kleinere reistijd in."); 
+        tempTijdValidator = false;
+      } else {
+        tempTijdValidator = true;
+      }
       if (options.name === 'Reistijd_groottes_12bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
@@ -412,7 +445,7 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles3(value, 'Zekerheid_groottes_12')
     } else if (options.name === 'Groottes_12bis') {
       this.updateQuestionTitles3(value, 'Zekerheid_groottes_12bis')
-    } 
+    }
   }
 
   //UITSCHRIJVEN VAN AFSTANDEN VRAGEN FORMULERING
@@ -502,12 +535,12 @@ export class AppComponent implements OnInit {
 
   updateQuestionTitles5(value: number, question1: string) {          //UITSCHRIJVEN VAN ZEKERHEID VRAAG ALS ZON-STER GROOTSTE IS
     this.surveyModel.getQuestionByName(
-      question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value*0.5))}, maar minder is dan ${formatObject(convertSeconds(value*1.5))}?`;
+      question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value * 0.5))}, maar minder is dan ${formatObject(convertSeconds(value * 1.5))}?`;
   }
 
   updateQuestionTitles6(value: number, question1: string) {          //UITSCHRIJVEN VAN ZEKERHEID VRAAG ALS ZON-STER GROOTSTE IS
     this.surveyModel.getQuestionByName(
-      question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value*0.1))}, maar minder is dan ${formatObject(convertSeconds(value*10))}?`;
+      question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value * 0.1))}, maar minder is dan ${formatObject(convertSeconds(value * 10))}?`;
   }
 
 
