@@ -160,15 +160,12 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_afstanden_34",
                     "visibleIf": "{Akkoord_afstanden_34} = true && {Gok_afstanden_34} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",   //De tekst binnen de haakjes zou er niet hoeven te staan als de startTekst en endTekst zouden werken
+                    "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "defaultValue": 464,
                     "inputType": "range",
-                    "min": "0",
-                    "max": "1000",
-                    "defaultValueExpression": 500,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker",
-                    "isRequired": true
+                    "min": 1,
+                    "max": 1000
                 }
             ]
         },
@@ -185,7 +182,7 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 1,
+                            "minValue": 123,
                             "text": "Voer een getal groter dan 1 in."
                         }
                     ],
@@ -223,13 +220,10 @@ export const json = {
                     "visibleIf": "{Akkoord_afstanden_34bis} = true && {Gok_afstanden_34bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe zeker ben je van je antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "defaultValue": 464,
                     "inputType": "range",
-                    "min": "0",
-                    "max": "1000",
-                    "default": "500",
-                    "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
+                    "min": 1,
+                    "max": 1000
                 }
             ]
 

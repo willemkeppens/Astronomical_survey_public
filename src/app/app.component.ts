@@ -164,6 +164,7 @@ export class AppComponent implements OnInit {
     this.surveyModel = survey;
   }
 
+
   handleValueChanged(options: any) {
     const value = options.value;
     if (options.name === 'rangschikking_afstanden') {
