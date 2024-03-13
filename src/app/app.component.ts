@@ -1,3 +1,4 @@
+import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
@@ -134,7 +135,7 @@ export class AppComponent implements OnInit {
   reistijdratio3 = 0;
   gerangschikte_afstanden = 0;
   gerangschikte_groottes = 0;
-  constructor(public visualisationService: VisualisationService) { }
+  constructor(public visualisationService: VisualisationService, public databaseService:DatabaseService) { }
 
   ngOnInit() {
     this.initializeSurvey();
@@ -147,7 +148,6 @@ export class AppComponent implements OnInit {
 
     survey.onValueChanged.add((sender: any, options: any) => {
       tijdValidator = tempTijdValidator;
-      console.log(tijdValidator, tempTijdValidator);
       survey.getQuestionByName("Reistijd_afstanden_34").validate();
       this.handleValueChanged(options);
     });
@@ -162,6 +162,12 @@ export class AppComponent implements OnInit {
 
     survey.onComplete.add(this.alertResults);
     this.surveyModel = survey;
+  }
+
+  alertResults(sender: { data: any }) {
+    const results = JSON.stringify(sender.data);
+    // this.databaseService.addAnswer('willem','is gee');
+    alert(results);
   }
 
 
@@ -547,7 +553,7 @@ export class AppComponent implements OnInit {
 
   handleAfterRenderPage(options: any) {                         //UPDATEN VISUALISATIES OP BASIS VAN PAGINAS
     const object = options.page.jsonObj;
-    if (object.name === 'page4' || object.name === 'page7' || object.name === 'page10') {
+    if (object.name === 'page4' || object.name === 'page7' || object.name === 'page10') {      
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         'distance'
@@ -638,12 +644,5 @@ export class AppComponent implements OnInit {
         'size'
       );
     }
-  }
-
-
-
-  alertResults(sender: { data: any }) {
-    const results = JSON.stringify(sender.data);
-    alert(results);
-  }
+  }  
 }
