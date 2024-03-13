@@ -29,8 +29,7 @@ app.get("/api/results", async (req, res) => {
 app.post("/api/results", async (req, res) => {
     console.log("add user");
   const newAnswer = new AnswerModel ({
-    name: req.body.name,
-    description: req.body.description
+    data: req.body.data,
   })
   await newAnswer.save();
   res.json(newAnswer);

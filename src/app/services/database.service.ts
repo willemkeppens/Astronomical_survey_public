@@ -8,9 +8,9 @@ export class DatabaseService {
   constructor(private http: HttpClient) {}
 
 
-  addAnswer(name:string, description:string){
+  addAnswer(data:any){
     console.log('database');
-    const plan = {name,description}
+    const plan = {data}
     this.http.post('http://localhost:3000/api/results', plan).subscribe({
       next: (response: any) => {    
         console.log(response);
