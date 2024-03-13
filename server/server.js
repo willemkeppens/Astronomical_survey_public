@@ -15,10 +15,7 @@ mongoose.connect(
   `mongodb+srv://willemkeppens:Gp7hBbyMNr7C7J0p@survey.79xm7o7.mongodb.net/`
 );
 
-const answerModel = new mongoose.Schema({
-  name: String,
-  description: String,
-});
+const answerModel = new Schema({any: {}}, {strict: false});
 
 const AnswerModel = mongoose.model("Answers", answerModel);
 
