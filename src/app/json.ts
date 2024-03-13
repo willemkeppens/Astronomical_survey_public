@@ -182,7 +182,7 @@ export const json = {
                     "validators": [
                         {
                             "type": "numeric",
-                            "minValue": 123,
+                            "minValue": 1,
                             "text": "Voer een getal groter dan 1 in."
                         }
                     ],

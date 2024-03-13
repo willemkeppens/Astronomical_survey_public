@@ -179,12 +179,13 @@ export class AppComponent implements OnInit {
       }
 
     } else if (options.name === 'rangschikking_groottes') {
-      let index = value.indexOf('Volgende ster');
-      value.splice(index, 1);
-      this.updateQuestionTitles2(value, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
-      this.updateQuestionTitles2(value, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
-      this.updateQuestionTitlesRTgrts(value, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
-      this.gerangschikte_groottes = value
+      let value2 = value
+      let index = value2.indexOf('Volgende ster');
+      value2.splice(index, 1);
+      this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
+      this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
+      this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
+      this.gerangschikte_groottes = value2
     }
 
     else if (
