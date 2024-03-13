@@ -160,13 +160,13 @@ export class AppComponent implements OnInit {
       this.handleAfterRenderQuestion(options);
     });
 
-    survey.onComplete.add(this.alertResults);
+    survey.onComplete.add(this.alertResults.bind(this));
     this.surveyModel = survey;
   }
 
   alertResults(sender: { data: any }) {
     const results = JSON.stringify(sender.data);
-    this.databaseService.addAnswer(results);
+    this.databaseService.addAnswer(sender.data);
     alert(results);
   }
 

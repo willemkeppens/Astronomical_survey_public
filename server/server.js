@@ -15,7 +15,7 @@ mongoose.connect(
   `mongodb+srv://willemkeppens:Gp7hBbyMNr7C7J0p@survey.79xm7o7.mongodb.net/`
 );
 
-const answerModel = new Schema({any: {}}, {strict: false});
+const answerModel = new mongoose.Schema({any: {}}, {strict: false});
 
 const AnswerModel = mongoose.model("Answers", answerModel);
 
@@ -27,7 +27,7 @@ app.get("/api/results", async (req, res) => {
 
 // Add result
 app.post("/api/results", async (req, res) => {
-    console.log("add user");
+    console.log(req);
   const newAnswer = new AnswerModel ({
     data: req.body.data,
   })

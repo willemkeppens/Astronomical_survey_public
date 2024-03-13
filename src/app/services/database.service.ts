@@ -9,7 +9,7 @@ export class DatabaseService {
 
 
   addAnswer(data:any){
-    console.log('database');
+    console.log(data);
     const plan = {data}
     this.http.post('http://localhost:3000/api/results', plan).subscribe({
       next: (response: any) => {    
