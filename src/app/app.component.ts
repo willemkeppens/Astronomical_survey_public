@@ -43,10 +43,11 @@ function formatObject(obj: { [key: string]: number }): string {
 
 
 function validateTime() {
-  return tijdValidator;
+  return tempTijdValidator;
 }
 
 FunctionFactory.Instance.register("validateTime", validateTime);
+
 // Function to get singular form of Dutch time units
 function getSingularForm(pluralForm: string): string {
   switch (pluralForm) {
@@ -148,7 +149,7 @@ export class AppComponent implements OnInit {
 
     survey.onValueChanged.add((sender: any, options: any) => {
       tijdValidator = tempTijdValidator;
-      survey.getQuestionByName("Reistijd_afstanden_34").validate();
+      //survey.getQuestionByName("Reistijd_afstanden_34").validate();
       this.handleValueChanged(options);
     });
 
@@ -185,7 +186,7 @@ export class AppComponent implements OnInit {
       }
 
     } else if (options.name === 'rangschikking_groottes') {
-      let value2 = value
+      let value2 = value.slice()
       let index = value2.indexOf('Volgende ster');
       value2.splice(index, 1);
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
@@ -493,7 +494,7 @@ export class AppComponent implements OnInit {
   }
 
   updateQuestionTitlesRTgrts(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
-    this.surveyModel.getQuestionByName(question1).title = `Je rangschikte daarnet de ${value[value2]} als een kleiner hemellichaam dan de de ${value[value1]}. Stel je voor dat een denkbeeldig vliegtuig een volledig toertje rond de ${value[value1]} kan vliegen op 1 dag tijd (24 uur). Hoe lang zou dat vliegtuig er dan over doen om een volledig toertje rond de ${value[value2]} te vliegen?`;
+    this.surveyModel.getQuestionByName(question1).title = `Je rangschikte daarnet de ${value[value2]} als een kleiner hemellichaam dan de ${value[value1]}. Stel je voor dat een denkbeeldig vliegtuig een volledig toertje rond de ${value[value1]} kan vliegen op 1 dag tijd (24 uur). Hoe lang zou dat vliegtuig er dan over doen om een volledig toertje rond de ${value[value2]} te vliegen?`;
     this.surveyModel.getQuestionByName(question1).description = `Het vliegtuig vliegt steeds vlak boven het oppervlak van de hemellichamen, dus je hoeft geen rekening te houden met extra afstand vanwege de hoogte van de vlucht.`
     //this.surveyModel.getQuestionByName(question1).description += `Je mag je antwoord uitdrukken in eender welke tijdseenheid, of in een combinatie van meerdere tijdseenheden. Je zou bijvoorbeeld perfect '1 week, 7 uur en 5 minuten' kunnen antwoorden. Let op: je hoeft je antwoord niet "door te rekenen". Als je bijvoorbeeld 1 jaar wilt antwoorden, dan hoef je niet '1 jaar, 52 weken, 356 dagen, ..." enzovoort te schrijven, want dan worden al deze tijden opgeteld als antwoord. Het is dus voloende om dan gewoon '1 jaar' in te voeren. `
     this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet het vliegtuig over een toertje rond de ${value[value2]}, als je weet dat hij 1 dag doet over een toertje rond de ${value[value1]}?`;

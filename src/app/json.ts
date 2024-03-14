@@ -8,7 +8,7 @@ export const json = {
                     "type": "text",
                     "name": "Naam",
                     "title": "Naam:",
-                    // "isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "text",
@@ -21,8 +21,8 @@ export const json = {
                             "minValue": 1,
                             "text": "Voer een leeftijd groter dan 0 in."
                         }
-                    ]
-                    // "isRequired": true
+                    ],
+                    "isRequired": true
 
                 },
                 {
@@ -36,25 +36,25 @@ export const json = {
                         "Zeg ik liever niet",
                     ],
                     "otherText": "F",
-                    // "isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "School",
                     "title": "Naar welke school ga je?",
-                    // "isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Richting",
                     "title": "Welke richting volg je op school?",
-                    // "isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "comment",
                     "name": "Astronomie",
                     "title": "Heb je ooit iets over sterrenkunde geleerd op school? Zo ja, wat en wanneer?",
-                    // "isRequired": true
+                    "isRequired": true
                 }
             ],
             "description": "Inleiding",
@@ -746,7 +746,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je eerdere rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -764,7 +764,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -782,7 +782,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -800,7 +800,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -818,7 +818,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -836,7 +836,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         }
@@ -905,7 +905,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -923,7 +923,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -941,7 +941,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -959,7 +959,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -977,7 +977,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -995,7 +995,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         }
@@ -1069,7 +1069,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -1087,7 +1087,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1105,7 +1105,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1123,7 +1123,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1141,7 +1141,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1159,7 +1159,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         }
@@ -1229,7 +1229,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -1247,7 +1247,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1265,7 +1265,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1283,7 +1283,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1301,7 +1301,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1319,7 +1319,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         }
@@ -1393,7 +1393,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -1411,7 +1411,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1429,7 +1429,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1447,7 +1447,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1465,7 +1465,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1483,7 +1483,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         }
@@ -1553,7 +1553,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -1571,7 +1571,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1589,7 +1589,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1607,7 +1607,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1625,7 +1625,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1643,7 +1643,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         }
@@ -1727,7 +1727,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -1745,7 +1745,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1763,7 +1763,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1833,7 +1833,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -1851,7 +1851,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1869,7 +1869,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1943,7 +1943,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -1961,7 +1961,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -1979,7 +1979,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -2049,7 +2049,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":"De totale tijd die je ingaf is groter dan de tijd die vermeld wordt in de opgave. Dat komt niet overeen met je rangschikking. Voer een kleinere reistijd in."
                                 }
                             ]
                         },
@@ -2067,7 +2067,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
@@ -2085,7 +2085,7 @@ export const json = {
                                 {
                                     "type": "expression",
                                     "expression": "validateTime()",
-                                    "text":"Too much time"
+                                    "text":" "
                                 }
                             ]
                         },
