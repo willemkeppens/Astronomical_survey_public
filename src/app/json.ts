@@ -165,7 +165,8 @@ export const json = {
                     "defaultValue": 464,
                     "inputType": "range",
                     "min": 1,
-                    "max": 1000
+                    "max": 1000,
+                    "isRequired": true
                 }
             ]
         },
@@ -223,7 +224,8 @@ export const json = {
                     "defaultValue": 464,
                     "inputType": "range",
                     "min": 1,
-                    "max": 1000
+                    "max": 1000,
+                    "isRequired": true
                 }
             ]
 
