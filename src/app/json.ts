@@ -66,8 +66,8 @@ export const json = {
              {
               "type": "expression",
               "name": "Info_scherm_start",
-              "title": "In deze enquête willen we graag jouw inschattingen over groottes en afstanden in de ruimte meten. De resultaten van deze test zijn volstrekt anoniem, jouw naam zal dus nooit genoemd worden. Er zijn ook geen foute antwoorden, zolang je maar aangeeft wat je zelf denkt. Het is goed mogelijk dat je het antwoord op sommige vragen echt niet weet, en dat je dus moet gokken. Dat is helemaal niet erg. We geven je regelmatig de kans om aan te geven of een bepaald antwoord een willekeurige gok was. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
-             }
+              "title": "In deze enquête willen we graag jouw inschattingen over groottes en afstanden in de ruimte meten. <p> <p> De resultaten van deze test zijn volstrekt anoniem. Jouw naam zal dus nooit genoemd worden.\n\n Er zijn ook geen foute antwoorden, zolang je maar aangeeft wat je zelf denkt. Het is goed mogelijk dat je het antwoord op sommige vragen echt niet weet, en dat je dus moet gokken. Dat is helemaal niet erg.\n\nWe geven je regelmatig de kans om aan te geven of een bepaald antwoord een willekeurige gok was. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
+            }
             ]
         },
         //RANKING QUESTIONS
@@ -110,8 +110,8 @@ export const json = {
              {
               "type": "expression",
               "name": "Info_scherm_afstanden_fracties",
-              "title": "In de volgende vragen gaan we wat dieper in op je vorige rangschikking over afstanden tussen verschillende objecten in de ruimte. Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een voorbeeld van een redenering kan zijn: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter was dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
+              "title": "In de volgende vragen gaan we wat dieper in op je vorige rangschikking over afstanden tussen verschillende objecten in de ruimte. <p><p> Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
+              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter was dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
              }
             ]
         },
@@ -473,7 +473,7 @@ export const json = {
               "type": "expression",
               "name": "Info_scherm_groottes_fracties",
               "title": "In de volgende vragen laten we de afstanden even voor wat ze zijn en gaan we wat dieper in op je vorige rangschikking over de groottes van verschillende objecten in de ruimte. Je krijgt weer regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je weer steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een voorbeeld van een redenering kan zijn: 'Ik herinner me dat we ooit in de klas hebben geleerd dat object X veel groter is dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
+              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat object X veel groter is dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
              }
             ]
         },
@@ -719,7 +719,7 @@ export const json = {
               "type": "expression",
               "name": "Info_scherm_groottes_fracties",
               "title": "In de volgende paar vragen doen we een soort gedachte-experiment. Het gaat telkens over een denkbeeldige raket die een reis maakt tussen verschillende objecten in de ruimte. Het is belangrijk om te weten dat je al je vorige antwoorden mag vergeten; je hoeft dus niet te proberen om je vorige antwoorden om te rekenen naar een reistijd. Je mag gewoon een nieuw antwoord geven, zonder al te veel rekening te houden met je eerdere antwoorden. Je krijgt weer regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je weer steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een voorbeeld van een redenering kan zijn: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter is dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een kleine reistijd ingegeven'."
+              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter is dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een kleine reistijd ingegeven'."
              }
             ]
         },
@@ -743,7 +743,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -761,7 +761,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -779,7 +779,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -797,7 +797,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -815,7 +815,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -833,7 +833,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -902,7 +902,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -920,7 +920,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -938,7 +938,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -956,7 +956,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -974,7 +974,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -992,7 +992,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1066,7 +1066,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1084,7 +1084,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1102,7 +1102,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1120,7 +1120,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1138,7 +1138,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1156,7 +1156,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1226,7 +1226,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1244,7 +1244,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1262,7 +1262,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1280,7 +1280,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1298,7 +1298,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1316,7 +1316,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1390,7 +1390,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1408,7 +1408,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1426,7 +1426,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1444,7 +1444,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1462,7 +1462,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1480,7 +1480,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1550,7 +1550,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1568,7 +1568,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1586,7 +1586,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1604,7 +1604,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1622,7 +1622,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1640,7 +1640,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1701,7 +1701,7 @@ export const json = {
               "type": "expression",
               "name": "Info_scherm_groottes_fracties",
               "title": "In de volgende paar vragen doen we een nieuw maar gelijkaardig gedachte-experiment. Het gaat nu telkens over een denkbeeldig vliegtuig dat een reis maakt rond verschillende objecten in de ruimte. Net zoals daarnet mag je al je vorige antwoorden vergeten; je hoeft dus niet te proberen om je vorige antwoorden om te rekenen naar een reistijd. Je mag gewoon een nieuw antwoord geven, zonder al te veel rekening te houden met je eerdere antwoorden. Je krijgt weer regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je weer de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een voorbeeld van een redenering kan zijn: 'Ik herinner me dat we ooit in de klas hebben geleerd dat object X veel groter is dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een kleine reistijd ingegeven'."
+              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een mogelijke redenering kan zijn: 'Ik herinner me dat we ooit in de klas hebben geleerd dat object X veel groter is dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een kleine reistijd ingegeven'."
              }
             ]
         },
@@ -1724,7 +1724,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1742,7 +1742,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1760,7 +1760,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1830,7 +1830,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1848,7 +1848,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1866,7 +1866,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1940,7 +1940,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1958,7 +1958,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -1976,7 +1976,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -2046,7 +2046,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -2064,7 +2064,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",
@@ -2082,7 +2082,7 @@ export const json = {
                                 {
                                     "type": "numeric",
                                     "minValue": 1e-100,
-                                    "text": "Voer een getal groter dan 0 in."
+                                    "text": "Voer een getal groter dan 0 in, of laat dit vakje leeg."
                                 },
                                 {
                                     "type": "expression",

@@ -7,6 +7,18 @@ import { json } from './json';
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
 
+const titleDivider = "||";
+function updateStringComponents(_: any, options: any) {
+    options.htmlElement.querySelectorAll('.sv-string-viewer').forEach((el: any) => {
+        const text = el.innerText;
+        if (text.indexOf(titleDivider) > -1) {
+            const strings = text.split(titleDivider);
+            el.title = strings[1];
+            el.title += "\n" + strings[0];
+        }
+    });
+}
+
 let eerstereistijd = { "seconds": 2, "hours": 5, "months": 3 };   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let tweedereistijd = { "seconds": 2, "hours": 5, "months": 1 };   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let derdereistijd = { "seconds": 2, "hours": 5, "months": 1 };
@@ -113,6 +125,7 @@ function convertSeconds(seconds: number): { [key: string]: number } {
   styleUrls: ['./app.component.scss'],
 })
 
+
 export class AppComponent implements OnInit {
   title = 'My First Survey';
   currentSize = 0;
@@ -163,6 +176,12 @@ export class AppComponent implements OnInit {
 
     survey.onComplete.add(this.alertResults.bind(this));
     this.surveyModel = survey;
+
+    survey.onAfterRenderQuestion.add(updateStringComponents);
+    survey.onComplete.add((sender, options) => {
+        console.log(JSON.stringify(sender.data, null, 3));
+    });
+
   }
 
   alertResults(sender: { data: any }) {
@@ -194,6 +213,11 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2
     }
+
+   if (options.name === 'Naam') {
+    console.log("Hello \nWorld")
+      this.updateQuestionTitlesIntro('Info_scherm_start')
+   }
 
     else if (
       options.name === 'Afstanden_34' ||                         //TRIGGER VISUALISATIE VAN AFSTANDEN VRAGEN
@@ -460,7 +484,7 @@ export class AppComponent implements OnInit {
   //UITSCHRIJVEN VAN AFSTANDEN VRAGEN FORMULERING
   updateQuestionTitles(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(
-      question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' kleiner is dan de afstand '${value[value1]}'. Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}' denk je?`;
+      question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' kleiner is dan de afstand '${value[value1]}'. Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}' volgens jou?`;
     this.surveyModel.getQuestionByName(
       question1).description = `Voorbeeld ter verduidelijking: de afstand 'Brussel - Antwerpen' (± 50km) is ongeveer 4 keer kleiner dan de afstand 'Brussel - Amsterdam' (± 200km).`;
 
@@ -512,7 +536,7 @@ export class AppComponent implements OnInit {
   //UITSCHRIJVEN VAN GROOTTE VRAGEN FORMULERING
   updateQuestionTitles2(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(
-      question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de straal van de ${value[value2]} dan de straal van de ${value[value1]} denk je?`;
+      question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de straal van de ${value[value2]} dan de straal van de ${value[value1]} volgens jou?`;
     this.surveyModel.getQuestionByName(
       question1).description = `Voorbeeld ter verduidelijking: de straal van een tennisbal (± 3cm) is ongeveer 4 keer kleiner dan de straal van een basketbal (± 12cm).`;
 
@@ -551,6 +575,15 @@ export class AppComponent implements OnInit {
     this.surveyModel.getQuestionByName(
       question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value * 0.1))}, maar minder is dan ${formatObject(convertSeconds(value * 10))}?`;
   }
+
+updateQuestionTitlesIntro(question: string) {
+  this.surveyModel.getQuestionByName(
+    question).title = "In deze enquête willen we graag \r\n jouw inschattingen over groottes en afstanden in de ruimte meten. <br />"  ;
+  this.surveyModel.getQuestionByName(
+    question).title += "                                                                    ";
+    this.surveyModel.getQuestionByName(
+      question).title += `De resultaten van deze test zijn volstrekt anoniem. Jouw naam zal dus nooit genoemd worden.`;
+}
 
 
   handleAfterRenderPage(options: any) {                         //UPDATEN VISUALISATIES OP BASIS VAN PAGINAS
