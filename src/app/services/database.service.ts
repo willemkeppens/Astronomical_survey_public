@@ -11,7 +11,7 @@ export class DatabaseService {
   addAnswer(data:any){
     console.log(data);
     const plan = {data}
-    this.http.post('http://localhost:3000/api/results', plan).subscribe({
+    this.http.post('https://serveyserver.onrender.com/api/results', plan).subscribe({
       next: (response: any) => {    
         console.log(response);
       error: (error: any) => console.error(error)
@@ -19,7 +19,7 @@ export class DatabaseService {
   }
 
   getAnswers(){
-    return this.http.get('http://localhost:3000/api/results');
+    return this.http.get('https://serveyserver.onrender.com/api/results');
   }
 
   ngOnInit() {    
