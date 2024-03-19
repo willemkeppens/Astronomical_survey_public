@@ -7,17 +7,7 @@ import { json } from './json';
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
 
-const titleDivider = "||";
-function updateStringComponents(_: any, options: any) {
-    options.htmlElement.querySelectorAll('.sv-string-viewer').forEach((el: any) => {
-        const text = el.innerText;
-        if (text.indexOf(titleDivider) > -1) {
-            const strings = text.split(titleDivider);
-            el.title = strings[1];
-            el.title += "\n" + strings[0];
-        }
-    });
-}
+
 
 let eerstereistijd = { "seconds": 2, "hours": 5, "months": 3 };   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let tweedereistijd = { "seconds": 2, "hours": 5, "months": 1 };   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
@@ -177,11 +167,6 @@ export class AppComponent implements OnInit {
     survey.onComplete.add(this.alertResults.bind(this));
     this.surveyModel = survey;
 
-    survey.onAfterRenderQuestion.add(updateStringComponents);
-    survey.onComplete.add((sender, options) => {
-        console.log(JSON.stringify(sender.data, null, 3));
-    });
-
   }
 
   alertResults(sender: { data: any }) {
@@ -214,10 +199,7 @@ export class AppComponent implements OnInit {
       this.gerangschikte_groottes = value2
     }
 
-   if (options.name === 'Naam') {
-    console.log("Hello \nWorld")
-      this.updateQuestionTitlesIntro('Info_scherm_start')
-   }
+
 
     else if (
       options.name === 'Afstanden_34' ||                         //TRIGGER VISUALISATIE VAN AFSTANDEN VRAGEN
@@ -576,14 +558,6 @@ export class AppComponent implements OnInit {
       question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value * 0.1))}, maar minder is dan ${formatObject(convertSeconds(value * 10))}?`;
   }
 
-updateQuestionTitlesIntro(question: string) {
-  this.surveyModel.getQuestionByName(
-    question).title = "In deze enquête willen we graag \r\n jouw inschattingen over groottes en afstanden in de ruimte meten. <br />"  ;
-  this.surveyModel.getQuestionByName(
-    question).title += "                                                                    ";
-    this.surveyModel.getQuestionByName(
-      question).title += `De resultaten van deze test zijn volstrekt anoniem. Jouw naam zal dus nooit genoemd worden.`;
-}
 
 
   handleAfterRenderPage(options: any) {                         //UPDATEN VISUALISATIES OP BASIS VAN PAGINAS
