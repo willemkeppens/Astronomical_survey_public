@@ -170,9 +170,7 @@ export class AppComponent implements OnInit {
   }
 
   alertResults(sender: { data: any }) {
-    const results = JSON.stringify(sender.data);
     this.databaseService.addAnswer(sender.data);
-    alert(results);
   }
 
 
