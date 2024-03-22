@@ -717,7 +717,7 @@ export const json = {
             "elements": [
              {
               "type": "expression",
-              "name": "Info_scherm_groottes_fracties",
+              "name": "Info_scherm_groottes_reistijd",
               "title": "In de volgende paar vragen doen we een soort gedachte-experiment. Het gaat telkens over een denkbeeldige raket die een reis maakt tussen verschillende objecten in de ruimte. Het is belangrijk om te weten dat je al je vorige antwoorden mag vergeten; je hoeft dus niet te proberen om je vorige antwoorden om te rekenen naar een reistijd. Je mag gewoon een nieuw antwoord geven, zonder al te veel rekening te houden met je eerdere antwoorden. Je krijgt weer regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je weer steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
               "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter is dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een kleine reistijd ingegeven'."
              }
