@@ -1,9 +1,15 @@
 export const json = {
     "logoPosition": "right",
     "pages": [
+
         {
             "name": "page1",
             "elements": [
+                {
+                    "type": "expression",
+                    "name": "Info_scherm_start",
+                    "title": "In deze enquête willen we graag jouw inschattingen over groottes en afstanden in de ruimte meten. De resultaten van deze test zijn volstrekt anoniem. Jouw naam zal dus nooit genoemd worden. Er zijn ook geen foute antwoorden, zolang je maar aangeeft wat je zelf denkt. Het is goed mogelijk dat je het antwoord op sommige vragen echt niet weet, en dat je dus moet gokken. Dat is helemaal niet erg.\n\nWe geven je regelmatig de kans om aan te geven of een bepaald antwoord een willekeurige gok was. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
+                  },
                 {
                     "type": "text",
                     "name": "Naam",
@@ -60,16 +66,6 @@ export const json = {
             "description": "Inleiding",
             "title": "Enquête: Astronomische groottes en afstanden "
         },
-        {
-            "name": "page100",
-            "elements": [
-             {
-              "type": "expression",
-              "name": "Info_scherm_start",
-              "title": "In deze enquête willen we graag jouw inschattingen over groottes en afstanden in de ruimte meten. De resultaten van deze test zijn volstrekt anoniem. Jouw naam zal dus nooit genoemd worden. Er zijn ook geen foute antwoorden, zolang je maar aangeeft wat je zelf denkt. Het is goed mogelijk dat je het antwoord op sommige vragen echt niet weet, en dat je dus moet gokken. Dat is helemaal niet erg.\n\nWe geven je regelmatig de kans om aan te geven of een bepaald antwoord een willekeurige gok was. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
-            }
-            ]
-        },
         //RANKING QUESTIONS
         {
             "name": "page2",
@@ -77,7 +73,7 @@ export const json = {
                 {
                     "type": "ranking",
                     "name": "rangschikking_afstanden",
-                    "title": "Rangschik van kleinste (1) tot grootste (4) afstand",
+                    "title": "Rangschik de volgende afstanden van kleinste (1) naar grootste (4) door ze naar boven of beneden te slepen.",
                     "choices": [
                         "Zon - Aarde",
                         "Zon - Neptunus",
@@ -90,7 +86,7 @@ export const json = {
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
-                    "title": "Rangschik van kleinste (1) naar grootste (4) hemellichaam",
+                    "title": "Rangschik de volgende objecten in de ruimte van kleinste (1) naar grootste (4) op dezelfde manier.",
                     "choices": [
                         "Aarde",
                         "Maan",
@@ -473,7 +469,7 @@ export const json = {
               "type": "expression",
               "name": "Info_scherm_groottes_fracties",
               "title": "In de volgende vragen laten we de afstanden even voor wat ze zijn en gaan we wat dieper in op je vorige rangschikking over de groottes van verschillende objecten in de ruimte. Je krijgt weer regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je weer steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat object X veel groter is dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
+              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat ik ooit heb gelezen dat object X veel groter is dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
              }
             ]
         },
@@ -719,7 +715,7 @@ export const json = {
               "type": "expression",
               "name": "Info_scherm_groottes_reistijd",
               "title": "In de volgende paar vragen doen we een soort gedachte-experiment. Het gaat telkens over een denkbeeldige raket die een reis maakt tussen verschillende objecten in de ruimte. Het is belangrijk om te weten dat je al je vorige antwoorden mag vergeten; je hoeft dus niet te proberen om je vorige antwoorden om te rekenen naar een reistijd. Je mag gewoon een nieuw antwoord geven, zonder al te veel rekening te houden met je eerdere antwoorden. Je krijgt weer regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je weer steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter is dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een kleine reistijd ingegeven'."
+              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld: 'Ik herinner me dat ik ooit in een filmpje heb gezien dat afstand X veel groter is dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een kleine reistijd ingegeven'."
              }
             ]
         },
