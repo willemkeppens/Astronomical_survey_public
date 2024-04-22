@@ -74,6 +74,7 @@ export const json = {
                     "type": "ranking",
                     "name": "rangschikking_afstanden",
                     "title": "Rangschik de volgende afstanden van kleinste (1) naar grootste (4) door ze naar boven of beneden te slepen.",
+                    "description": "Met 'Volgende ster' bedoelen we de ster die het dichtst bij de Zon staat van alle sterren in het heelal.",
                     "choices": [
                         "Zon - Aarde",
                         "Zon - Neptunus",
