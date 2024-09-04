@@ -2,12 +2,10 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json';
+import { json } from './json_kort';
 
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
-
-
 
 let eerstereistijd = { "seconds": 2, "hours": 5, "months": 3 };   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let tweedereistijd = { "seconds": 2, "hours": 5, "months": 1 };   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
@@ -653,3 +651,4 @@ export class AppComponent implements OnInit {
     }
   }  
 }
+
