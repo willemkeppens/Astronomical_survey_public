@@ -10,3 +10,8 @@ Start server:
 rechtermuisklik op server map => open in integrated terminal
 node server.js
 => server runt
+
+
+Bekijken resultaten:
+ofwel via mongoDB maar gelimiteerd tot eerste 200 inputs
+ofwel via serveyserver.onrender.com/api/results 

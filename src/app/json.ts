@@ -649,7 +649,7 @@ export const json = {
             ]
 
         },
-        //SIZES 2 VERSUS 3 (2)
+        //SIZES 1 VERSUS 2 (2)
         {
             "name": "page17",
             "visibleIf": "{Akkoord_groottes_12} = false",   //nieuwe kans om fractie in te geven
