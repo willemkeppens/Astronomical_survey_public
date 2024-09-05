@@ -464,6 +464,27 @@ export const json = {
 
         },
         {
+            "name": "pagespecial",
+            "elements": [
+                {
+                    "type": "text",
+                    "name": 'kleinste_afstand_km',
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
+                        }
+                    ],
+                    "isRequired": true
+
+                },
+            ]
+
+        },
+        {
             "name": "page300",
             "elements": [
              {
@@ -710,7 +731,7 @@ export const json = {
             ]
         },
         {
-            "name": "page1",
+            "name": "page18",
             "elements": [
                 {
                     "type": "expression",
@@ -734,21 +755,6 @@ export const json = {
                     "type": "text",
                     "name": "Aardes_tussen_AM",
                     "title": "Hoeveel keer past de Aarde in de afstand tussen de Aarde en de Maan?",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een leeftijd groter dan 0 in."
-                        }
-                    ],
-                    "isRequired": true
-
-                },
-                {
-                    "type": "text",
-                    "name": "kleinste_afstand_km",
-                    "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
                     "validators": [
                         {
