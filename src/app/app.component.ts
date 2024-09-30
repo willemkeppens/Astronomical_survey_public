@@ -2,7 +2,7 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json_english';
+import { json } from './json_kort';
 
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
@@ -184,6 +184,7 @@ export class AppComponent implements OnInit {
       //this.updateQuestionTitlesRTafst2(value, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
       if (value[3] === 'Zon - Volgende ster') {
         this.goeie_rang = true;
+      console.log(this.goeie_rang)
       }
 
     } else if (options.name === 'rangschikking_groottes') {
@@ -192,6 +193,7 @@ export class AppComponent implements OnInit {
       value2.splice(index, 1);
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
+      this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
       this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2
     }
@@ -484,6 +486,10 @@ export class AppComponent implements OnInit {
     this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat '${value[value1]}' de kleinste afstand uit de rij was. Kan je inschatten hoe groot deze afstand is in kilometers?`;
   }
 
+  updateQuestionTitleslaatstegrootte(value: any, question1:string, value1:number = 0) {
+    this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value1]} het kleinste object uit de rij was. Kan je inschatten hoe groot de diameter van de ${value[value1]} is in kilometers?`;
+  }
+
   updateQuestionTitlesRTafst(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat '${value[value1]}' de grootste afstand uit de rij was, en de afstand '${value[value2]}' de tweede grootste. Stel je voor dat een denkbeeldige raket de afstand '${value[value1]}' kan afleggen op 4 jaar tijd (± 1500 dagen). Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
     this.surveyModel.getQuestionByName(question1).description = `Je mag je antwoord uitdrukken in eender welke tijdseenheid, of in een combinatie van meerdere tijdseenheden. Je zou bijvoorbeeld perfect '1 week, 7 uur en 5 minuten' kunnen antwoorden. Let op: je hoeft je antwoord niet "door te rekenen". Als je bijvoorbeeld 1 jaar wilt antwoorden, dan hoef je niet '1 jaar, 52 weken, 365 dagen, ...' enzovoort te schrijven, want dan worden al deze tijden opgeteld als antwoord. Het is dus voloende om dan gewoon '1 jaar' in te voeren. `
@@ -519,14 +525,14 @@ export class AppComponent implements OnInit {
   //UITSCHRIJVEN VAN GROOTTE VRAGEN FORMULERING
   updateQuestionTitles2(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
     this.surveyModel.getQuestionByName(
-      question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de straal van de ${value[value2]} dan de straal van de ${value[value1]} volgens jou?`;
+      question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]} volgens jou?`;
     this.surveyModel.getQuestionByName(
-      question1).description = `Voorbeeld ter verduidelijking: de straal van een tennisbal (± 3cm) is ongeveer 4 keer kleiner dan de straal van een basketbal (± 12cm).`;
+      question1).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
 
     this.surveyModel.getQuestionByName(
-      question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de straal van de ${value[value2]} dan de straal van de ${value[value1]}? `;
+      question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
     this.surveyModel.getQuestionByName(
-      question2).description = `Voorbeeld ter verduidelijking: de straal van een tennisbal (± 3cm) is ongeveer 4 keer kleiner dan de straal van een basketbal (± 12cm).`;
+      question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
 
     this.surveyModel.getQuestionByName(
       question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
