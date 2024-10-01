@@ -753,10 +753,11 @@ export const json = {
                     "name": "oorzaak_seizoenen",
                     "title": "In België ervaren we verschillende seizoenen doorheen het jaar. Wat is de belangrijkste oorzaak hiervan?",
                     "choices": [
-                        "De afstand tussen de Aarde en de Zon verandert doorheen het jaar",
-                        "De snelheid van de Aarde in zijn baan rond de Zon verandert doorheen het jaar",
-                        "Door de kanteling van de Aardas staat België soms wat dichter en soms wat verder van de Zon doorheen het jaar",
-                        "Door de kanteling van de Aardas verandert de maximale hoogte die de Zon overdag aan de hemel bereikt doorheen het jaar",
+                        "De afstand van de Aarde tot de Zon verandert doorheen het jaar",
+                        "De snelheid van de Aarde op haar baan rond de Zon verandert doorheen het jaar",
+                        "Door de schuine stand van de aardas bevindt België zich soms korter en soms verder van de Zon doorheen het jaar",
+                        "Door de schuine stand van de aardas verandert de maximumhoogte die de Zon bereikt op een dag doorheen het jaar",
+                        "Tijdens de winter zijn er meer wolken dan tijdens de zomer, waardoor de Aarde minder kan opwarmen tijdens de winter",
                         "Ik weet het niet"
                     ],
                     "otherText": "F",
@@ -765,7 +766,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "oorzaak_maanfasen",
-                    "title": "Waarom lijkt de vorm van de Maan, zoals we die zien vanop Aarde, te veranderen doorheen de tijd?",
+                    "title": "Waarom lijkt de vorm van de Maan, zoals we die zien vanop Aarde, te veranderen doorheen de tijd? Meerdere antwoorden zijn mogelijk.",
                     "choices": [
                       {
                         "value": "object",
