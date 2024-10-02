@@ -770,7 +770,7 @@ export const json = {
                     "choices": [
                       {
                         "value": "object",
-                        "text": "Soms blokkeren bepaalde objecten on zicht op (een deel van) de Maan"
+                        "text": "Soms blokkeren bepaalde objecten ons zicht op (een deel van) de Maan"
                       },
                       {
                         "value": "schaduw_zon",
