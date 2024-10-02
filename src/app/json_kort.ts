@@ -770,7 +770,7 @@ export const json = {
                     "choices": [
                       {
                         "value": "object",
-                        "text": "Soms blokkeren bepaalde objecten (een deel van) de Maan"
+                        "text": "Soms blokkeren bepaalde objecten on zicht op (een deel van) de Maan"
                       },
                       {
                         "value": "schaduw_zon",
@@ -782,7 +782,7 @@ export const json = {
                       },
                       {
                         "value": "relatieve_positie_maan",
-                        "text": "De positie van de Maan relatief tot die van de Aarde verandert doorheen de tijd"
+                        "text": "De positie van de Maan relatief tot die van de Aarde en de Zon verandert doorheen de tijd"
                       },
                       {
                         "value": "rotatie",
