@@ -792,7 +792,8 @@ export const json = {
                         "value": "weet_niet",
                         "text": "Ik weet het niet"
                     }
-                    ]
+                    ],
+                    "isRequired": true
                   },
             ]
         },
