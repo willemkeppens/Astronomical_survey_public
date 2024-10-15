@@ -4,6 +4,8 @@ import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
 import { json } from './json_english';
 
+const taal:String = "English";
+
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
 
