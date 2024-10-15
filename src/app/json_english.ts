@@ -732,7 +732,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -750,7 +750,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -768,7 +768,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -786,7 +786,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "dagen",
+                            "name": "days",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "days",
@@ -804,7 +804,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "weken",
+                            "name": "weeks",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weeks",
@@ -822,7 +822,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "jaren",
+                            "name": "years",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "years",
@@ -891,7 +891,7 @@ export const json = {
                     "title": "Wordt geformuleerd in app.component.ts",
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -909,7 +909,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -927,7 +927,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -945,7 +945,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "dagen",
+                            "name": "days",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "days",
@@ -963,7 +963,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "weken",
+                            "name": "weeks",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weeks",
@@ -981,7 +981,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "jaren",
+                            "name": "years",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "years",
@@ -1055,7 +1055,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -1073,7 +1073,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -1091,7 +1091,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -1109,7 +1109,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "dagen",
+                            "name": "days",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "days",
@@ -1127,7 +1127,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "weken",
+                            "name": "weeks",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weeks",
@@ -1145,7 +1145,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "jaren",
+                            "name": "years",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "years",
@@ -1215,7 +1215,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -1233,7 +1233,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -1251,7 +1251,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -1269,7 +1269,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "dagen",
+                            "name": "days",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "days",
@@ -1287,7 +1287,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "weken",
+                            "name": "weeks",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weeks",
@@ -1305,7 +1305,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "jaren",
+                            "name": "years",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "years",
@@ -1379,7 +1379,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -1397,7 +1397,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -1415,7 +1415,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -1433,7 +1433,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "dagen",
+                            "name": "days",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "days",
@@ -1451,7 +1451,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "weken",
+                            "name": "weeks",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weeks",
@@ -1469,7 +1469,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "jaren",
+                            "name": "years",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "years",
@@ -1539,7 +1539,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -1557,7 +1557,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -1575,7 +1575,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -1593,7 +1593,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "dagen",
+                            "name": "days",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "days",
@@ -1611,7 +1611,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "weken",
+                            "name": "weeks",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "weeks",
@@ -1629,7 +1629,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "jaren",
+                            "name": "years",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "years",
@@ -1713,7 +1713,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -1731,7 +1731,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -1749,7 +1749,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -1819,7 +1819,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -1837,7 +1837,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -1855,7 +1855,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -1929,7 +1929,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -1947,7 +1947,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -1965,7 +1965,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
@@ -2035,7 +2035,7 @@ export const json = {
                     "isRequired": true,
                     "items": [
                         {
-                            "name": "seconden",
+                            "name": "seconds",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "seconds",
@@ -2053,7 +2053,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "minuten",
+                            "name": "minutes",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "minutes",
@@ -2071,7 +2071,7 @@ export const json = {
                             ]
                         },
                         {
-                            "name": "uren",
+                            "name": "hours",
                             "placeholder": "0",
                             "inputType": "number",
                             "title": "hours",
