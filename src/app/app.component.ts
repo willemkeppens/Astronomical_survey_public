@@ -2,9 +2,7 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-
 import { json } from './json_english';
-const taal:String = "English";
 
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
@@ -236,6 +234,7 @@ export class AppComponent implements OnInit {
       //this.updateQuestionTitlesRTafst2(value, 'Reistijd_afstanden_23', 'Reistijd_afstanden_23bis', 'Reistijd_akkoord_afstanden_23', 'Reistijd_akkoord_afstanden_23bis', 2, 1)
       if (value[3] === 'Zon - Volgende ster') {
         this.goeie_rang = true;
+      console.log(this.goeie_rang)
       }
 
     } else if (options.name === 'rangschikking_groottes') {
@@ -249,6 +248,7 @@ export class AppComponent implements OnInit {
       value2.splice(index, 1);
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
+      this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
       this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2
     }
@@ -563,6 +563,10 @@ export class AppComponent implements OnInit {
     else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat '${value[value1]}' de kleinste afstand uit de rij was. Kan je inschatten hoe groot deze afstand is in kilometers?`;
     }
+  }
+
+  updateQuestionTitleslaatstegrootte(value: any, question1:string, value1:number = 0) {
+    this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value1]} het kleinste object uit de rij was. Kan je inschatten hoe groot de diameter van de ${value[value1]} is in kilometers?`;
   }
 
   updateQuestionTitlesRTafst(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {

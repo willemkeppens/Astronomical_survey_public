@@ -109,7 +109,7 @@ export const json = {
               "name": "Info_scherm_afstanden_fracties",
               "title": "In de volgende vragen gaan we wat dieper in op je vorige rangschikking over afstanden tussen verschillende objecten in de ruimte. Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
               "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter was dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
-             }
+            }
             ]
         },
         //DISTANCES 3 VERSUS 4 (1)
@@ -464,27 +464,6 @@ export const json = {
 
         },
         {
-            "name": "pagespecial",
-            "elements": [
-                {
-                    "type": "text",
-                    "name": 'kleinste_afstand_km',
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
-                        }
-                    ],
-                    "isRequired": true
-
-                },
-            ]
-
-        },
-        {
             "name": "page300",
             "elements": [
              {
@@ -731,26 +710,97 @@ export const json = {
             ]
         },
         {
-            "name": "page18",
+            "name": "pagespecial",
             "elements": [
                 {
-                    "type": "expression",
-                    "name": "Info_scherm_fenomeen",
-                    "title": "De volgende vragen gaan telkens over een bepaald astronomisch fenomeen. Probeer telkens zo nauwkeurig mogelijk te zijn in je antwoorden."
-                  },
-                {
-                    "type": "comment",
-                    "name": "seizoenen",
-                    "title": "Wat veroorzaakt de seizoenen? Hoe komt het dat in de zomer warmer is dan in de winter?",
-                    "isRequired": true
-                },
-                {
-                    "type": "comment",
-                    "name": "maanfasen",
-                    "title": "Wat veroorzaakt de maanfasen? Hoe komt het dat de vorm van de Maan, zoals we die van op Aarde zien, lijkt te veranderen?",
+                    "type": "text",
+                    "name": 'kleinste_afstand_km',
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
+                        }
+                    ],
                     "isRequired": true
 
                 },
+                {
+                    "type": "text",
+                    "name": 'kleinste_grootte_km',
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
+                        }
+                    ],
+                    "isRequired": true
+
+                },
+            ]
+
+        },
+        {
+            "name": "page18",
+            "elements": [
+                  {
+                    "type": "radiogroup",
+                    "name": "oorzaak_seizoenen",
+                    "title": "In België ervaren we verschillende seizoenen doorheen het jaar. Wat is de belangrijkste oorzaak hiervan?",
+                    "choices": [
+                        "De afstand van de Aarde tot de Zon verandert doorheen het jaar",
+                        "De snelheid van de Aarde op haar baan rond de Zon verandert doorheen het jaar",
+                        "Door de schuine stand van de aardas bevindt België zich soms korter en soms verder van de Zon doorheen het jaar",
+                        "Door de schuine stand van de aardas verandert de maximumhoogte die de Zon bereikt op een dag doorheen het jaar",
+                        "Tijdens de winter zijn er meer wolken dan tijdens de zomer, waardoor de Aarde minder kan opwarmen tijdens de winter",
+                        "Ik weet het niet"
+                    ],
+                    "otherText": "F",
+                    "isRequired": true
+                },
+                {
+                    "type": "checkbox",
+                    "name": "oorzaak_maanfasen",
+                    "title": "Waarom lijkt de vorm van de Maan, zoals we die zien vanop Aarde, te veranderen doorheen de tijd? Meerdere antwoorden zijn mogelijk.",
+                    "choices": [
+                      {
+                        "value": "object",
+                        "text": "Soms blokkeren bepaalde objecten ons zicht op (een deel van) de Maan"
+                      },
+                      {
+                        "value": "schaduw_zon",
+                        "text": "Soms ligt de Maan (gedeeltelijk) in de schaduw van de Zon"
+                      },
+                      {
+                        "value": "schaduw_aarde",
+                        "text": "Soms ligt de Maan (gedeeltelijk) in de schaduw van de Aarde"
+                      },
+                      {
+                        "value": "relatieve_positie_maan",
+                        "text": "De positie van de Maan relatief tot die van de Aarde en de Zon verandert doorheen de tijd"
+                      },
+                      {
+                        "value": "rotatie",
+                        "text": "De Maan heeft een lichte en een donkere kant en draait rond zijn as"
+                      },
+                      {
+                        "value": "weet_niet",
+                        "text": "Ik weet het niet"
+                    }
+                    ],
+                    "isRequired": true
+                  },
+            ]
+        },
+        { 
+            "name": "lastpage",
+            "elements": 
+            [
                 {
                     "type": "text",
                     "name": "Aardes_tussen_AM",
