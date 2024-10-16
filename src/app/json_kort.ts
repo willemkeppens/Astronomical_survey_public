@@ -810,7 +810,7 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 0,
-                            "text": "Voer een leeftijd groter dan 0 in."
+                            "text": "Voer een getal groter dan 0 in."
                         }
                     ],
                     "isRequired": true

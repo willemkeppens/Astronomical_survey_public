@@ -108,7 +108,7 @@ export const json = {
               "type": "expression",
               "name": "Info_scherm_afstanden_fracties",
               "title": "In the following questions, we zoom in on your previous ranking of the different distances in space. You will often get the chance to reconsider an answer or to indicate that a certain answer was a complete guess. If your answer was not a completely random guess but rather a (rough) estimate, you will always get the opportunity to indicate how certain you are of your answer.",
-              "description": "By 'guess', we mean that your answer was completely random, so that you just said anything without any idea or reasoning behind it. As soon as you follow some reasoning, it is no longer a guess. An example of a reasoning is also: 'I remember that we once learned in class that distance X was much greater than distance Y, but I forgot how much greater exactly so I just entered a large number."
+              "description": "By 'guess', we mean that your answer was completely random, so that you just said anything without any idea or reasoning behind it. As soon as you follow some reasoning, it is no longer a guess. An example of a reasoning is also: 'I remember that we once learned in class that distance X was much greater than distance Y, but I forgot how much greater exactly so I just entered a large number'."
             }
             ]
         },
@@ -139,7 +139,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_34",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -191,7 +191,7 @@ export const json = {
                     "name": "Akkoord_afstanden_34bis",
                     "visibleIf": "{Afstanden_34bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -254,7 +254,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_23",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -308,7 +308,7 @@ export const json = {
                     "name": "Akkoord_afstanden_23bis",
                     "visibleIf": "{Afstanden_23bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -372,7 +372,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_afstanden_12",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -426,7 +426,7 @@ export const json = {
                     "name": "Akkoord_afstanden_12bis",
                     "visibleIf": "{Afstanden_12bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -501,7 +501,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -555,7 +555,7 @@ export const json = {
                     "name": "Akkoord_groottes_23bis",
                     "visibleIf": "{Groottes_23bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -619,7 +619,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -673,7 +673,7 @@ export const json = {
                     "name": "Akkoord_groottes_12bis",
                     "visibleIf": "{Groottes_12bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -715,7 +715,7 @@ export const json = {
              {
               "type": "expression",
               "name": "Info_scherm_afstanden_reistijd",
-              "title": "In the next few questions, we will do a certain thought experiment. It always involves an imaginary spaceship travelling between different objects in space. It is important to know that you can forget all your previous answers; you don't have to recalculate any previous answers into terms of a travel time. You can simply make a new estimation for every question. As before, you will regularly get the chance to reconsider an answer and to indicate whether an answer was a random guess. If an answer was not a random guess but rather a (rough) estimation, you will always have the chance to indicate how certain you are of your answer.",
+              "title": "In the next few questions, we will do some sort of thought experiment. It always involves an imaginary spaceship travelling between different objects in space. It is important to know that you can forget all your previous answers; you don't have to recalculate any previous answers into terms of a travel time. You can simply make a new estimation for every question. As before, you will regularly get the chance to reconsider an answer and to indicate whether an answer was a random guess. If an answer was not a random guess but rather a (rough) estimation, you will always have the chance to indicate how certain you are of your answer.",
               "description": "By 'guess', we mean that your answer was completely random, so that you just said anything without any idea or reasoning behind it. As soon as you follow some reasoning, it is no longer a guess. An example of a reasoning is also: 'I remember that we once learned in class that distance X was much greater than distance Y, but I forgot how much greater exactly so I just entered a small travel time."
              }
             ]
@@ -850,7 +850,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Reistijd_akkoord_afstanden_34",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -1005,7 +1005,7 @@ export const json = {
                     "name": "Reistijd_akkoord_afstanden_34bis",
                     "visibleIf": "{Reistijd_afstanden_34bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -1173,7 +1173,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Reistijd_akkoord_afstanden_23",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -1329,7 +1329,7 @@ export const json = {
                     "name": "Reistijd_akkoord_afstanden_23bis",
                     "visibleIf": "{Reistijd_afstanden_23bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -1497,7 +1497,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Reistijd_akkoord_afstanden_12",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -1653,7 +1653,7 @@ export const json = {
                     "name": "Reistijd_akkoord_afstanden_12bis",
                     "visibleIf": "{Reistijd_afstanden_12bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -1777,7 +1777,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Reistijd_akkoord_groottes_23",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -1879,7 +1879,7 @@ export const json = {
                     "name": "Reistijd_akkoord_groottes_23bis",
                     "visibleIf": "{Reistijd_groottes_23bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true,
@@ -1993,7 +1993,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Reistijd_akkoord_groottes_12",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
                     "isRequired": true
@@ -2095,7 +2095,7 @@ export const json = {
                     "name": "Reistijd_akkoord_groottes_12bis",
                     "visibleIf": "{Reistijd_groottes_12bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your eyes.",
+                    "description": "By 'Agree', we mean that this drawing is a realistic representation to scale in your opinion.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
                     "isRequired": true,
