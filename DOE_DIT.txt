@@ -1,3 +1,6 @@
-1.  json veranderen
+Versie van de test veranderen:
+
+1.  json aanpassen
 2.  taal = "jouw nieuwe taal"
-3.  lijn 166 pak nieuwe taal
+3.  lijn 233 en 260: comment de vragen die niet voorkomen in de json file
+4.  lijn 166 pak nieuwe taal
