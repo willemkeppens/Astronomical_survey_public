@@ -2,9 +2,9 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json';
+import { json } from './json_swedish_kort';
 
-const taal:String = "Nederlands";
+const taal:String = "Swedish";
 
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
@@ -29,6 +29,8 @@ function formatObject(obj: { [key: string]: number }): string {
     unitOrder = ["years", "months", "weeks", "days", "hours", "minutes", "seconds"];
   } else if (taal == "Nederlands") {
     unitOrder = ["jaren", "maanden", "weken", "dagen", "uren", "minuten", "seconden"];
+  } else if (taal == "Swedish") {
+    unitOrder = ["år", "veckor", "dagar", "timmar", "minuter", "sekunder"];
   }
   const parts: string[] = [];
 
@@ -91,6 +93,23 @@ function getSingularForm(pluralForm: string): string {
       default:
         return pluralForm;
     } 
+  } else if (taal === "Swedish") {
+    switch (pluralForm) {
+      case "sekunder":
+        return "sekund";
+      case "minuter":
+        return "minut";
+      case "timmar":
+        return "timme";
+      case "dagar":
+        return "dag";
+      case "veckor":
+        return "vecka";
+      case "år":
+        return "år";
+      default:
+        return pluralForm;
+    } 
   } else {
     return "error"
   }
@@ -117,6 +136,15 @@ if (taal === "English") {
     "weken": 604800,
     "jaren": 31536000
   };
+} else if (taal === "Swedish") {
+  conversionFactors = {
+    "sekunder": 1,
+    "minuter": 60,
+    "timmar": 3600,
+    "dagar": 86400,
+    "veckor": 604800,
+    "år": 31536000
+  };
 }
 
 
@@ -142,7 +170,13 @@ function convertSeconds(seconds: number): { [key: string]: number } {
     // Calculate the number of decimal places needed
     const decimalPlaces = Math.max(0, Math.ceil(-Math.log10(seconds)) + 1);
     // Limit fractional part to the calculated number of decimal places
-    result["seconden"] = (result["seconden"] || 0) + parseFloat(seconds.toFixed(decimalPlaces));
+    if (taal === "Nederlands") {
+    result["seconden"] = (result["seconden"] || 0) + parseFloat(seconds.toFixed(decimalPlaces)) 
+    } else if (taal === "English") {
+      result["seconds"] = (result["seconds"] || 0) + parseFloat(seconds.toFixed(decimalPlaces))    
+    } else if (taal === "Swedish") {
+      result["sekunder"] = (result["sekunder"] || 0) + parseFloat(seconds.toFixed(decimalPlaces)) 
+    }
   }
 
   return result;
@@ -163,14 +197,14 @@ export class AppComponent implements OnInit {
   goeie_rang = false;
   surveyModel!: Model;
 
-  conversionFactors: { [key: string]: number } = {
-    "seconden": 1,
-    "minuten": 60,
-    "uren": 3600,
-    "dagen": 86400,
-    "weken": 604800,
-    "jaren": 31536000
-  };
+  // conversionFactors: { [key: string]: number } = {
+  //   "seconden": 1,
+  //   "minuten": 60,
+  //   "uren": 3600,
+  //   "dagen": 86400,
+  //   "weken": 604800,
+  //   "jaren": 31536000
+  // };
 
   // conversionFactors: { [key: string]: number } = {
   //   "seconds": 1,
@@ -180,6 +214,15 @@ export class AppComponent implements OnInit {
   //   "weeks": 604800,
   //   "years": 31536000
   // };
+
+  conversionFactors: { [key: string]: number } = {
+    "sekunder": 1,
+    "minuter": 60,
+    "timmar": 3600,
+    "dagar": 86400,
+    "veckor": 604800,
+    "år": 31536000
+  };
 
   TotalSeconds = 0;
   TotalSeconds2 = 0;
@@ -230,8 +273,8 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles(value, 'Afstanden_34', 'Afstanden_34bis', 'Akkoord_afstanden_34', 'Akkoord_afstanden_34bis', 3, 2);     //FORMULERING VAN AFSTANDEN VRAGEN
       this.updateQuestionTitles(value, 'Afstanden_23', 'Afstanden_23bis', 'Akkoord_afstanden_23', 'Akkoord_afstanden_23bis', 2, 1);
       this.updateQuestionTitles(value, 'Afstanden_12', 'Afstanden_12bis', 'Akkoord_afstanden_12', 'Akkoord_afstanden_12bis', 1, 0);
-      //this.updateQuestionTitleslaatsteafst(value, 'kleinste_afstand_km', 0);
-      this.updateQuestionTitlesRTafst(value, 'Reistijd_afstanden_34', 'Reistijd_afstanden_34bis', 'Reistijd_akkoord_afstanden_34', 'Reistijd_akkoord_afstanden_34bis', 3, 2);
+      this.updateQuestionTitleslaatsteafst(value, 'kleinste_afstand_km', 0);
+      //this.updateQuestionTitlesRTafst(value, 'Reistijd_afstanden_34', 'Reistijd_afstanden_34bis', 'Reistijd_akkoord_afstanden_34', 'Reistijd_akkoord_afstanden_34bis', 3, 2);
       this.gerangschikte_afstanden = value;
       if (taal === "English") {
         if (value[3] === 'Sun - Next star') {
@@ -241,8 +284,12 @@ export class AppComponent implements OnInit {
       else if (taal === "Nederlands") {
         if (value[3] === 'Zon - Volgende ster') {
           this.goeie_rang = true;
+       }
       }
-      console.log(this.goeie_rang)
+      else if (taal === "Swedish") {
+        if (value[3] === 'Sol - Nästa stjärna') {
+          this.goeie_rang = true;
+       }
       }
 
 
@@ -253,12 +300,14 @@ export class AppComponent implements OnInit {
         index = value2.indexOf('Next star');
       } else if (taal === "Nederlands") {
         index = value2.indexOf('Volgende ster');
-      }      
+      } else if (taal === "Swedish") {
+        index = value2.indexOf('Nästa stjärna');
+      }     
       value2.splice(index, 1);
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
-      //this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
-      this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
+      this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
+      //this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2
 
     }
@@ -563,6 +612,24 @@ export class AppComponent implements OnInit {
 
       this.surveyModel.getQuestionByName(
         question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+    
+      } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(
+        question1).title = `Du angav just att avståndet '${value[value2]}' är mindre än avståndet '${value[value1]}'. Hur många gånger mindre är avståndet '${value[value2]}' än avståndet '${value[value1]}' enligt dig?`;
+      this.surveyModel.getQuestionByName(
+        question1).description = `Exempel för att förtydliga: Avståndet 'Rosendal - Stenhagen' (± 7 km) är ungefär 10 gånger mindre än avståndet 'Uppsala - Stockholm' (± 70 km).`;
+
+      this.surveyModel.getQuestionByName(
+        question2).title = `Om du inte håller med om att den föregående ritningen är skalenlig, vad tror du skulle vara ett bättre svar? Hur många gånger mindre är avståndet '${value[value2]}' än avståndet '${value[value1]}'? `;
+      this.surveyModel.getQuestionByName(
+        question2).description = `Exempel för att förtydliga: Avståndet 'Rosendal - Stenhagen' (± 7 km) är ungefär 10 gånger mindre än avståndet 'Uppsala - Stockholm' (± 70 km).`;
+
+
+      this.surveyModel.getQuestionByName(
+        question3).title = `Om vi plottar ditt tidigare svar i skala ser det ut så här. Hela linjesegmentet representerar avståndet '${value[value1]}'. Den del av linjesegmentet som ligger mellan den vänstra kanten och den röda linjen representerar avståndet '${value[value2]}'. Håller du med om den här visualiseringen, eller vill du ändra ditt svar?`;
+
+      this.surveyModel.getQuestionByName(
+        question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Hela linjesegmentet representerar fortfarande avståndet '${value[value1]}'. Den del av linjesegmentet som ligger mellan den vänstra kanten och den röda linjen representerar avståndet '${value[value2]}'. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
     }
   }
 
@@ -573,10 +640,19 @@ export class AppComponent implements OnInit {
     else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat '${value[value1]}' de kleinste afstand uit de rij was. Kan je inschatten hoe groot deze afstand is in kilometers?`;
     }
+    else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du angav tidigare att '${value[value1]}' var det minsta avståndet i listan. Kan du uppskatta hur stort detta avstånd är i kilometer?`;
+    }
   }
 
   updateQuestionTitleslaatstegrootte(value: any, question1:string, value1:number = 0) {
+    if (taal === "Nederlands") {
     this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value1]} het kleinste object uit de rij was. Kan je inschatten hoe groot de diameter van de ${value[value1]} is in kilometers?`;
+    } else if (taal === "English") {
+      this.surveyModel.getQuestionByName(question1).title = `You previously indicated that the ${value[value1]} was the smallest object in the list. Can you estimate how large the diameter of the ${value[value1]} in kilometers?`;
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du nämnde tidigare att ${value[value1]} var det minsta objektet i listan. Kan du uppskatta hur stor diametern på ${value[value1]} är i kilometer?`;
+    }
   }
 
   updateQuestionTitlesRTafst(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
@@ -592,8 +668,15 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat '${value[value1]}' de grootste afstand uit de rij was, en de afstand '${value[value2]}' de tweede grootste. Stel je voor dat een denkbeeldige raket de afstand '${value[value1]}' kan afleggen op 4 jaar tijd (± 1500 dagen). Hoe lang zou die raket dan doen over de afstand '${value[value2]}'?`;
       this.surveyModel.getQuestionByName(question1).description = `Je mag je antwoord uitdrukken in eender welke tijdseenheid, of in een combinatie van meerdere tijdseenheden. Je zou bijvoorbeeld perfect '1 week, 7 uur en 5 minuten' kunnen antwoorden. Let op: je hoeft je antwoord niet "door te rekenen". Als je bijvoorbeeld 1 jaar wilt antwoorden, dan hoef je niet '1 jaar, 52 weken, 365 dagen, ...' enzovoort te schrijven, want dan worden al deze tijden opgeteld als antwoord. Het is dus voloende om dan gewoon '1 jaar' in te voeren. `
       this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij 4 jaar doet over de afstand '${value[value1]}'?`;
-      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van de raket omrekenen naar een afstand en op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
+      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van de raket omrekenen naar een afstand en op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je voor. Ben jantwoord liever nog veranderen?`;
       this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du angav just att '${value[value1]}' var det största avståndet från listan och att avståndet '${value[value2]}' var det näst största. Föreställ dig att en tänkt raket skulle kunna tillryggalägga avståndet  '${value[value1]}' på 4 år (± 1500 dagar). Hur lång tid skulle det då ta för den raketen att tillryggalägga avståndet '${value[value2]}'?`;
+      this.surveyModel.getQuestionByName(question1).description = `Du kan uttrycka ditt svar i vilken tidsenhet som helst, eller i en kombination av flera tidsenheter. Du kan t.ex. svara "1 vecka, 7 timmar och 5 minuter". Observera att du inte behöver "räkna igenom" ditt svar. Om du t.ex. vill svara 1 år behöver du inte skriva '1 år, 52 veckor, 365 dagar, ...' och så vidare, eftersom alla dessa tider kommer att adderas till ditt svar. Det räcker alltså med att bara skriva '1 år'. `
+      this.surveyModel.getQuestionByName(question2).title = `Om du inte håller med om den tidigare skalenliga teckningen, vad skulle då vara ett bättre svar tycker du? Hur lång tid tar det för raketen att färdas avståndet '${value[value2]}', om du vet att den tar 4 år för att färdas avståndet '${value[value1]}'?`;
+      this.surveyModel.getQuestionByName(question3).title = `Om vi omvandlar ditt tidigare svar om raketens restid till en sträcka och ritar ut det i skala, ser det ut så här. Hela linjen representerar avståndet '${value[value1]}'. Delen av linjen mellan vänsterkanten och det röda strecket representerar avståndet  '${value[value2]}'. Håller du med om denna visualisering, eller vill du hellre ändra ditt svar?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Hela linjesegmentet representerar fortfarande avståndet '${value[value1]}'. Den del av linjesegmentet som ligger mellan den vänstra kanten och den röda linjen representerar avståndet '${value[value2]}'. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
 
     }
   }
@@ -612,6 +695,12 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet de raket over de afstand '${value[value2]}', als je weet dat hij ${formatObject(reistijd)} doet over de afstand '${value[value1]}'?`;
       this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van de raket omrekenen naar een afstand en op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
       this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du nämnde nyss att avståndet '${value[value2]}' var mindre än avståndet '${value[value1]}'. Tänk dig att ditt tidigare svar var exakt korrekt, och att den hypotetiska raketen kan färdas avståndet '${value[value1]}' på ${formatObject(reistijd)}. Hur lång tid skulle den raketen då ta för att färdas avståndet '${value[value2]}'?`;
+      this.surveyModel.getQuestionByName(question1).description = `Du kan uttrycka ditt svar i vilken tidsenhet som helst, eller i en kombination av flera tidsenheter.`; //Je zou bijvoorbeeld perfect '1 week, 7 uur en 5 minuten' kunnen antwoorden. Let op: je hoeft je antwoord niet "door te rekenen". Als je bijvoorbeeld 1 jaar wilt antwoorden, dan hoef je niet '1 jaar, 52 weken, 365 dagen, ..." enzovoort te schrijven, want dan worden al deze tijden opgeteld als antwoord. Het is dus voloende om dan gewoon '1 jaar' in te voeren. `
+      this.surveyModel.getQuestionByName(question2).title = `Om du inte håller med om den tidigare skalenliga teckningen, vad skulle då vara ett bättre svar tycker du? Hur lång tid tar det för raketen att färdas avståndet '${value[value2]}', om du vet att den tar ${formatObject(reistijd)} för att färdas avståndet '${value[value1]}'?`;
+      this.surveyModel.getQuestionByName(question3).title = `Om vi omvandlar ditt tidigare svar om raketens restid till en sträcka och ritar ut det i skala, ser det ut så här. Hela linjen representerar avståndet '${value[value1]}'. Delen av linjen mellan vänsterkanten och det röda strecket representerar avståndet '${value[value2]}'. Håller du med om denna visualisering, eller vill du hellre ändra ditt svar?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Hela linjesegmentet representerar fortfarande avståndet '${value[value1]}'. Den del av linjesegmentet som ligger mellan den vänstra kanten och den röda linjen representerar avståndet '${value[value2]}'. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
     }
   }
 
@@ -630,6 +719,13 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet het vliegtuig over een toertje rond de ${value[value2]}, als je weet dat hij 1 dag doet over een toertje rond de ${value[value1]}?`;
       this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van het vliegtuig omrekenen naar een grootte en op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
       this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du rangordnade tidigare ${value[value2]} som en mindre himlakropp än ${value[value1]}. Anta att ett hypotetiskt flygplan kan flyga ett helt varv runt ${value[value1]} på 1 dag (24 timmar). Hur lång tid skulle det flygplanet då ta för att flyga ett helt varv runt ${value[value2]}?`;
+      this.surveyModel.getQuestionByName(question1).description = `Eftersom flygplanet flyger precis ovanför ytan av himlakropparna behöver du inte ta hänsyn till extra avstånd på grund av flyghöjden.`
+      //this.surveyModel.getQuestionByName(question1).description += `Je mag je antwoord uitdrukken in eender welke tijdseenheid, of in een combinatie van meerdere tijdseenheden. Je zou bijvoorbeeld perfect '1 week, 7 uur en 5 minuten' kunnen antwoorden. Let op: je hoeft je antwoord niet "door te rekenen". Als je bijvoorbeeld 1 jaar wilt antwoorden, dan hoef je niet '1 jaar, 52 weken, 356 dagen, ..." enzovoort te schrijven, want dan worden al deze tijden opgeteld als antwoord. Het is dus voloende om dan gewoon '1 jaar' in te voeren. `
+      this.surveyModel.getQuestionByName(question2).title = `Om du inte håller med om den tidigare skalenliga teckningen, vad skulle då vara ett bättre svar tycker du? Hur lång tid tar flygplanet att flyga ett varv runt ${value[value2]}, om du vet att det tar 1 dag för att flyga ett varv runt ${value[value1]}?`;
+      this.surveyModel.getQuestionByName(question3).title = `Om vi omvandlar ditt tidigare svar om flygplansrestiden till en storlek och ritar ut det i skala, ser det ut så här. Den stora sfären till höger representerar ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du med om denna visualisering, eller vill du hellre ändra ditt svar?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Här representerar den stora sfären till höger fortfarande ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
     }
   }
   updateQuestionTitlesRTgrts2(value: any, reistijd: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
@@ -645,6 +741,12 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoe lang doet het vliegtuig over een toertje rond de ${value[value2]}, als je weet dat hij ${formatObject(reistijd)} doet over een toertje rond de ${value[value1]}?`;
       this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord over de reistijd van het vliegtuig omrekenen naar een grootte en op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
       this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du nämnde tidigare att ${value[value2]} var mindre än ${value[value1]}. Tänk dig att ditt tidigare svar var exakt korrekt, och att det hypotetiska flygplanet kan flyga ett varv runt ${value[value1]} på ${formatObject(reistijd)}. Hur lång tid skulle flygplanet då ta för att flyga ett varv runt ${value[value2]}?`;
+      this.surveyModel.getQuestionByName(question1).description = `Eftersom flygplanet flyger precis ovanför ytan av himlakropparna behöver du inte ta hänsyn till extra avstånd på grund av flyghöjden.`
+      this.surveyModel.getQuestionByName(question2).title = `Om du inte håller med om den tidigare skalenliga teckningen, vad skulle då vara ett bättre svar tycker du? Hur lång tid tar flygplanet att flyga ett varv runt ${value[value2]}, om du vet att det tar ${formatObject(reistijd)} för att flyga ett varv runt ${value[value1]}?`;
+      this.surveyModel.getQuestionByName(question3).title = `Om vi omvandlar ditt tidigare svar om flygplansrestiden till en storlek och ritar ut det i skala, ser det ut så här. Den stora sfären till höger representerar ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du med om denna visualisering, eller vill du hellre ändra ditt svar?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Här representerar den stora sfären till höger fortfarande ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
     }
   }
 
@@ -665,6 +767,14 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
       this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
       this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+    
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du angav nyss att ${value[value2]} är mindre än ${value[value1]}. Enligt dig, hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}?`;
+      this.surveyModel.getQuestionByName(question1).description = `Exempel för att förtydliga: diametern på en tennisboll (± 6 cm) är ungefär 4 gånger mindre än diametern på en basketboll (± 24 cm).`;
+      this.surveyModel.getQuestionByName(question2).title = `Om du inte håller med om att den föregående ritningen är skalenlig, vad tror du skulle vara ett bättre svar? Hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}? `;
+      this.surveyModel.getQuestionByName(question2).description = `Exempel för att förtydliga: diametern på en tennisboll (± 6 cm) är ungefär 4 gånger mindre än diametern på en basketboll (± 24 cm).`;
+      this.surveyModel.getQuestionByName(question3).title = `Om vi plottar ditt tidigare svar i skala ser det ut så här. Här representerar den stora sfären till höger ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du med om denna visualisering, eller skulle du vilja ändra ditt svar?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Här representerar den stora sfären till höger fortfarande ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
     }
     }
 
@@ -675,6 +785,8 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
     }
   }
 
@@ -685,6 +797,8 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How certain are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
     }
   }
 
@@ -694,7 +808,9 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${formatObject(convertSeconds(value))} to the previous question. How certain are you that the exact correct answer is more than ${formatObject(convertSeconds(value * 0.5))}, but less than ${formatObject(convertSeconds(value * 1.5))}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value * 0.5))}, maar minder is dan ${formatObject(convertSeconds(value * 1.5))}?`;
-    }       
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade precis ${formatObject(convertSeconds(value))} på föregående fråga. Hur säker är du på att det exakta svaret är mer än ${formatObject(convertSeconds(value * 0.5))}, men mindre än ${formatObject(convertSeconds(value * 1.5))}?`;
+    }        
   }
 
   updateQuestionTitles6(value: number, question1: string) {
@@ -703,7 +819,9 @@ export class AppComponent implements OnInit {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${formatObject(convertSeconds(value))} to the previous question. How certain are you that the exact correct answer is more than ${formatObject(convertSeconds(value * 0.1))}, but less than ${formatObject(convertSeconds(value * 10))}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${formatObject(convertSeconds(value))} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord meer is dan ${formatObject(convertSeconds(value * 0.1))}, maar minder is dan ${formatObject(convertSeconds(value * 10))}?`;
-    }
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade precis ${formatObject(convertSeconds(value))} på föregående fråga. Hur säker är du på att det exakta svaret är mer än ${formatObject(convertSeconds(value * 0.1))}, men mindre än ${formatObject(convertSeconds(value * 10))}?`;
+    }  
   }
 
 

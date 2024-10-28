@@ -817,7 +817,6 @@ export const json = {
 
                 },
             ],
-            "description": "Inleiding",
             "title": "Enquête: Astronomische groottes en afstanden "
         },
     ],
