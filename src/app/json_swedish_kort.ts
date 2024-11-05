@@ -37,7 +37,7 @@ export const json = {
                     "title": "Genus:",
                     "choices": [
                         "M",
-                        "V",
+                        "K",
                         "X",
                         "Jag vill helst inte säga",
                     ],
