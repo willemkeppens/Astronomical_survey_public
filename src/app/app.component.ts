@@ -2,9 +2,9 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json_swedish';
+import { json } from './json_kort';
 
-const taal:String = "Swedish";
+const taal:String = "Nederlands";
 
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
@@ -197,14 +197,14 @@ export class AppComponent implements OnInit {
   goeie_rang = false;
   surveyModel!: Model;
 
-  // conversionFactors: { [key: string]: number } = {
-  //   "seconden": 1,
-  //   "minuten": 60,
-  //   "uren": 3600,
-  //   "dagen": 86400,
-  //   "weken": 604800,
-  //   "jaren": 31536000
-  // };
+  conversionFactors: { [key: string]: number } = {
+    "seconden": 1,
+    "minuten": 60,
+    "uren": 3600,
+    "dagen": 86400,
+    "weken": 604800,
+    "jaren": 31536000
+  };
 
   // conversionFactors: { [key: string]: number } = {
   //   "seconds": 1,
@@ -215,14 +215,14 @@ export class AppComponent implements OnInit {
   //   "years": 31536000
   // };
 
-  conversionFactors: { [key: string]: number } = {
-    "sekunder": 1,
-    "minuter": 60,
-    "timmar": 3600,
-    "dagar": 86400,
-    "veckor": 604800,
-    "år": 31536000
-  };
+  // conversionFactors: { [key: string]: number } = {
+  //   "sekunder": 1,
+  //   "minuter": 60,
+  //   "timmar": 3600,
+  //   "dagar": 86400,
+  //   "veckor": 604800,
+  //   "år": 31536000
+  // };
 
   TotalSeconds = 0;
   TotalSeconds2 = 0;
@@ -274,7 +274,7 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles(value, 'Afstanden_23', 'Afstanden_23bis', 'Akkoord_afstanden_23', 'Akkoord_afstanden_23bis', 2, 1);
       this.updateQuestionTitles(value, 'Afstanden_12', 'Afstanden_12bis', 'Akkoord_afstanden_12', 'Akkoord_afstanden_12bis', 1, 0);
       this.updateQuestionTitleslaatsteafst(value, 'kleinste_afstand_km', 0);
-      this.updateQuestionTitlesRTafst(value, 'Reistijd_afstanden_34', 'Reistijd_afstanden_34bis', 'Reistijd_akkoord_afstanden_34', 'Reistijd_akkoord_afstanden_34bis', 3, 2);
+      //this.updateQuestionTitlesRTafst(value, 'Reistijd_afstanden_34', 'Reistijd_afstanden_34bis', 'Reistijd_akkoord_afstanden_34', 'Reistijd_akkoord_afstanden_34bis', 3, 2);
       this.gerangschikte_afstanden = value;
       if (taal === "English") {
         if (value[3] === 'Sun - Next star') {
@@ -307,7 +307,7 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
       this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
-      this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
+      //this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2
 
     }
