@@ -8,9 +8,28 @@ const canvasOffsetY = canvas.offsetTop;
 canvas.width = window.innerWidth - canvasOffsetX;
 canvas.height = window.innerHeight - canvasOffsetY;
 
-// Fill canvas with white background
-ctx.fillStyle = 'white';
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+function drawCenterCircle() {
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = Math.min(canvas.width, canvas.height) / 6; // adjust as needed
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+    ctx.strokeStyle = '#000'; // or any color you want
+    ctx.lineWidth = 4;        // or any width you want
+    ctx.stroke();
+    ctx.restore();
+}
+
+// Fill canvas with white background and draw the circle
+function fillAndDraw() {
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawCenterCircle();
+}
+
+fillAndDraw();
 
 let isPainting = false;
 let lineWidth = 5;
@@ -19,10 +38,7 @@ let startY;
 
 toolbar.addEventListener('click', e => {
     if (e.target.id === 'clear') {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        // Refill with white after clearing
-        ctx.fillStyle = 'white';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        fillAndDraw();
     }
     if (e.target.id === 'export') {
         const link = document.createElement('a');
@@ -59,6 +75,8 @@ canvas.addEventListener('mousedown', (e) => {
     isPainting = true;
     startX = e.clientX;
     startY = e.clientY;
+    ctx.beginPath(); // Start a new path
+    ctx.moveTo(e.clientX - canvasOffsetX, e.clientY); // Move to the mouse position
 });
 
 canvas.addEventListener('mouseup', e => {
@@ -68,3 +86,5 @@ canvas.addEventListener('mouseup', e => {
 });
 
 canvas.addEventListener('mousemove', draw);
+
+
