@@ -66,6 +66,17 @@ export const json = {
             "description": "Inleiding",
             "title": "Enquête: Astronomische groottes en afstanden "
         },
+        {
+            "name": "Image_page",
+            "elements": [
+                {
+                    "type": "comment",
+                    "name": "Image_evaluation",
+                    "title": "Wat denkt je van dit argument?",
+                    "isRequired": true
+                }
+            ]
+        },
         //RANKING QUESTIONS
         {
             "name": "page2",
@@ -478,6 +489,7 @@ export const json = {
         {
             "name": "page12",
             "elements": [
+
                 {
                     "type": "text",
                     "name": "Groottes_23",
@@ -491,7 +503,22 @@ export const json = {
                         }
                     ],
                     "isRequired": true
-                }
+                },
+                {
+                    "type": "text",
+                    "name": "Extra_vraag",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
+                        }
+                    ],
+                    "isRequired": true
+                },
+
             ]
         },
         {
@@ -536,6 +563,7 @@ export const json = {
             "name": "page14",
             "visibleIf": "{Akkoord_groottes_23} = false",   //nieuwe kans om fractie in te geven
             "elements": [
+
                 {
                     "type": "text",
                     "name": "Groottes_23bis",
@@ -551,9 +579,23 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "text",
+                    "name": "Extra_vraag_bis",
+                    "title": "Wordt geformuleerd in app.component.ts",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "text": "Voer een getal groter dan 0 in."
+                        }
+                    ],
+                    "isRequired": true
+                },
+                {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23bis",
-                    "visibleIf": "{Groottes_23bis} notempty",
+                    "visibleIf": "{Groottes_23bis} notempty && {Extra_vraag_bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",

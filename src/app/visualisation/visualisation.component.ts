@@ -19,6 +19,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   box1Size!: string;
   box2Size!: string;
   box2Margin: string = "0";
+  box1Margin: string = "0";
   indicatorLeft!: string;
 
   constructor(private visualizationService: VisualisationService) {}
@@ -44,7 +45,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   showVisualization(input: any) {
    
     if (input.option === 'size') {
-      this.resize(input.value);
+      this.resize(input.value, input.extravalue);
       this.isVisible = true;
       this.isSize = true;
     } else if (input.option === 'distance') {
@@ -71,22 +72,58 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     this.isDistance = false;
   }
 
-  resize(value: number) {
+  resize(value: number, extravalue: number) {
     this.box2Margin = "0";
+    this.box1Margin = "0";
     let inp1 = 5;
     let inp2 = value;
+    let offset = extravalue;
+
+
+
     if (inp2 >= 500) {
       // factor the big circle moves to the right
       let factor = 2;
-      this.box2Margin = `-${inp2*factor - 500}px`
+      //this.box2Margin = `-${inp2*factor - 500}px`
     }     
     if (inp2 > 250) {
       inp1 = 2;
+
     } else if (inp2 < 30){
       inp1 = 25;
+      this.box2Margin = -0.05*offset*inp1*inp2 + 'px';
+      this.box1Margin = offset*inp1*inp2 -5 + 'px';
     }
+
+    this.box2Margin = -0.05*offset*inp1*inp2 + 'px';
+    this.box1Margin = offset*inp1*inp2 -5 + 'px';
     
     this.box1Size = inp1 + 'px';
-    this.box2Size = inp2 * inp1 + 'px';    
+    this.box2Size = inp2 * inp1 + 'px'; 
+
+    const size1 = parseFloat(this.box1Size);
+    const size2 = parseFloat(this.box2Size);
+    const margin1 = parseFloat(this.box1Margin);
+    const margin2 = parseFloat(this.box2Margin);
+    const total = size1 + size2 + margin1 + margin2
+    const rescaling = 1
+    
+    if (total > 2100) {
+      const rescaling = 2100/total
+      if (size1*rescaling < 1) {
+        this.box1Size = 1 + 'px'
+      }
+      else {this.box1Size = size1*rescaling + 'px'}
+      if (size2*rescaling < 1) {
+        this.box2Size = 1 + 'px'
+      }
+      else {this.box2Size = size2*rescaling + 'px'}
+      this.box1Margin = margin1*rescaling + 'px';
+      this.box2Margin = margin2*rescaling + 'px';
+    }
+    console.log(this.box1Margin)
+    console.log(this.box2Margin)
+    console.log(this.box1Size)
+    console.log(this.box2Size)
   }
 }

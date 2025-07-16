@@ -12,6 +12,8 @@ let tempTijdValidator = tijdValidator;
 let eerstereistijd = { "seconds": 2, "hours": 5, "months": 3 };   //RANDOM EERSTE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let tweedereistijd = { "seconds": 2, "hours": 5, "months": 1 };   //RANDOM TWEEDE REISTIJD INSTELLEN ALS GLOBAL VARIABLE
 let derdereistijd = { "seconds": 2, "hours": 5, "months": 1 };
+let aardestussen = 0;
+let newsizeanswer = 0;
 
 function changeGlobal(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
   eerstereistijd = newVal;
@@ -21,6 +23,14 @@ function changeGlobal2(newVal: any) {                //FUNCTIE OM GLOBAL VARIABL
 }
 function changeGlobal3(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
   derdereistijd = newVal;
+}
+
+function changeGlobal4(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
+  aardestussen = newVal;
+}
+
+function changeGlobal5(newVal: any) {
+  newsizeanswer = newVal;
 }
 
 function formatObject(obj: { [key: string]: number }): string {
@@ -307,6 +317,7 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
       this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
+      this.updateQuestionTitlesaantaltussen(value, 'Extra_vraag', 'Extra_vraag_bis', 2, 1);
       //this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2
 
@@ -322,6 +333,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Afstanden_34bis') {
         this.visualisationService.triggerVisualisation(
           this.currentSize,
+          1,
           'distance'
         );
       }
@@ -334,6 +346,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Afstanden_23bis') {
         this.visualisationService.triggerVisualisation(
           this.currentSize,
+          1,
           'distance'
         );
       }
@@ -346,10 +359,34 @@ export class AppComponent implements OnInit {
       if (options.name === 'Afstanden_12bis') {
         this.visualisationService.triggerVisualisation(
           this.currentSize,
+          1,
           'distance'
         );
       }
     }
+
+    else if (
+      options.name === 'Extra_vraag'
+    ) {
+      changeGlobal4(value)
+      console.log(aardestussen)
+      console.log(eerstereistijd)
+    }
+
+    else if (
+      options.name === 'Extra_vraag_bis'
+    ) {
+      changeGlobal4(value)
+      console.log(aardestussen)
+      console.log(eerstereistijd)
+      this.visualisationService.triggerVisualisation(
+          newsizeanswer, 
+          aardestussen,
+          'size'
+        );
+    }
+    
+
 
     if (
       options.name === 'Reistijd_afstanden_34' ||                         //TRIGGER VISUALISATIE VAN AFSTANDEN VRAGEN - REISTIJDEN
@@ -378,6 +415,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Reistijd_afstanden_34bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio,
+          1,
           'distance'
         );
       }
@@ -415,6 +453,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Reistijd_afstanden_23bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
+          1,
           'distance'
         );
       }
@@ -444,6 +483,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Reistijd_afstanden_12bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio3,
+          1,
           'distance'
         );
       }
@@ -456,10 +496,13 @@ export class AppComponent implements OnInit {
       options.name === 'Groottes_23bis'
     ) {
       console.log('test')
+      console.log(aardestussen)
       this.currentSize = value;
       if (options.name === 'Groottes_23bis') {
+        changeGlobal5(value)
         this.visualisationService.triggerVisualisation(
-          this.currentSize,
+          this.currentSize, 
+          aardestussen,
           'size'
         );
       }
@@ -475,6 +518,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Groottes_12bis') {
         this.visualisationService.triggerVisualisation(
           this.currentSize,
+          aardestussen,
           'size'
         );
       }
@@ -502,6 +546,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Reistijd_groottes_23bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio,
+          1,
           'size'
         );
       }
@@ -532,6 +577,7 @@ export class AppComponent implements OnInit {
       if (options.name === 'Reistijd_groottes_12bis') {
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
+          1,
           'size'
         );
       }
@@ -630,6 +676,13 @@ export class AppComponent implements OnInit {
 
       this.surveyModel.getQuestionByName(
         question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Hela linjesegmentet representerar fortfarande avståndet '${value[value1]}'. Den del av linjesegmentet som ligger mellan den vänstra kanten och den röda linjen representerar avståndet '${value[value2]}'. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
+    }
+  }
+
+  updateQuestionTitlesaantaltussen(value:any, question1:string, question2: string, value1:number, value2:number) {
+    if (taal === "Nederlands") {
+      this.surveyModel.getQuestionByName(question1).title = `Hoeveer keer past de ${value[value1]} in de afstand tussen de ${value[value2]} en de ${value[value1]} denk je?`;
+      this.surveyModel.getQuestionByName(question2).title = `Hier kan je een nieuw antwoord geven op de vraag: Hoeveer keer past de ${value[value1]} in de afstand tussen de ${value[value2]} en de ${value[value1]} denk je?`;
     }
   }
 
@@ -832,42 +885,49 @@ export class AppComponent implements OnInit {
     if (object.name === 'page4' || object.name === 'page7' || object.name === 'page10') {      
       this.visualisationService.triggerVisualisation(
         this.currentSize,
+        1,
         'distance'
       );
     }
     if (object.name === 'page19') {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
+        1,
         'distance'
       );
     }
     if (object.name === 'page22') {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
+        1,
         'distance'
       );
     }
     if (object.name === 'page25') {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio3,
+        1,
         'distance'
       );
     }
     if (object.name === 'page13' || object.name === 'page16') {
       this.visualisationService.triggerVisualisation(
         this.currentSize,
+        aardestussen,
         'size'
       )
     }
     if (object.name === 'page28') {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
+        aardestussen,
         'size'
       )
     }
     if (object.name === 'page31') {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
+        aardestussen,
         'size'
       )
     }
@@ -877,11 +937,16 @@ export class AppComponent implements OnInit {
     }
   }
 
+  get showImage(): boolean {
+  return this.surveyModel?.currentPage?.name === 'Image_page';
+}
+
   handleAfterRenderQuestion(options: any) {
     if (options.question.jsonObj.name === 'Akkoord_afstanden_34bis' || options.question.jsonObj.name === 'Akkoord_afstanden_23bis' || options.question.jsonObj.name === 'Akkoord_afstanden_12bis') {               //waarom is er geen analoog van deze code voor sizes??
       console.log(options.question.jsonObj);
       this.visualisationService.triggerVisualisation(
         this.currentSize,
+        1,
         'distance'
       );
     }
@@ -889,6 +954,7 @@ export class AppComponent implements OnInit {
       console.log(options.question.jsonObj);
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
+        1,
         'distance'
       );
     }
@@ -896,6 +962,7 @@ export class AppComponent implements OnInit {
       console.log(options.question.jsonObj);
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
+        1,
         'distance'
       );
     }
@@ -903,6 +970,7 @@ export class AppComponent implements OnInit {
       console.log(options.question.jsonObj);
       this.visualisationService.triggerVisualisation(
         this.reistijdratio3,
+        1,
         'distance'
       );
     }
@@ -910,6 +978,7 @@ export class AppComponent implements OnInit {
       console.log(options.question.jsonObj);
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
+        aardestussen,
         'size'
       );
     }
@@ -917,6 +986,7 @@ export class AppComponent implements OnInit {
       console.log(options.question.jsonObj);
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
+        aardestussen,
         'size'
       );
     }

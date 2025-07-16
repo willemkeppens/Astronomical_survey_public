@@ -1,3 +1,11 @@
 <app-visualisation></app-visualisation>
 <survey [model]="surveyModel"></survey>
 
+<img 
+  *ngIf="showImage" 
+  src="assets/moonsize_equator.png" 
+  alt="Survey Image"
+  width="900"
+  style="display: block; margin: 0 auto;"
+
+/>
