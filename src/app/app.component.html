@@ -9,3 +9,20 @@
   style="display: block; margin: 0 auto;"
 
 />
+
+<div *ngIf="showCanvas" class="container">
+  <div id="toolbar">
+    <h1>Draw.</h1>
+    <label for="stroke">Stroke</label>
+    <input id="stroke" type="color">
+    <label for="lineWidth">Line Width</label>
+    <input id="lineWidth" type="number" value="5">
+    <button id="circle">Circle</button>
+    <button id="clear">Clear</button>
+    <button id="export">Export</button>
+    <button id="undo">Undo</button>
+  </div>
+  <div class="drawing-board">
+    <canvas id="drawing-board"></canvas>
+  </div>
+</div>

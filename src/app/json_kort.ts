@@ -120,6 +120,11 @@ export const json = {
               "name": "Info_scherm_afstanden_fracties",
               "title": "In de volgende vragen gaan we wat dieper in op je vorige rangschikking over afstanden tussen verschillende objecten in de ruimte. Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
               "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter was dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
+            },
+            {
+            "type": "html",
+            "name": "canvas_question",
+            "html": "<div id='canvas-container'></div>"
             }
             ]
         },

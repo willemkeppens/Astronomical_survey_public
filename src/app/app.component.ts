@@ -202,6 +202,7 @@ function convertSeconds(seconds: number): { [key: string]: number } {
 
 
 export class AppComponent implements OnInit {
+  lastDrawingDataUrl: string | null = null;
   title = 'My First Survey';
   currentSize = 0;
   goeie_rang = false;
@@ -272,9 +273,252 @@ export class AppComponent implements OnInit {
 
   }
 
-  alertResults(sender: { data: any }) {
-    this.databaseService.addAnswer(sender.data);
+   get showCanvas(): boolean {
+    return this.surveyModel?.currentPage?.name === 'page200';
   }
+
+  initializeCanvas(): void {
+  // Clean up duplicate canvases and toolbars outside the intended container
+  document.querySelectorAll('canvas#drawing-board').forEach(el => {
+  if (!document.getElementById('canvas-container')?.contains(el)) {
+    el.remove();
+    }
+  });
+
+  document.querySelectorAll('div#toolbar').forEach(el => {
+  if (!document.getElementById('canvas-container')?.contains(el)) {
+    el.remove();
+    }
+  });
+
+  const container = document.getElementById('canvas-container');
+  if (!container) {
+    console.error('Canvas container not found');
+    return;
+  }
+
+  // Clear existing content to avoid duplicates
+  container.innerHTML = '';
+
+  // Remove any duplicate canvas outside our controlled container
+  const allExtraCanvases = document.querySelectorAll(
+    'canvas#drawing-board:not(#canvas-container canvas#drawing-board)'
+  );
+  allExtraCanvases.forEach(canvas => canvas.remove());
+
+  const wrapper = document.createElement('div');
+  wrapper.classList.add('container');
+
+  wrapper.innerHTML = `
+    <style>
+      .canvas-flex {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      #toolbar {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        background-color: #f5f5f5;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      }
+      #toolbar label,
+      #toolbar input,
+      #toolbar button {
+        margin-bottom: 8px;
+      }
+      #toolbar button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 6px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      #toolbar button:hover {
+        background-color: #0056b3;
+      }
+      .drawing-board canvas {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: white;
+      }
+    </style>
+    <div class="canvas-flex">
+      <div id="toolbar">
+        <label for="stroke">Stroke</label>
+        <input id="stroke" name='stroke' type="color">
+        <label for="lineWidth">Line Width</label>
+        <input id="lineWidth" name='lineWidth' type="number" value="5">
+        <label for="circleRadius">Circle Radius</label>
+        <input id="circleRadius" name="circleRadius" type="range" min="5" max="100" value="40">
+        <span id="circleRadiusValue">40</span>
+        <button id="circle">Circle</button>
+        <button id="clear">Clear</button>
+        <button id="export">Export</button>
+        <button id="undo">Undo</button>
+      </div>
+      <div class="drawing-board">
+        <canvas id="drawing-board" width="800" height="500"></canvas>
+      </div>
+    </div>
+  `;
+
+  container.appendChild(wrapper);
+
+  const canvas = wrapper.querySelector('#drawing-board') as HTMLCanvasElement;
+  const toolbar = wrapper.querySelector('#toolbar') as HTMLElement;
+
+  if (!canvas || !toolbar) {
+    console.error('Canvas or toolbar not found');
+    return;
+  }
+
+  const ctx = canvas.getContext('2d')!;
+  canvas.width = 800;
+  canvas.height = 600;
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  let isPainting = false;
+  let lineWidth = 5;
+  let circleRadius = 40;
+  let drawMode = 'draw';
+  const history: string[] = [];
+  let lastDrawingDataUrl = '';
+
+  const circleRadiusInput = wrapper.querySelector('#circleRadius') as HTMLInputElement;
+  const circleRadiusValue = wrapper.querySelector('#circleRadiusValue') as HTMLSpanElement;
+
+  circleRadiusInput?.addEventListener('input', (e) => {
+    circleRadius = parseInt((e.target as HTMLInputElement).value, 10);
+    if (circleRadiusValue) circleRadiusValue.textContent = circleRadius.toString();
+  });
+
+  function saveState() {
+    history.push(canvas.toDataURL());
+    if (history.length > 20) history.shift();
+    lastDrawingDataUrl = canvas.toDataURL('image/png');
+  }
+
+  function undo() {
+    if (history.length === 0) return;
+    const img = new Image();
+    img.src = history.pop()!;
+    img.onload = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      lastDrawingDataUrl = canvas.toDataURL('image/png');
+    };
+  }
+
+  toolbar.addEventListener('click', (e) => {
+  const target = e.target as HTMLElement;
+
+  if (target.id === 'clear') {
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  if (target.id === 'export') {
+    const link = document.createElement('a');
+    link.download = 'drawing.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  if (target.id === 'circle') {
+    drawMode = 'circle';
+  }
+
+  if (target.id === 'undo') {
+    undo();
+  }
+
+  // ✅ This now updates the correct variable in your class
+  this.lastDrawingDataUrl = canvas.toDataURL('image/png');
+  console.log('Image captured:', this.lastDrawingDataUrl);
+});
+
+  toolbar.addEventListener('change', e => {
+    const target = e.target as HTMLInputElement;
+    if (target.id === 'stroke') {
+      ctx.strokeStyle = target.value;
+    }
+    if (target.id === 'lineWidth') {
+      lineWidth = parseInt(target.value, 10);
+    }
+    lastDrawingDataUrl = canvas.toDataURL('image/png');
+  });
+
+  canvas.addEventListener('mousedown', e => {
+    saveState();
+    if (drawMode === 'circle') {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const radius = circleRadius;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, 2 * Math.PI);
+      ctx.stroke();
+      drawMode = 'draw';
+      return;
+    }
+    isPainting = true;
+    const rect = canvas.getBoundingClientRect();
+    ctx.beginPath();
+    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    lastDrawingDataUrl = canvas.toDataURL('image/png');
+  });
+
+  canvas.addEventListener('mouseup', () => {
+    isPainting = false;
+    ctx.stroke();
+    ctx.beginPath();
+    lastDrawingDataUrl = canvas.toDataURL('image/png');
+  });
+
+  canvas.addEventListener('mousemove', e => {
+    if (!isPainting) return;
+    const rect = canvas.getBoundingClientRect();
+    ctx.lineWidth = lineWidth;
+    ctx.lineCap = 'round';
+    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+    ctx.stroke();
+    lastDrawingDataUrl = canvas.toDataURL('image/png');
+  });
+}
+
+
+
+ alertResults(sender: { data: any }) {
+  const surveyData = sender.data;
+
+  // If drawing data wasn't already saved, grab it now
+  if (!this.lastDrawingDataUrl) {
+    const canvas = document.getElementById('drawing-board') as HTMLCanvasElement;
+    if (canvas) {
+      this.lastDrawingDataUrl = canvas.toDataURL('image/png');
+      console.log('Captured canvas at submission time.');
+    }
+  }
+
+  // Attach canvas image
+  if (this.lastDrawingDataUrl) {
+    surveyData.canvasImage = this.lastDrawingDataUrl;
+    console.log('Submitting image:', this.lastDrawingDataUrl);
+  } else {
+    console.warn('No canvas image found at submit time.');
+  }
+
+  console.log('Submitted survey data:', surveyData);
+  this.databaseService.addAnswer(surveyData);
+}
 
 
   handleValueChanged(options: any) {
@@ -878,7 +1122,6 @@ export class AppComponent implements OnInit {
   }
 
 
-
   handleAfterRenderPage(options: any) {
     //UPDATEN VISUALISATIES OP BASIS VAN PAGINAS
     const object = options.page.jsonObj;
@@ -889,6 +1132,12 @@ export class AppComponent implements OnInit {
         'distance'
       );
     }
+
+    if (object.name === 'page200') {
+      console.log('test1')
+      setTimeout(() => this.initializeCanvas(), 0);
+    }
+
     if (object.name === 'page19') {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
