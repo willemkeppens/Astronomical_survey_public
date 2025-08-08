@@ -19,7 +19,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   box1Size!: string;
   box2Size!: string;
   box2Margin: string = "0";
-  box1Margin: string = "0";
+  box1Margin: string = "0";  //UNCOMMENT FOR 2026 VERSION
   indicatorLeft!: string;
 
   constructor(private visualizationService: VisualisationService) {}
@@ -72,6 +72,35 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     this.isDistance = false;
   }
 
+/*
+  //---2025 VERSION---
+  resize(value: number, extravalue: number) {
+    this.box2Margin = "0";
+    let inp1 = 5;
+    let inp2 = value;
+
+
+
+    if (inp2 >= 500) {
+      // factor the big circle moves to the right
+      let factor = 2;
+      this.box2Margin = `-${inp2*factor - 500}px`;
+    }     
+    if (inp2 > 250) {
+      inp1 = 2;
+    } 
+    else if (inp2 < 30){
+      inp1 = 25;
+    }
+
+    
+    this.box1Size = inp1 + 'px';
+    this.box2Size = inp2 * inp1 + 'px'; 
+  }
+*/
+
+  //---2026 VERSION---
+  
   resize(value: number, extravalue: number) {
     this.box2Margin = "0";
     this.box1Margin = "0";
@@ -84,7 +113,6 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     if (inp2 >= 500) {
       // factor the big circle moves to the right
       let factor = 2;
-      //this.box2Margin = `-${inp2*factor - 500}px`
     }     
     if (inp2 > 250) {
       inp1 = 2;
@@ -101,6 +129,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     this.box1Size = inp1 + 'px';
     this.box2Size = inp2 * inp1 + 'px'; 
 
+    
     const size1 = parseFloat(this.box1Size);
     const size2 = parseFloat(this.box2Size);
     const margin1 = parseFloat(this.box1Margin);
@@ -125,5 +154,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     console.log(this.box2Margin)
     console.log(this.box1Size)
     console.log(this.box2Size)
+    
   }
+  
 }

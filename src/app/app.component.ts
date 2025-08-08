@@ -2,7 +2,7 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json_kort';
+import { json } from './json_2026';
 
 const taal:String = "Nederlands";
 
@@ -274,7 +274,7 @@ export class AppComponent implements OnInit {
   }
 
    get showCanvas(): boolean {
-    return this.surveyModel?.currentPage?.name === 'page200';
+    return this.surveyModel?.currentPage?.name === 'Initial_input_page';
   }
 
   initializeCanvas(): void {
@@ -284,6 +284,7 @@ export class AppComponent implements OnInit {
     el.remove();
     }
   });
+
 
   document.querySelectorAll('div#toolbar').forEach(el => {
   if (!document.getElementById('canvas-container')?.contains(el)) {
@@ -456,44 +457,49 @@ export class AppComponent implements OnInit {
     lastDrawingDataUrl = canvas.toDataURL('image/png');
   });
 
-  canvas.addEventListener('mousedown', e => {
-    saveState();
-    if (drawMode === 'circle') {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const radius = circleRadius;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, 2 * Math.PI);
-      ctx.stroke();
-      drawMode = 'draw';
-      return;
-    }
-    isPainting = true;
-    const rect = canvas.getBoundingClientRect();
-    ctx.beginPath();
-    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
-    lastDrawingDataUrl = canvas.toDataURL('image/png');
-  });
+// Use pointer events instead of mouse events
+// Disable the context menu entirely on the canvas
+canvas.addEventListener('contextmenu', e => e.preventDefault());
 
-  canvas.addEventListener('mouseup', () => {
-    isPainting = false;
-    ctx.stroke();
-    ctx.beginPath();
-    lastDrawingDataUrl = canvas.toDataURL('image/png');
-  });
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  saveState();
 
-  canvas.addEventListener('mousemove', e => {
-    if (!isPainting) return;
-    const rect = canvas.getBoundingClientRect();
-    ctx.lineWidth = lineWidth;
-    ctx.lineCap = 'round';
-    ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  if (drawMode === 'circle') {
+    ctx.beginPath();
+    ctx.arc(x, y, circleRadius, 0, 2 * Math.PI);
     ctx.stroke();
-    lastDrawingDataUrl = canvas.toDataURL('image/png');
-  });
+    drawMode = 'draw';
+    return;
+  }
+
+  isPainting = true;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (!isPainting) return;
+  const rect = canvas.getBoundingClientRect();
+  ctx.lineWidth = lineWidth;
+  ctx.lineCap = 'round';
+  ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+  ctx.stroke();
+});
+
+canvas.addEventListener('pointerup', e => {
+  isPainting = false;
+  ctx.closePath();
+  this.lastDrawingDataUrl = canvas.toDataURL('image/png');
+  console.log('Image captured:', this.lastDrawingDataUrl);
+
+});
 }
-
 
 
  alertResults(sender: { data: any }) {
@@ -524,10 +530,10 @@ export class AppComponent implements OnInit {
   handleValueChanged(options: any) {
     const value = options.value;
     if (options.name === 'rangschikking_afstanden') {
+      this.updateQuestionTitleslaatsteafst(value, 'kleinste_afstand_km', 0);
       this.updateQuestionTitles(value, 'Afstanden_34', 'Afstanden_34bis', 'Akkoord_afstanden_34', 'Akkoord_afstanden_34bis', 3, 2);     //FORMULERING VAN AFSTANDEN VRAGEN
       this.updateQuestionTitles(value, 'Afstanden_23', 'Afstanden_23bis', 'Akkoord_afstanden_23', 'Akkoord_afstanden_23bis', 2, 1);
       this.updateQuestionTitles(value, 'Afstanden_12', 'Afstanden_12bis', 'Akkoord_afstanden_12', 'Akkoord_afstanden_12bis', 1, 0);
-      this.updateQuestionTitleslaatsteafst(value, 'kleinste_afstand_km', 0);
       //this.updateQuestionTitlesRTafst(value, 'Reistijd_afstanden_34', 'Reistijd_afstanden_34bis', 'Reistijd_akkoord_afstanden_34', 'Reistijd_akkoord_afstanden_34bis', 3, 2);
       this.gerangschikte_afstanden = value;
       if (taal === "English") {
@@ -561,7 +567,8 @@ export class AppComponent implements OnInit {
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
       this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
-      this.updateQuestionTitlesaantaltussen(value, 'Extra_vraag', 'Extra_vraag_bis', 2, 1);
+      this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_23', 'Extra_vraag_23bis', 2, 1);
+      this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_12', 'Extra_vraag_12bis', 1, 0);
       //this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2
 
@@ -610,7 +617,8 @@ export class AppComponent implements OnInit {
     }
 
     else if (
-      options.name === 'Extra_vraag'
+      options.name === 'Extra_vraag_23' ||
+      options.name === 'Extra_vraag_12'
     ) {
       changeGlobal4(value)
       console.log(aardestussen)
@@ -618,7 +626,8 @@ export class AppComponent implements OnInit {
     }
 
     else if (
-      options.name === 'Extra_vraag_bis'
+      options.name === 'Extra_vraag_23bis' ||
+      options.name === 'Extra_vraag_12bis'
     ) {
       changeGlobal4(value)
       console.log(aardestussen)
@@ -629,7 +638,6 @@ export class AppComponent implements OnInit {
           'size'
         );
     }
-    
 
 
     if (
@@ -760,6 +768,7 @@ export class AppComponent implements OnInit {
       console.log('test')
       this.currentSize = value;
       if (options.name === 'Groottes_12bis') {
+        changeGlobal5(value)
         this.visualisationService.triggerVisualisation(
           this.currentSize,
           aardestussen,
@@ -1133,7 +1142,7 @@ export class AppComponent implements OnInit {
       );
     }
 
-    if (object.name === 'page200') {
+    if (object.name === 'Initial_input_page') {
       console.log('test1')
       setTimeout(() => this.initializeCanvas(), 0);
     }
@@ -1186,8 +1195,14 @@ export class AppComponent implements OnInit {
     }
   }
 
-  get showImage(): boolean {
-  return this.surveyModel?.currentPage?.name === 'Image_page';
+get showImage(): boolean {
+  const pageName = this.surveyModel?.currentPage?.name;
+  return pageName === 'Image_page' || pageName === 'second_evaluation' || pageName === 'third_evaluation';
+}
+
+get showImage2(): boolean {
+  const pageName = this.surveyModel?.currentPage?.name;
+  return pageName === 'Image_page2' || pageName === 'second_evaluation2' || pageName === 'third_evaluation2';
 }
 
   handleAfterRenderQuestion(options: any) {
@@ -1239,6 +1254,21 @@ export class AppComponent implements OnInit {
         'size'
       );
     }
-  }  
+    if (options.question.jsonObj.name === 'Second_image_evaluation' || options.question.jsonObj.name === 'Second_image2_evaluation') {
+      this.visualisationService.triggerVisualisation(
+        this.currentSize,
+        aardestussen,
+        'size'
+      )
+    }
+    if (options.question.jsonObj.name === 'Third_image_evaluation' || options.question.jsonObj.name === 'Third_image2_evaluation') {
+      this.visualisationService.triggerVisualisation(
+        3.67,
+        30,
+        'size'
+      )
+    }
+  }
+
 }
 
