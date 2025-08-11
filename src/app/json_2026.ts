@@ -868,7 +868,7 @@ export const json = {
 
         {
             "name":"second_evaluation",
-            "visibleIf": "{Image_evaluation} = klopt",
+            //"visibleIf": "{Image_evaluation} = klopt",
             "elements": [
             {
                     "type": "radiogroup",
@@ -907,7 +907,7 @@ export const json = {
 
          {
             "name":"second_evaluation2",
-            "visibleIf": "{Image2_evaluation} = klopt",
+            //"visibleIf": "{Image2_evaluation} = klopt",
             "elements": [
             {
                     "type": "radiogroup",
@@ -946,12 +946,12 @@ export const json = {
 
         {
             "name":"third_evaluation",
-            "visibleIf": "{Image_evaluation} = klopt",
+            //"visibleIf": "{Image_evaluation} = klopt",
             "elements": [
             {
                     "type": "radiogroup",
                     "name": "Third_image_evaluation",
-                    "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde de en Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
+                    "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
                     "choices": [
                           {
                             "value": "klopt",
@@ -985,12 +985,12 @@ export const json = {
 
                 {
             "name":"third_evaluation2",
-            "visibleIf": "{Image2_evaluation} = klopt",
+            //"visibleIf": "{Image2_evaluation} = klopt",
             "elements": [
             {
                     "type": "radiogroup",
                     "name": "Third_image2_evaluation",
-                    "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde de en Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
+                    "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
                     "choices": [
                         {
                             "value": "klopt",

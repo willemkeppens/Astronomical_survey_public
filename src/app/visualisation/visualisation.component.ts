@@ -137,8 +137,8 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     const total = size1 + size2 + margin1 + margin2
     const rescaling = 1
     
-    if (total > 2100) {
-      const rescaling = 2100/total
+    if (total > 1700) {
+      const rescaling = 1700/total
       if (size1*rescaling < 1) {
         this.box1Size = 1 + 'px'
       }
