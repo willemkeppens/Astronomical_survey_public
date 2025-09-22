@@ -2,7 +2,7 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json_2026';
+import { json } from './json_kort';
 
 const taal:String = "Nederlands";
 
@@ -379,8 +379,8 @@ export class AppComponent implements OnInit {
   }
 
   const ctx = canvas.getContext('2d')!;
-  canvas.width = 800;
-  canvas.height = 600;
+  canvas.width = 1000;
+  canvas.height = 800;
   ctx.fillStyle = 'white';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -1090,8 +1090,8 @@ canvas.addEventListener('pointerup', e => {
     if (taal === "English") {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
-      //this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
-      this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';
+      this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+      //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
     } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
     }
