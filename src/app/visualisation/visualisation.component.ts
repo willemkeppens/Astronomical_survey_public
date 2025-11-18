@@ -19,7 +19,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   box1Size!: string;
   box2Size!: string;
   box2Margin: string = "0";
-  //box1Margin: string = "0";  //UNCOMMENT FOR 2026 VERSION
+  box1Margin: string = "0";  //UNCOMMENT FOR 2026 VERSION
   indicatorLeft!: string;
 
   constructor(private visualizationService: VisualisationService) {}
@@ -72,7 +72,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     this.isDistance = false;
   }
 
-
+/*
   //---2025 VERSION---
   resize(value: number, extravalue: number) {
     this.box2Margin = "0";
@@ -97,10 +97,10 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     this.box1Size = inp1 + 'px';
     this.box2Size = inp2 * inp1 + 'px'; 
   }
-
+*/
 
   //---2026 VERSION---
-/*  
+
   resize(value: number, extravalue: number) {
     this.box2Margin = "0";
     this.box1Margin = "0";
@@ -156,5 +156,5 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     console.log(this.box2Size)
     
   }
-  */
+  
 }

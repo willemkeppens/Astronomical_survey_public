@@ -92,15 +92,15 @@ export const json = {
                     "choices": [ 
                         {
                             "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt, en dat het verschil in schijnbare grootte van de Maan tussen de twee observatoren merkbaar zou zijn met het blote oog."
-                        },
-                        {
-                            "value": "verwaarloosbaar",
-                            "text": "Ik denk dat dit argument in principe wel klopt, maar dat het verschil in schijnbare grootte van de Maan tussen de twee observatoren verwaarloosbaar is. Je zou het dus niet met het blote oog kunnen waarnemen."
+                            "text": "Ik denk dat dit argument klopt."
                         },
                         {
                             "value": "klopt_niet",
                             "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
                         },
                         {
                             "value": "weet_niet",
@@ -109,6 +109,19 @@ export const json = {
                     ],
                     "otherText": "F",
                     "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Effect_size_image",
+                    "visibleIf": "{Image_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
                 },
                 {
                     "type": "comment",
@@ -116,29 +129,28 @@ export const json = {
                     "name": "Image_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
-                }
-            ]
-        },
-
-        {
-            "name": "Image_page2",
-            "elements": [
+                },
+                {
+                    "type": "html",
+                    "name": "first_image",
+                    "html": "<img src='assets/moonsize_equator.png' style='max-width:100%;' />"
+                },
                 {
                     "type": "radiogroup",
-                    "name": "Image2_evaluation",
+                    "name": "Image2_evaluation2",
                     "title": "De tekening hieronder illustreert het antwoord van een andere student op de vorige vraag. De student argumenteerde dat de Maan er groter uitziet als je hem hoog aan de hemel ziet, omdat hij dan fysiek dichter bij je staat dan wanneer je hem laag boven de horizon ziet. Wat vind je van dit argument?",
                     "choices": [ 
                         {
                             "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt, en dat het verschil in schijnbare grootte van de Maan tussen de twee posities aan de hemel merkbaar zou zijn met het blote oog."
-                        },
-                        {
-                            "value": "verwaarloosbaar",
-                            "text": "Ik denk dat dit argument in principe wel klopt, maar dat het verschil in schijnbare grootte van de Maan tussen de twee posities aan de hemel verwaarloosbaar is. Je zou het dus niet met het blote oog kunnen waarnemen."
+                            "text": "Ik denk dat dit argument klopt."
                         },
                         {
                             "value": "klopt_niet",
                             "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
                         },
                         {
                             "value": "weet_niet",
@@ -149,14 +161,33 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "text",
+                    "name": "Effect_size_image2",
+                    "visibleIf": "{Image2_evaluation2} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
+                },
+                {
                     "type": "comment",
-                    "visibleIf": "{Image2_evaluation} notempty",
-                    "name": "Image2_comment",
+                    "visibleIf": "{Image2_evaluation2} notempty",
+                    "name": "Image2_comment2",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
-                }
+                },
+                {
+                    "type": "html",
+                    "name": "first_image",
+                    "html": "<img src='assets/moonsize_horizon.png' style='max-width:100%;' />"
+                },
             ]
         },
+
         //RANKING QUESTIONS
         {
             "name": "page2",
@@ -873,19 +904,19 @@ export const json = {
             {
                     "type": "radiogroup",
                     "name": "Second_image_evaluation",
-                    "title": "We hernemen even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van je positie op Aarde. Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. We blijven het Aarde-Maan systeem hier ook tonen als geheugensteuntje. Wat denk je nu over dit argument?",
-                    "choices": [
+                    "title": "We hernemen even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van je positie op Aarde. Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. We blijven het Aarde-Maan systeem hierboven ook tonen als geheugensteuntje. Wat denk je nu over dit argument?",
+                    "choices": [ 
                         {
                             "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt, en dat het verschil in schijnbare grootte van de Maan tussen de twee observatoren merkbaar zou zijn met het blote oog."
-                        },
-                        {
-                            "value": "verwaarloosbaar",
-                            "text": "Ik denk dat dit argument in principe wel klopt, maar dat het verschil in schijnbare grootte van de Maan tussen de twee observatoren verwaarloosbaar is. Je zou het dus niet met het blote oog kunnen waarnemen."
+                            "text": "Ik denk dat dit argument klopt."
                         },
                         {
                             "value": "klopt_niet",
                             "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
                         },
                         {
                             "value": "weet_niet",
@@ -894,6 +925,19 @@ export const json = {
                     ],
                     "otherText": "F",
                     "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Second_effect_size_image",
+                    "visibleIf": "{Second_image_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
                 },
                 {
                     "type": "comment",
@@ -901,30 +945,28 @@ export const json = {
                     "name": "Second_image_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
-                }
-            ]
-        },
-
-         {
-            "name":"second_evaluation2",
-            //"visibleIf": "{Image2_evaluation} = klopt",
-            "elements": [
+                },
+                {
+                    "type": "html",
+                    "name": "second_image",
+                    "html": "<img src='assets/moonsize_equator.png' style='max-width:100%;' />"
+                },
             {
                     "type": "radiogroup",
                     "name": "Second_image2_evaluation",
-                    "title": "We hernemen even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan aan de hemel staat. Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. We blijven het Aarde-Maan systeem hier ook tonen als geheugensteuntje. Wat denk je nu over dit argument?",
-                    "choices": [
+                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan aan de hemel staat. Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
+                    "choices": [ 
                         {
                             "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt, en dat het verschil in schijnbare grootte van de Maan tussen de twee posities van de Maan aan de hemel merkbaar zou zijn met het blote oog."
-                        },
-                        {
-                            "value": "verwaarloosbaar",
-                            "text": "Ik denk dat dit argument in principe wel klopt, maar dat het verschil in schijnbare grootte van de Maan tussen de twee posities van de Maan aan de hemel verwaarloosbaar is. Je zou het dus niet met het blote oog kunnen waarnemen."
+                            "text": "Ik denk dat dit argument klopt."
                         },
                         {
                             "value": "klopt_niet",
                             "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
                         },
                         {
                             "value": "weet_niet",
@@ -935,12 +977,30 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "text",
+                    "name": "Second_effect_size_image2",
+                    "visibleIf": "{Second_image2_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
+                },
+                {
                     "type": "comment",
                     "visibleIf": "{Second_image2_evaluation} notempty",
                     "name": "Second_image2_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
-                }
+                },
+                {
+                    "type": "html",
+                    "name": "second_image",
+                    "html": "<img src='assets/moonsize_horizon.png' style='max-width:100%;' />"
+                },
             ]
         },
 
@@ -952,18 +1012,18 @@ export const json = {
                     "type": "radiogroup",
                     "name": "Third_image_evaluation",
                     "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
-                    "choices": [
-                          {
-                            "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt, en dat het verschil in schijnbare grootte van de Maan tussen de twee observatoren merkbaar zou zijn met het blote oog."
-                        },
+                    "choices": [ 
                         {
-                            "value": "verwaarloosbaar",
-                            "text": "Ik denk dat dit argument in principe wel klopt, maar dat het verschil in schijnbare grootte van de Maan tussen de twee observatoren verwaarloosbaar is. Je zou het dus niet met het blote oog kunnen waarnemen."
+                            "value": "klopt",
+                            "text": "Ik denk dat dit argument klopt."
                         },
                         {
                             "value": "klopt_niet",
                             "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
                         },
                         {
                             "value": "weet_niet",
@@ -972,6 +1032,19 @@ export const json = {
                     ],
                     "otherText": "F",
                     "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Third_effect_size_image",
+                    "visibleIf": "{Third_image_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
                 },
                 {
                     "type": "comment",
@@ -979,30 +1052,28 @@ export const json = {
                     "name": "Third_image_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
-                }
-            ]
-        },
-
+                },
                 {
-            "name":"third_evaluation2",
-            //"visibleIf": "{Image2_evaluation} = klopt",
-            "elements": [
+                    "type": "html",
+                    "name": "third_image",
+                    "html": "<img src='assets/moonsize_equator.png' style='max-width:100%;' />"
+                },
             {
                     "type": "radiogroup",
                     "name": "Third_image2_evaluation",
-                    "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
-                    "choices": [
+                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan aan de hemel staat. Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
+                    "choices": [ 
                         {
                             "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt, en dat het verschil in schijnbare grootte van de Maan tussen de twee posities van de Maan aan de hemel merkbaar zou zijn met het blote oog."
-                        },
-                        {
-                            "value": "verwaarloosbaar",
-                            "text": "Ik denk dat dit argument in principe wel klopt, maar dat het verschil in schijnbare grootte van de Maan tussen de twee posities van de Maan aan de hemel verwaarloosbaar is. Je zou het dus niet met het blote oog kunnen waarnemen."
+                            "text": "Ik denk dat dit argument klopt."
                         },
                         {
                             "value": "klopt_niet",
                             "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
                         },
                         {
                             "value": "weet_niet",
@@ -1013,12 +1084,30 @@ export const json = {
                     "isRequired": true
                 },
                 {
+                    "type": "text",
+                    "name": "Third_image2_evaluation",
+                    "visibleIf": "{Third_image2_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
+                },
+                {
                     "type": "comment",
                     "visibleIf": "{Third_image2_evaluation} notempty",
-                    "name": "Third_image2_comment",
+                    "name": "Second_image2_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
-                }
+                },
+                {
+                    "type": "html",
+                    "name": "third_image2",
+                    "html": "<img src='assets/moonsize_horizon.png' style='max-width:100%;' />"
+                },
             ]
         },
 

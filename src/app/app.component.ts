@@ -2,7 +2,7 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json_kort';
+import { json } from './json_2026';
 
 const taal:String = "Nederlands";
 
@@ -1090,8 +1090,8 @@ canvas.addEventListener('pointerup', e => {
     if (taal === "English") {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
-      this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
-      //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
+      //this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+      this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
     } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
     }
@@ -1196,15 +1196,16 @@ canvas.addEventListener('pointerup', e => {
     }
   }
 
-get showImage(): boolean {
-  const pageName = this.surveyModel?.currentPage?.name;
-  return pageName === 'Image_page' || pageName === 'second_evaluation' || pageName === 'third_evaluation';
-}
+// get showImage(): boolean {
+//   const pageName = this.surveyModel?.currentPage?.name;
+//   return pageName === 'Image_page' || pageName === 'second_evaluation' || pageName === 'third_evaluation';
+// }
 
-get showImage2(): boolean {
-  const pageName = this.surveyModel?.currentPage?.name;
-  return pageName === 'Image_page2' || pageName === 'second_evaluation2' || pageName === 'third_evaluation2';
-}
+// get showImage2(): boolean {
+//   const pageName = this.surveyModel?.currentPage?.name;
+//   return pageName === 'Image_page' || pageName ==='Image_page2' || pageName === 'second_evaluation2' || pageName === 'third_evaluation2';
+// }
+
 
   handleAfterRenderQuestion(options: any) {
     if (options.question.jsonObj.name === 'Akkoord_afstanden_34bis' || options.question.jsonObj.name === 'Akkoord_afstanden_23bis' || options.question.jsonObj.name === 'Akkoord_afstanden_12bis') {               //waarom is er geen analoog van deze code voor sizes??
