@@ -133,7 +133,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "first_image",
-                    "html": "<img src='assets/moonsize_equator.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/afstandsmodel_sweden_2.png' style='max-width:100%;' />"
                 },
                 {
                     "type": "radiogroup",
