@@ -87,8 +87,8 @@ export const json = {
             "elements": [
                 {
                     "type": "radiogroup",
-                    "name": "Image_evaluation",
-                    "title": "De tekening hieronder illustreert het antwoord van een eerdere student op de vorige vraag. De student argumenteerde dat de Maan er groter uitziet naarmate je dichter bij de Evenaar staat, omdat je dan fysiek dichter bij de Maan bent dan wanneer je dichter bij de Noordpool (of Zuidpool) staat. Wat vind je van dit argument?",
+                    "name": "First_image_equator_evaluation",
+                    "title": "De tekening hieronder (tekening A) illustreert het antwoord van een eerdere student op de vorige vraag. De student argumenteerde dat de Maan er groter uitziet naarmate je dichter bij de Evenaar staat, omdat je dan fysiek dichter bij de Maan bent dan wanneer je dichter bij de Noordpool (of Zuidpool) staat. Wat vind je van dit argument?",
                     "choices": [ 
                         {
                             "value": "klopt",
@@ -112,10 +112,10 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Effect_size_image",
-                    "visibleIf": "{Image_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Effect_size_first_image_equator",
+                    "visibleIf": "{First_image_equator_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
-                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
                     "inputType": "range",
                     "min": "0",
                     "max": "7",
@@ -125,20 +125,20 @@ export const json = {
                 },
                 {
                     "type": "comment",
-                    "visibleIf": "{Image_evaluation} notempty",
-                    "name": "Image_comment",
+                    "visibleIf": "{First_image_equator_evaluation} = 'klopt_niet'  or {First_image_equator_evaluation} = 'weet_niet'",
+                    "name": "First_image_equator_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
                 },
                 {
                     "type": "html",
-                    "name": "first_image",
+                    "name": "first_image_equator",
                     "html": "<img src='assets/afstandsmodel_sweden_2.png' style='max-width:100%;' />"
                 },
                 {
                     "type": "radiogroup",
-                    "name": "Image2_evaluation2",
-                    "title": "De tekening hieronder illustreert het antwoord van een andere student op de vorige vraag. De student argumenteerde dat de Maan er groter uitziet als je hem hoog aan de hemel ziet, omdat hij dan fysiek dichter bij je staat dan wanneer je hem laag boven de horizon ziet. Wat vind je van dit argument?",
+                    "name": "First_image_horizon_evaluation",
+                    "title": "De tekening hieronder (tekening B) illustreert het antwoord van een andere student op de vorige vraag. De student argumenteerde dat de Maan er groter uitziet als je hem hoog aan de hemel ziet, omdat hij dan fysiek dichter bij je staat dan wanneer je hem laag boven de horizon ziet. Wat vind je van dit argument?",
                     "choices": [ 
                         {
                             "value": "klopt",
@@ -162,10 +162,10 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Effect_size_image2",
-                    "visibleIf": "{Image2_evaluation2} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Effect_size_first_image_horizon",
+                    "visibleIf": "{First_image_horizon_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
-                    "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
+                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
                     "inputType": "range",
                     "min": "0",
                     "max": "7",
@@ -175,15 +175,65 @@ export const json = {
                 },
                 {
                     "type": "comment",
-                    "visibleIf": "{Image2_evaluation2} notempty",
-                    "name": "Image2_comment2",
+                    "visibleIf": "{First_image_horizon_evaluation} = 'klopt_niet'  or {First_image_horizon_evaluation} = 'weet_niet'",
+                    "name": "First_image_horizon_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
                 },
                 {
                     "type": "html",
-                    "name": "first_image",
-                    "html": "<img src='assets/moonsize_horizon.png' style='max-width:100%;' />"
+                    "name": "first_image_horizon",
+                    "html": "<img src='assets/afstandsmodel_horizon_2.png' style='max-width:100%;' />"
+                },
+                {
+                    "type": "radiogroup",
+                    "name": "First_image_elliptic_evaluation",
+                    "title": "De tekening hieronder (tekening C) illustreert het antwoord van een andere student op de vorige vraag. De student argumenteerde dat de Maan op een elliptische baan rond de Aarde draait, en er dus groter uitziet wanneer hij dichter bij de Aarde staat dan wanneer hij verder weg staat. Wat vind je van dit argument?",
+                    "choices": [ 
+                        {
+                            "value": "klopt",
+                            "text": "Ik denk dat dit argument klopt."
+                        },
+                        {
+                            "value": "klopt_niet",
+                            "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
+                        },
+                        {
+                            "value": "weet_niet",
+                            "text":  "Ik weet het niet"
+                        }
+                    ],
+                    "otherText": "F",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Effect_size_first_image_elliptic",
+                    "visibleIf": "{First_image_elliptic_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
+                },
+                {
+                    "type": "comment",
+                    "visibleIf": "{First_image_elliptic_evaluation} = 'klopt_niet'  or {First_image_elliptic_evaluation} = 'weet_niet'",
+                    "name": "First_image_elliptic_comment",
+                    "title": "Leg hieronder je antwoord uit.",
+                    "isRequired": true
+                },
+                {
+                    "type": "html",
+                    "name": "first_image_elliptic",
+                    "html": "<img src='assets/apparent_eccentric_moon_2.png' style='max-width:100%;' />"
                 },
             ]
         },
@@ -903,8 +953,8 @@ export const json = {
             "elements": [
             {
                     "type": "radiogroup",
-                    "name": "Second_image_evaluation",
-                    "title": "We hernemen even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van je positie op Aarde. Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. We blijven het Aarde-Maan systeem hierboven ook tonen als geheugensteuntje. Wat denk je nu over dit argument?",
+                    "name": "Second_image_equator_evaluation",
+                    "title": "We hernemen even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van je positie op Aarde (zie tekening A hieronder). Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. We blijven het Aarde-Maan systeem hierboven ook tonen als geheugensteuntje. Wat denk je nu over dit argument?",
                     "choices": [ 
                         {
                             "value": "klopt",
@@ -928,8 +978,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Second_effect_size_image",
-                    "visibleIf": "{Second_image_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Effect_size_second_image_equator",
+                    "visibleIf": "{Second_image_equator_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
                     "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
                     "inputType": "range",
@@ -941,20 +991,20 @@ export const json = {
                 },
                 {
                     "type": "comment",
-                    "visibleIf": "{Second_image_evaluation} notempty",
-                    "name": "Second_image_comment",
+                    "visibleIf": "{Second_image_equator_evaluation} = 'klopt_niet'  or {Second_image_equator_evaluation} = 'weet_niet'",
+                    "name": "Second_image_equator_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
                 },
                 {
                     "type": "html",
-                    "name": "second_image",
-                    "html": "<img src='assets/moonsize_equator.png' style='max-width:100%;' />"
+                    "name": "second_image_equator",
+                    "html": "<img src='assets/afstandsmodel_sweden_2.png' style='max-width:100%;' />"
                 },
-            {
+                {
                     "type": "radiogroup",
-                    "name": "Second_image2_evaluation",
-                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan aan de hemel staat. Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
+                    "name": "Second_image_horizon_evaluation",
+                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan aan de hemel staat (zie tekening B hieronder). Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
                     "choices": [ 
                         {
                             "value": "klopt",
@@ -978,8 +1028,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Second_effect_size_image2",
-                    "visibleIf": "{Second_image2_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Effect_size_second_image_horizon",
+                    "visibleIf": "{Second_image_horizon_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
                     "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
                     "inputType": "range",
@@ -991,15 +1041,65 @@ export const json = {
                 },
                 {
                     "type": "comment",
-                    "visibleIf": "{Second_image2_evaluation} notempty",
-                    "name": "Second_image2_comment",
+                    "visibleIf": "{Second_image_horizon_evaluation} = 'klopt_niet'  or {Second_image_horizon_evaluation} = 'weet_niet'",
+                    "name": "Second_image_horizon_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
                 },
                 {
                     "type": "html",
-                    "name": "second_image",
-                    "html": "<img src='assets/moonsize_horizon.png' style='max-width:100%;' />"
+                    "name": "second_image_horizon",
+                    "html": "<img src='assets/afstandsmodel_horizon_2.png' style='max-width:100%;' />"
+                },
+                {
+                    "type": "radiogroup",
+                    "name": "Second_image_elliptic_evaluation",
+                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan in haar elliptische baan staat (zie tekening C hieronder). Denk opnieuw na over dit argument, terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. Wat vind je van dit argument?",
+                    "choices": [ 
+                        {
+                            "value": "klopt",
+                            "text": "Ik denk dat dit argument klopt."
+                        },
+                        {
+                            "value": "klopt_niet",
+                            "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
+                        },
+                        {
+                            "value": "weet_niet",
+                            "text":  "Ik weet het niet"
+                        }
+                    ],
+                    "otherText": "F",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Effect_size_second_image_elliptic",
+                    "visibleIf": "{Second_image_elliptic_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
+                },
+                {
+                    "type": "comment",
+                    "visibleIf": "{Second_image_elliptic_evaluation} = 'klopt_niet'  or {Second_image_elliptic_evaluation} = 'weet_niet'",
+                    "name": "Second_image_elliptic_comment",
+                    "title": "Leg hieronder je antwoord uit.",
+                    "isRequired": true
+                },
+                {
+                    "type": "html",
+                    "name": "second_image_elliptic",
+                    "html": "<img src='assets/apparent_eccentric_moon_2.png' style='max-width:100%;' />"
                 },
             ]
         },
@@ -1010,8 +1110,8 @@ export const json = {
             "elements": [
             {
                     "type": "radiogroup",
-                    "name": "Third_image_evaluation",
-                    "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
+                    "name": "Third_image_equator_evaluation",
+                    "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). Denk opnieuw na over het argument van de vorige student over een variabele grootte van de Maan, afhankelijk van je positie op Aarde (zie tekening A hieronder), terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
                     "choices": [ 
                         {
                             "value": "klopt",
@@ -1035,8 +1135,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Third_effect_size_image",
-                    "visibleIf": "{Third_image_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Effect_size_third_image_equator",
+                    "visibleIf": "{Third_image_equator_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
                     "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
                     "inputType": "range",
@@ -1048,20 +1148,20 @@ export const json = {
                 },
                 {
                     "type": "comment",
-                    "visibleIf": "{Third_image_evaluation} notempty",
-                    "name": "Third_image_comment",
+                    "visibleIf": "{Third_image_equator_evaluation} = 'klopt_niet'  or {Third_image_equator_evaluation} = 'weet_niet'",
+                    "name": "Third_image_equator_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
                 },
                 {
                     "type": "html",
-                    "name": "third_image",
-                    "html": "<img src='assets/moonsize_equator.png' style='max-width:100%;' />"
+                    "name": "third_image_equator",
+                    "html": "<img src='assets/afstandsmodel_sweden_2.png' style='max-width:100%;' />"
                 },
-            {
+                {
                     "type": "radiogroup",
-                    "name": "Third_image2_evaluation",
-                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan aan de hemel staat. Denk opnieuw na over het argument hieronder, terwijl je dit wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
+                    "name": "Third_image_horizon_evaluation",
+                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan aan de hemel staat (zie tekening B hieronder). Denk opnieuw na over het argument hieronder, terwijl je het wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat denk je nu over dit argument?",
                     "choices": [ 
                         {
                             "value": "klopt",
@@ -1085,8 +1185,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Third_image2_evaluation",
-                    "visibleIf": "{Third_image2_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Effect_size_third_image_horizon",
+                    "visibleIf": "{Third_image_horizon_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
                     "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
                     "description": "(Links = Nauwelijks waarneeembaar, Rechts = Heel groot)",
                     "inputType": "range",
@@ -1098,15 +1198,65 @@ export const json = {
                 },
                 {
                     "type": "comment",
-                    "visibleIf": "{Third_image2_evaluation} notempty",
-                    "name": "Second_image2_comment",
+                    "visibleIf": "{Third_image_horizon_evaluation} = 'klopt_niet'  or {Third_image_horizon_evaluation} = 'weet_niet'",
+                    "name": "Second_image_horizon_comment",
                     "title": "Leg hieronder je antwoord uit.",
                     "isRequired": true
                 },
                 {
                     "type": "html",
-                    "name": "third_image2",
-                    "html": "<img src='assets/moonsize_horizon.png' style='max-width:100%;' />"
+                    "name": "third_image_horizon",
+                    "html": "<img src='assets/afstandsmodel_horizon_2.png' style='max-width:100%;' />"
+                },
+                {
+                    "type": "radiogroup",
+                    "name": "Third_image_elliptic_evaluation",
+                    "title": "We hernemen nu ook even het antwoord van de vorige student over een variabele grootte van de Maan, afhankelijk van waar de Maan in haar elliptische baan staat (zie tekening C hieronder). Denk opnieuw na over het argument hieronder, terwijl je het wetenschappelijk correcte schaalmodel van de Aarde en de Maan mee in gedachten houdt. Wat vind je van dit argument?",
+                    "choices": [ 
+                        {
+                            "value": "klopt",
+                            "text": "Ik denk dat dit argument klopt."
+                        },
+                        {
+                            "value": "klopt_niet",
+                            "text": "Ik denk dat dit argument niet klopt.",
+                        },
+                        {
+                            "value": "snap_niet",
+                            "text": "Ik snap deze uitleg niet"
+                        },
+                        {
+                            "value": "weet_niet",
+                            "text":  "Ik weet het niet"
+                        }
+                    ],
+                    "otherText": "F",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Effect_size_third_image_elliptic",
+                    "visibleIf": "{Third_image_elliptic_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
+                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "7",
+                    "isRequired": true,
+                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel groot"
+                },
+                {
+                    "type": "comment",
+                    "visibleIf": "{Third_image_elliptic_evaluation} = 'klopt_niet'  or {Third_image_elliptic_evaluation} = 'weet_niet'",
+                    "name": "Third_image_elliptic_comment",
+                    "title": "Leg hieronder je antwoord uit.",
+                    "isRequired": true
+                },
+                {
+                    "type": "html",
+                    "name": "third_image_elliptic",
+                    "html": "<img src='assets/apparent_eccentric_moon_2.png' style='max-width:100%;' />"
                 },
             ]
         },

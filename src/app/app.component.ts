@@ -1256,14 +1256,14 @@ canvas.addEventListener('pointerup', e => {
         'size'
       );
     }
-    if (options.question.jsonObj.name === 'Second_image_evaluation' || options.question.jsonObj.name === 'Second_image2_evaluation') {
+    if (options.question.jsonObj.name === 'Second_image_equator_evaluation') {
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
         'size'
       )
     }
-    if (options.question.jsonObj.name === 'Third_image_evaluation' || options.question.jsonObj.name === 'Third_image2_evaluation') {
+    if (options.question.jsonObj.name === 'Third_image_horizon_evaluation') {
       this.visualisationService.triggerVisualisation(
         3.67,
         30,
