@@ -1,5 +1,7 @@
 export const json = {
     "logoPosition": "right",
+    "widthMode": "static",
+    "width": "900px",
     "pages": [
 
         {
@@ -79,162 +81,346 @@ export const json = {
                 "type": "html",
                 "name": "canvas_question",
                 "html": "<div id='canvas-container'></div>"
-            }
+            },
+            ]
+        },
+        {
+            "name": "Concept_cartoon_apparentMoon1",
+            "elements": [
+                {
+                "type": "comment",
+                "name": "uitleg_conceptcartoon1",
+                "title": "De vorige vraag werd ook aan een andere klas gesteld. Daar gaven Ann (A), Bob (B), Celine (C), Dirk (D) en Erik (E) elk een ander antwoord. Vier van hen maakten ook een schets, die enkel bedoeld was om hun argument te verduidelijken. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                },
+                {
+                    "type": "html",
+                    "name": "first_image_equator",
+                    "html": "<img src='assets/conceptcartoon_apparentmoonsize.png' style='max-width:100%;' />"
+                },
+                {
+                    "type": "checkbox",
+                    "name": "checkbox_apparent_moonsize_variation1",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "choices": [
+                      {
+                        "value": "equator",
+                        "text": "Ann (A)"
+                      },
+                      {
+                        "value": "horizon",
+                        "text": "Bob (B)"
+                      },
+                      {
+                        "value": "elliptic",
+                        "text": "Celine (C)"
+                      },
+                      {
+                        "value": "refraction",
+                        "text": "Dirk (D)"
+                      },
+                      {
+                        "value": "no_variation",
+                        "text": "Els (E)"
+                      },
+                      {
+                        "value": "weet_niet",
+                        "text": "Ik weet het echt niet"
+                    }
+                    ],
+                    "isRequired": true
+                  },
             ]
         },
         {
             "name": "Image_page",
             "elements": [
                 {
-                    "type": "radiogroup",
+                    "type": "html",
+                    "name": "first_image_equator",
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
+                    "html": "<img src='assets/maan_evenaar.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
                     "name": "First_image_equator_evaluation",
-                    "title": "De tekening hieronder (tekening A) illustreert het antwoord van een eerdere student op de vorige vraag. De student argumenteerde dat de Maan er groter uitziet naarmate je dichter bij de Evenaar staat, omdat je dan fysiek dichter bij de Maan bent dan wanneer je dichter bij de Noordpool (of Zuidpool) staat. Wat vind je van dit argument?",
-                    "choices": [ 
-                        {
-                            "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt."
-                        },
-                        {
-                            "value": "klopt_niet",
-                            "text": "Ik denk dat dit argument niet klopt.",
-                        },
-                        {
-                            "value": "snap_niet",
-                            "text": "Ik snap deze uitleg niet"
-                        },
-                        {
-                            "value": "weet_niet",
-                            "text":  "Ik weet het niet"
-                        }
-                    ],
-                    "otherText": "F",
-                    "isRequired": true
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
+                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar (verder van de polen) staat. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "5 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
                 },
                 {
-                    "type": "text",
-                    "name": "Effect_size_first_image_equator",
-                    "visibleIf": "{First_image_equator_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
-                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
-                    "inputType": "range",
-                    "min": "0",
-                    "max": "7",
-                    "isRequired": true,
-                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel groot"
+                    "type": "expression",
+                    "visibleIf": "{First_image_equator_evaluation} notempty",
+                    "title": "Als visuele hulp geven we hieronder even mee hoe dat verschil eruiziet. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet."
                 },
                 {
-                    "type": "comment",
-                    "visibleIf": "{First_image_equator_evaluation} = 'klopt_niet'  or {First_image_equator_evaluation} = 'weet_niet'",
-                    "name": "First_image_equator_comment",
-                    "title": "Leg hieronder je antwoord uit.",
-                    "isRequired": true
-                },
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '0'",
+                    "html": "<img src='assets/moons_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '1'",
+                    "html": "<img src='assets/moons_factor1,2.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '2'",
+                    "html": "<img src='assets/moons_factor1,5.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '3'",
+                    "html": "<img src='assets/moons_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '4'",
+                    "html": "<img src='assets/moons_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '5'",
+                    "html": "<img src='assets/moons_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '6'",
+                    "html": "<img src='assets/moons_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation} = '7'",
+                    "html": "<img src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
+
                 {
                     "type": "html",
                     "name": "first_image_equator",
-                    "html": "<img src='assets/afstandsmodel_sweden_2.png' style='max-width:100%;' />"
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'horizon'",
+                    "html": "<img src='assets/maan_horizon.png' style='max-width:100%;' />"
                 },
                 {
-                    "type": "radiogroup",
+                     "type": "rating",
                     "name": "First_image_horizon_evaluation",
-                    "title": "De tekening hieronder (tekening B) illustreert het antwoord van een andere student op de vorige vraag. De student argumenteerde dat de Maan er groter uitziet als je hem hoog aan de hemel ziet, omdat hij dan fysiek dichter bij je staat dan wanneer je hem laag boven de horizon ziet. Wat vind je van dit argument?",
-                    "choices": [ 
-                        {
-                            "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt."
-                        },
-                        {
-                            "value": "klopt_niet",
-                            "text": "Ik denk dat dit argument niet klopt.",
-                        },
-                        {
-                            "value": "snap_niet",
-                            "text": "Ik snap deze uitleg niet"
-                        },
-                        {
-                            "value": "weet_niet",
-                            "text":  "Ik weet het niet"
-                        }
-                    ],
-                    "otherText": "F",
-                    "isRequired": true
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'horizon'",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "5 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
                 },
                 {
-                    "type": "text",
-                    "name": "Effect_size_first_image_horizon",
-                    "visibleIf": "{First_image_horizon_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
-                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
-                    "inputType": "range",
-                    "min": "0",
-                    "max": "7",
-                    "isRequired": true,
-                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel groot"
-                },
-                {
-                    "type": "comment",
-                    "visibleIf": "{First_image_horizon_evaluation} = 'klopt_niet'  or {First_image_horizon_evaluation} = 'weet_niet'",
-                    "name": "First_image_horizon_comment",
-                    "title": "Leg hieronder je antwoord uit.",
-                    "isRequired": true
+                    "type": "expression",
+                    "visibleIf": "{First_image_horizon_evaluation} notempty",
+                    "title": "Als visuele hulp geven we hieronder even mee hoe dat verschil eruiziet. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
                 },
                 {
                     "type": "html",
-                    "name": "first_image_horizon",
-                    "html": "<img src='assets/afstandsmodel_horizon_2.png' style='max-width:100%;' />"
-                },
+                    "visibleIf": "{First_image_horizon_evaluation} = '0'",
+                    "html": "<img src='assets/moons_factor1.png' style='max-width:100%;' />"
+                }, 
                 {
-                    "type": "radiogroup",
-                    "name": "First_image_elliptic_evaluation",
-                    "title": "De tekening hieronder (tekening C) illustreert het antwoord van een andere student op de vorige vraag. De student argumenteerde dat de Maan op een elliptische baan rond de Aarde draait, en er dus groter uitziet wanneer hij dichter bij de Aarde staat dan wanneer hij verder weg staat. Wat vind je van dit argument?",
-                    "choices": [ 
-                        {
-                            "value": "klopt",
-                            "text": "Ik denk dat dit argument klopt."
-                        },
-                        {
-                            "value": "klopt_niet",
-                            "text": "Ik denk dat dit argument niet klopt.",
-                        },
-                        {
-                            "value": "snap_niet",
-                            "text": "Ik snap deze uitleg niet"
-                        },
-                        {
-                            "value": "weet_niet",
-                            "text":  "Ik weet het niet"
-                        }
-                    ],
-                    "otherText": "F",
-                    "isRequired": true
-                },
+                    "type": "html",
+                    "visibleIf": "{First_image_horizon_evaluation} = '1'",
+                    "html": "<img src='assets/moons_factor1,2.png' style='max-width:100%;' />"
+                },   
                 {
-                    "type": "text",
-                    "name": "Effect_size_first_image_elliptic",
-                    "visibleIf": "{First_image_elliptic_evaluation} = klopt",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe groot denk je dat het verschil tussen de twee manen in schijnbare grootte is?",
-                    "description": "(Links = Nauwelijks waarneembaar, Rechts = Heel groot)",
-                    "inputType": "range",
-                    "min": "0",
-                    "max": "7",
-                    "isRequired": true,
-                    "startText": "Nauwelijks waarneembaar",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel groot"
-                },
+                    "type": "html",
+                    "visibleIf": "{First_image_horizon_evaluation} = '2'",
+                    "html": "<img src='assets/moons_factor1,5.png' style='max-width:100%;' />"
+                }, 
                 {
-                    "type": "comment",
-                    "visibleIf": "{First_image_elliptic_evaluation} = 'klopt_niet'  or {First_image_elliptic_evaluation} = 'weet_niet'",
-                    "name": "First_image_elliptic_comment",
-                    "title": "Leg hieronder je antwoord uit.",
-                    "isRequired": true
-                },
+                    "type": "html",
+                    "visibleIf": "{First_image_horizon_evaluation} = '3'",
+                    "html": "<img src='assets/moons_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_horizon_evaluation} = '4'",
+                    "html": "<img src='assets/moons_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_horizon_evaluation} = '5'",
+                    "html": "<img src='assets/moons_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_horizon_evaluation} = '6'",
+                    "html": "<img src='assets/moons_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_horizon_evaluation} = '7'",
+                    "html": "<img src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
+
                 {
                     "type": "html",
                     "name": "first_image_elliptic",
-                    "html": "<img src='assets/apparent_eccentric_moon_2.png' style='max-width:100%;' />"
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'elliptic'",
+                    "html": "<img src='assets/maan_eccentric.png' style='max-width:100%;' />"
                 },
+                {
+                     "type": "rating",
+                    "name": "First_image_elliptic_evaluation",
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'elliptic'",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij dichter bij de Aarde staat in zijn elliptische baan. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "5 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_elliptic_evaluation} notempty",
+                    "title": "Als visuele hulp geven we hieronder even mee hoe dat verschil eruiziet. De rechtse Maan zou te zien zijn wanneer hij dichtbij de Aarde staat en de linkse Maan wanneer hij verder weg staat."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '0'",
+                    "html": "<img src='assets/moons_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '1'",
+                    "html": "<img src='assets/moons_factor1,2.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '2'",
+                    "html": "<img src='assets/moons_factor1,5.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '3'",
+                    "html": "<img src='assets/moons_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '4'",
+                    "html": "<img src='assets/moons_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '5'",
+                    "html": "<img src='assets/moons_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '6'",
+                    "html": "<img src='assets/moons_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation} = '7'",
+                    "html": "<img src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "first_image_refraction",
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'refraction'",
+                    "html": "<img src='assets/maan_atmosfeer.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "First_image_refraction_evaluation",
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'refraction'",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "5 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_refraction_evaluation} notempty",
+                    "title": "Als visuele hulp geven we hieronder even mee hoe dat verschil eruiziet. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '0'",
+                    "html": "<img src='assets/moons_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '1'",
+                    "html": "<img src='assets/moons_factor1,2.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '2'",
+                    "html": "<img src='assets/moons_factor1,5.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '3'",
+                    "html": "<img src='assets/moons_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '4'",
+                    "html": "<img src='assets/moons_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '5'",
+                    "html": "<img src='assets/moons_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '6'",
+                    "html": "<img src='assets/moons_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation} = '7'",
+                    "html": "<img src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
             ]
         },
 
