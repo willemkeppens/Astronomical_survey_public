@@ -1,1 +1,75 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* This wrapper spans the entire page, not just the survey column */
+.fullwidth-image-wrap {
+  position: relative;
+  width: 100vw;            /* full viewport width */
+  left: 50%;               /* move wrapper to center */
+  right: 50%;
+  margin-left: -50vw;      /* counteract SurveyJS centering */
+  text-align: center;      /* center image inside wrapper */
+}
+
+/* The actual image */
+.fullwidth-image {
+  width: 1200px;           /* or whatever you need */
+  max-width: none;         /* prevent SurveyJS theme from resizing it */
+}
+
+
+
+#moons_factor1 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}
+
+#moons_factor12 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}
+
+#moons_factor15 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}
+
+#moons_factor2 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}
+
+#moons_factor4 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}
+
+#moons_factor6 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}
+
+#moons_factor8 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}
+
+#moons_factor10 {
+  position: absolute;
+  left: 880px;       /* 900px survey width + 50px margin */
+  top: -150px;            /* adjust vertically as needed */
+  width: 400px;      /* optional */
+}

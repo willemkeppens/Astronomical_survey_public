@@ -1190,6 +1190,7 @@ canvas.addEventListener('pointerup', e => {
         'size'
       )
     }
+      
 
     if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31') {
       this.visualisationService.triggerHideVisualisation();
@@ -1256,20 +1257,23 @@ canvas.addEventListener('pointerup', e => {
         'size'
       );
     }
-    if (options.question.jsonObj.name === 'Second_image_equator_evaluation') {
+
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation') {
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
         'size'
       )
     }
-    if (options.question.jsonObj.name === 'Third_image_horizon_evaluation') {
+
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon3' || options.question.jsonObj.name === 'Third_image_equator_evaluation' || options.question.jsonObj.name === 'Third_image_horizon_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation' || options.question.jsonObj.name === 'Third_image_refraction_evaluation') {
       this.visualisationService.triggerVisualisation(
         3.67,
         30,
         'size'
       )
     }
+
   }
 
 }
