@@ -274,7 +274,7 @@ export class AppComponent implements OnInit {
   }
 
    get showCanvas(): boolean {
-    return this.surveyModel?.currentPage?.name === 'Initial_input_page';
+    return this.surveyModel?.currentPage?.name === 'Initial_input_page_moon';
   }
 
   initializeCanvas(): void {
@@ -1143,7 +1143,7 @@ canvas.addEventListener('pointerup', e => {
       );
     }
 
-    if (object.name === 'Initial_input_page') {
+    if (object.name === 'Initial_input_page_moon' || object.name === 'Initial_input_page_sun') {
       console.log('test1')
       setTimeout(() => this.initializeCanvas(), 0);
     }
@@ -1258,7 +1258,7 @@ canvas.addEventListener('pointerup', e => {
       );
     }
 
-    if (options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation') {
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun2' || options.question.jsonObj.name === 'Second_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Second_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Second_image_refraction_evaluation_sun' || options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation') {
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
@@ -1274,6 +1274,13 @@ canvas.addEventListener('pointerup', e => {
       )
     }
 
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun3' || options.question.jsonObj.name === 'Third_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Third_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Third_image_refraction_evaluation_sun') {
+      this.visualisationService.triggerVisualisation(
+        109,
+        107,
+        'size'
+      )
+    }
   }
 
 }

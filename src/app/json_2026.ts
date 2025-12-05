@@ -69,12 +69,30 @@ export const json = {
             "title": "Enquête: Astronomische groottes en afstanden "
         },
         {
-            "name":"Initial_input_page",
+            "name":"Initial_input_page_sun",
+            "elements": [
+                {
+              "type": "comment",
+              "name": "Initial_question_apparentsun",
+              "title": "Stel je even voor dat je rechtstreeks naar de Zon zou kijken (met de nodige bescherming voor je ogen). Ziet de Zon er dan altijd even groot uit? Of zou dat kunnen variëren afhankelijk van wanneer je naar de Zon kijkt? Of van waar je kijkt? Of van waar aan de hemel je de Zon ziet? Leg je antwoord uit, en maak eventueel een tekening in het canvas hieronder.",
+              "description": "Het gaat hier natuurlijk niet over de fysieke grootte van de Zon, maar wel over hoe groot hij eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Zon.",
+            },
+            {
+                "type": "html",
+                "name": "canvas_question_apparentsun",
+                "html": "<div id='canvas-container'></div>"
+            },
+
+
+            ]
+        },
+        {
+            "name":"Initial_input_page_moon",
             "elements": [
                 {
               "type": "comment",
               "name": "Initial_question",
-              "title": "Stel je even voor dat je een volle Maan aan de hemel ziet. Ziet die volle Maan er dan altijd even groot uit? Of zou dat kunnen variëren afhankelijk van wanneer je naar de Maan kijkt? Of van waar je kijkt? Of van waar aan de hemel je de Maan ziet? Leg je antwoord uit, en maak eventueel een tekening in het canvas hieronder.",
+              "title": "Stel je nu even voor dat je naar een volle Maan kijkt. Ziet die volle Maan er dan altijd even groot uit? Of zou dat kunnen variëren afhankelijk van wanneer je naar de Maan kijkt? Of van waar je kijkt? Of van waar aan de hemel je de Maan ziet? Leg je antwoord uit, en maak eventueel een tekening in het canvas hieronder.",
               "description": "Het gaat hier natuurlijk niet over de fysieke grootte van de Maan, maar wel over hoe groot hij eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Maan.",
             },
             {
@@ -87,12 +105,353 @@ export const json = {
             ]
         },
         {
+            "name": "Concept_cartoon_apparentSun1",
+            "elements": [
+                {
+                "type": "expression",
+                "name": "uitleg_conceptcartoon_Sun1",
+                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Ann (A), Bob (B), Celine (C), Dirk (D) en Erik (E) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                },
+                {
+                    "type": "html",
+                    "name": "first_concept_cartoon_apparentsun",
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize.png' class='fullwidth-image' /></div>"
+                },
+                {
+                    "type": "checkbox",
+                    "name": "checkbox_apparent_sunsize_variation1",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "choices": [
+                      {
+                        "value": "equator",
+                        "text": "Ann (A)"
+                      },
+                      {
+                        "value": "hemisphere",
+                        "text": "Bob (B)"
+                      },
+                      {
+                        "value": "elliptic",
+                        "text": "Celine (C)"
+                      },
+                      {
+                        "value": "refraction",
+                        "text": "Dirk (D)"
+                      },
+                      {
+                        "value": "no_variation",
+                        "text": "Els (E)"
+                      },
+                      {
+                        "value": "weet_niet",
+                        "text": "Ik weet het echt niet"
+                    }
+                    ],
+                    "isRequired": true
+                  },
+            ]
+        },
+        {
+            "name": "Evaluation_apparentsun1",
+            "elements": [
+                {
+                    "type": "html",
+                    "name": "first_image_equatorsun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
+                    "html": "<img src='assets/apparentsun_equator.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "First_image_equator_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
+                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat je dan fysiek dichter bij de Zon bent dan wanneer je hem laag boven de horizon ziet). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_equator_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan hoog aan de hemel te zien zijn en de linkse Zon laag boven de horizon.",
+                    "hideNumber": true,
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_equator_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "first_image_hemisphere",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'hemisphere'",
+                    "html": "<img src='assets/apparentsun_hemispheres.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "First_image_hemisphere_evaluation",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'hemisphere'",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_hemisphere_evaluation} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_hemisphere_evaluation} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "first_image_elliptic_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'elliptic'",
+                    "html": "<img src='assets/apparentsun_elliptic.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "First_image_elliptic_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'elliptic'",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer hij verder weg staat?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou te zien zijn wanneer hij dichtbij de Aarde staat en de linkse Zon wanneer hij verder weg staat."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_elliptic_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "first_image_refraction_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'refraction'",
+                    "html": "<img src='assets/apparentsun_refraction.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "First_image_refraction_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'refraction'",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_refraction_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+            ]
+        },
+
+        {
             "name": "Concept_cartoon_apparentMoon1",
             "elements": [
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon1",
-                "title": "De vorige vraag werd ook aan een andere klas gesteld. Daar gaven Ann (A), Bob (B), Celine (C), Dirk (D) en Erik (E) elk een ander antwoord. Vier van hen maakten ook een schets, die enkel bedoeld was om hun argument te verduidelijken. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "De leerkracht in de andere klas vroeg ook of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Ann (A), Bob (B), Celine (C), Dirk (D) en Erik (E) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -146,7 +505,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool?",
+                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -165,7 +524,8 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_equator_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet."
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet.",
+                    "hideNumber": true,
                 },
                 {
                     "type": "html",
@@ -218,7 +578,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon?",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -290,7 +650,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij dichter bij de Aarde staat in zijn elliptische baan. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat?",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij dichter bij de Aarde staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -362,7 +722,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel?",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -430,6 +790,7 @@ export const json = {
         {
             "name": "page2",
             "elements": [
+                /*
                 {
                     "type": "ranking",
                     "name": "rangschikking_afstanden",
@@ -444,6 +805,7 @@ export const json = {
                     "isRequired": true,
                     "choicesOrder": "random",
                 },
+                */
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
@@ -987,6 +1349,347 @@ export const json = {
             ]
 
         },
+        
+        {
+            "name": "Concept_cartoon_apparentSun2",
+            "elements": [
+                {
+                "type": "expression",
+                "name": "uitleg_conceptcartoon_Sun2",
+                "title": "We hernemen nu even de antwoorden van de vorige klas op een variabele (schijnbare) grootte van de Zon. Denk opnieuw na over de argumenten van Ann (A), Bob (B), Celine (C), Dirk (D) en Erik (E), terwijl je de relatieve groottes van Aarde en Zon mee in gedachten houdt. We blijven het Aarde-Zon systeem hierboven ook tonen als geheugensteuntje (zoom in indien nodig)."
+                },
+                {
+                    "type": "html",
+                    "name": "second_concept_cartoon_apparentsun",
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize.png' class='fullwidth-image' /></div>"
+                },
+                {
+                    "type": "checkbox",
+                    "name": "checkbox_apparent_sunsize_variation2",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "choices": [
+                      {
+                        "value": "equator",
+                        "text": "Ann (A)"
+                      },
+                      {
+                        "value": "hemisphere",
+                        "text": "Bob (B)"
+                      },
+                      {
+                        "value": "elliptic",
+                        "text": "Celine (C)"
+                      },
+                      {
+                        "value": "refraction",
+                        "text": "Dirk (D)"
+                      },
+                      {
+                        "value": "no_variation",
+                        "text": "Els (E)"
+                      },
+                      {
+                        "value": "weet_niet",
+                        "text": "Ik weet het echt niet"
+                    }
+                    ],
+                    "isRequired": true
+                  },
+            ]
+        },
+        {
+            "name": "Evaluation_apparentsun2",
+            "elements": [
+                {
+                    "type": "html",
+                    "name": "second_image_equatorsun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
+                    "html": "<img src='assets/apparentsun_equator.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Second_image_equator_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
+                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat je dan fysiek dichter bij de Zon bent dan wanneer je hem laag boven de horizon ziet). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan hoog aan de hemel te zien zijn en de linkse Zon laag boven de horizon.",
+                    "hideNumber": true,
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_equator_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "second_image_hemisphere",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'hemisphere'",
+                    "html": "<img src='assets/apparentsun_hemispheres.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Second_image_hemisphere_evaluation",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'hemisphere'",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_hemisphere_evaluation} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "second_image_elliptic_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'elliptic'",
+                    "html": "<img src='assets/apparentsun_elliptic.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Second_image_elliptic_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'elliptic'",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer hij verder weg staat?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou te zien zijn wanneer hij dichtbij de Aarde staat en de linkse Zon wanneer hij verder weg staat."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_elliptic_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "second_image_refraction_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'refraction'",
+                    "html": "<img src='assets/apparentsun_refraction.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Second_image_refraction_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'refraction'",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_refraction_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+            ]
+        },
 
 
         //SIZES 1 VERSUS 2 (1)
@@ -1195,7 +1898,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1267,7 +1970,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1339,7 +2042,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij dichter bij de Aarde staat in zijn elliptische baan. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij dichter bij de Aarde staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1411,7 +2114,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1471,6 +2174,347 @@ export const json = {
                     "type": "html",
                     "visibleIf": "{Second_image_refraction_evaluation} = '7'",
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
+            ]
+        },
+
+         {
+            "name": "Concept_cartoon_apparentSun3",
+            "elements": [
+                {
+                "type": "expression",
+                "name": "uitleg_conceptcartoon_Sun3",
+                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de juiste schaalverhoudingen (rechts is de Zon, links de Aarde). We hernemen nog een laatste keer de antwoorden van de vorige klas op een variabele (schijnbare) grootte van de Zon. Denk opnieuw na over de argumenten van Ann (A), Bob (B), Celine (C), Dirk (D) en Erik (E), terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
+                },
+                {
+                    "type": "html",
+                    "name": "third_concept_cartoon_apparentsun",
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize.png' class='fullwidth-image' /></div>"
+                },
+                {
+                    "type": "checkbox",
+                    "name": "checkbox_apparent_sunsize_variation3",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "choices": [
+                      {
+                        "value": "equator",
+                        "text": "Ann (A)"
+                      },
+                      {
+                        "value": "hemisphere",
+                        "text": "Bob (B)"
+                      },
+                      {
+                        "value": "elliptic",
+                        "text": "Celine (C)"
+                      },
+                      {
+                        "value": "refraction",
+                        "text": "Dirk (D)"
+                      },
+                      {
+                        "value": "no_variation",
+                        "text": "Els (E)"
+                      },
+                      {
+                        "value": "weet_niet",
+                        "text": "Ik weet het echt niet"
+                    }
+                    ],
+                    "isRequired": true
+                  },
+            ]
+        },
+        {
+            "name": "Evaluation_apparentsun3",
+            "elements": [
+                {
+                    "type": "html",
+                    "name": "third_image_equatorsun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
+                    "html": "<img src='assets/apparentsun_equator.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Third_image_equator_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
+                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat je dan fysiek dichter bij de Zon bent dan wanneer je hem laag boven de horizon ziet). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan hoog aan de hemel te zien zijn en de linkse Zon laag boven de horizon.",
+                    "hideNumber": true,
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_equator_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "third_image_hemisphere",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'hemisphere'",
+                    "html": "<img src='assets/apparentsun_hemispheres.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Third_image_hemisphere_evaluation",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'hemisphere'",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_hemisphere_evaluation} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "third_image_elliptic_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'elliptic'",
+                    "html": "<img src='assets/apparentsun_elliptic.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Third_image_elliptic_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'elliptic'",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer hij verder weg staat?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou te zien zijn wanneer hij dichtbij de Aarde staat en de linkse Zon wanneer hij verder weg staat."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_elliptic_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
+
+                {
+                    "type": "html",
+                    "name": "third_image_refraction_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'refraction'",
+                    "html": "<img src='assets/apparentsun_refraction.png' style='max-width:100%;' />"
+                },
+                {
+                     "type": "rating",
+                    "name": "Third_image_refraction_evaluation_sun",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'refraction'",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Zon eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 1, "text": "1,2 keer groter" },
+                        { "value": 2, "text": "1,5 keer groter" },
+                        { "value": 3, "text": "2 keer groter" },
+                        { "value": 4, "text": "4 keer groter" },
+                        { "value": 5, "text": "6 keer groter" },
+                        { "value": 6, "text": "8 keer groter" },
+                        { "value": 7, "text": "10 keer groter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} notempty",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_refraction_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
             ]
         },
@@ -1535,7 +2579,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Ann (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1607,7 +2651,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1679,7 +2723,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij dichter bij de Aarde staat in zijn elliptische baan. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij dichter bij de Aarde staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1751,7 +2795,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de maan er dus groter uitziet naarmate hij lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets nog eens. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij laag boven de horizon staat vergeleken met hoog aan de hemel? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1852,6 +2896,7 @@ export const json = {
             ]
 
         },
+        /*
         {
             "name": "page18",
             "elements": [
@@ -1904,6 +2949,7 @@ export const json = {
                   },
             ]
         },
+        */
     ],
     "allowResizeComment": false,
     "showPrevButton": false,
