@@ -2,9 +2,9 @@ import { DatabaseService } from './services/database.service';
 import { VisualisationService } from './services/visualisation.service';
 import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
-import { json } from './json_2026';
+import { json } from './json_engels_kort';
 
-const taal:String = "Nederlands";
+const taal:String = "English";
 
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
