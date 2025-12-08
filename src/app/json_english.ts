@@ -14,7 +14,7 @@ export const json = {
                     "type": "text",
                     "name": "Naam",
                     "title": "Name:",
-                    "isRequired": true
+                    //"isRequired": true
                 },
                 {
                     "type": "text",
@@ -28,7 +28,7 @@ export const json = {
                             "text": "Please enter an age greater than 1."
                         }
                     ],
-                    "isRequired": true
+                    //"isRequired": true
 
                 },
                 {
@@ -42,25 +42,25 @@ export const json = {
                         "I would rather not say",
                     ],
                     "otherText": "F",
-                    "isRequired": true
+                    //"isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "School",
                     "title": "To which school are you going?",
-                    "isRequired": true
+                    //"isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Richting",
                     "title": "Which program do you follow at school?",
-                    "isRequired": true
+                    //"isRequired": true
                 },
                 {
                     "type": "comment",
                     "name": "Astronomie",
                     "title": "Did you ever learn about astronomy at school? If so, when was that and what did you learn?",
-                    "isRequired": true
+                    //"isRequired": true
                 }
             ],
             "description": "Introduction",
