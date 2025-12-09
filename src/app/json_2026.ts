@@ -790,26 +790,26 @@ export const json = {
         {
             "name": "page2",
             "elements": [
-                /*
+                
                 {
                     "type": "ranking",
                     "name": "rangschikking_afstanden",
-                    "title": "Rangschik de volgende afstanden van kleinste (1) naar grootste (4) door ze naar boven of beneden te slepen.",
-                    "description": "Met 'Volgende ster' bedoelen we de ster die het dichtst bij de Zon staat van alle sterren in het heelal.",
+                    "title": "Rangschik de volgende afstanden van kleinste (1) naar grootste (2) door ze naar boven of beneden te slepen.",
+                    //"description": "Met 'Volgende ster' bedoelen we de ster die het dichtst bij de Zon staat van alle sterren in het heelal.",
                     "choices": [
                         "Zon - Aarde",
-                        "Zon - Neptunus",
-                        "Zon - Volgende ster",
+                        //"Zon - Neptunus",
+                        //"Zon - Volgende ster",
                         "Aarde - Maan"
                     ],
                     "isRequired": true,
                     "choicesOrder": "random",
                 },
-                */
+                
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
-                    "title": "Rangschik de volgende objecten in de ruimte van kleinste (1) naar grootste (4) op dezelfde manier.",
+                    "title": "Rangschik de volgende objecten in de ruimte van kleinste (1) naar grootste (3) op dezelfde manier.",
                     "choices": [
                         "Aarde",
                         "Maan",
@@ -1069,6 +1069,7 @@ export const json = {
             ]
 
         },
+        */
         //DISTANCES 1 VERSUS 2 (1)
         {
             "name": "page9",
@@ -1188,7 +1189,7 @@ export const json = {
 
         },
 
-        */
+        
         {
             "name": "page300",
             "elements": [
