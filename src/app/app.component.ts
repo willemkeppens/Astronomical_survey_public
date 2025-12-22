@@ -354,10 +354,12 @@ export class AppComponent implements OnInit {
         <input id="stroke" name='stroke' type="color">
         <label for="lineWidth">Line Width</label>
         <input id="lineWidth" name='lineWidth' type="number" value="5">
+        <!-- 
         <label for="circleRadius">Circle Radius</label>
         <input id="circleRadius" name="circleRadius" type="range" min="5" max="100" value="40">
         <span id="circleRadiusValue">40</span>
         <button id="circle">Circle</button>
+        -->
         <button id="clear">Clear</button>
         <button id="export">Export</button>
         <button id="undo">Undo</button>
@@ -529,11 +531,22 @@ canvas.addEventListener('pointerup', e => {
 
   handleValueChanged(options: any) {
     const value = options.value;
+
+    let newValue: string[];
     if (options.name === 'rangschikking_afstanden') {
-      this.updateQuestionTitleslaatsteafst(value, 'kleinste_afstand_km', 0);           //uncomment for 2026 version
+      console.log(value)
+      if (value === 'Aarde - Maan') {
+        newValue = ['Aarde - Zon', 'Aarde - Maan']
+      }
+      else {
+        newValue = ['Aarde - Maan', 'Aarde - Zon']}
+      console.log(newValue)
+      //options.value = newValue;
+      
+      //this.updateQuestionTitleslaatsteafst(newValue, 'kleinste_afstand_km', 0);          
       //this.updateQuestionTitles(value, 'Afstanden_34', 'Afstanden_34bis', 'Akkoord_afstanden_34', 'Akkoord_afstanden_34bis', 3, 2);     //FORMULERING VAN AFSTANDEN VRAGEN
       //this.updateQuestionTitles(value, 'Afstanden_23', 'Afstanden_23bis', 'Akkoord_afstanden_23', 'Akkoord_afstanden_23bis', 2, 1);
-      this.updateQuestionTitles(value, 'Afstanden_12', 'Afstanden_12bis', 'Akkoord_afstanden_12', 'Akkoord_afstanden_12bis', 1, 0);
+      this.updateQuestionTitles(newValue, 'Afstanden_12', 'Afstanden_12bis', 'Akkoord_afstanden_12', 'Akkoord_afstanden_12bis', 1, 0);
       //this.updateQuestionTitlesRTafst(value, 'Reistijd_afstanden_34', 'Reistijd_afstanden_34bis', 'Reistijd_akkoord_afstanden_34', 'Reistijd_akkoord_afstanden_34bis', 3, 2);  //comment out for 2026 version
       this.gerangschikte_afstanden = value;
       if (taal === "English") {
@@ -555,6 +568,7 @@ canvas.addEventListener('pointerup', e => {
 
     } else if (options.name === 'rangschikking_groottes') {
       let value2 = value.slice();
+      console.log(value)
       let index = "";
       if (taal === "English") {
         index = value2.indexOf('Next star');
@@ -563,10 +577,11 @@ canvas.addEventListener('pointerup', e => {
       } else if (taal === "Swedish") {
         index = value2.indexOf('Nästa stjärna');
       }     
-      value2.splice(index, 1);
+      //value2.splice(index, 1);
+      console.log(value2)
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
       this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
-      this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
+      //this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
       this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_23', 'Extra_vraag_23bis', 2, 1);
       this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_12', 'Extra_vraag_12bis', 1, 0);
       //this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);

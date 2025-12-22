@@ -21,6 +21,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   box2Margin: string = "0";
   box1Margin: string = "0";  //UNCOMMENT FOR 2026 VERSION
   indicatorLeft!: string;
+  comment: string = '';
 
   constructor(private visualizationService: VisualisationService) {}
 
@@ -140,15 +141,24 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     if (total > 1700) {
       const rescaling = 1700/total
       if (size1*rescaling < 1) {
-        this.box1Size = 1 + 'px'
+        this.box1Size = 1 + 'px';
+        this.comment = 'Opmerking: op basis van je antwoorden zou de linkse bol eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';
       }
-      else {this.box1Size = size1*rescaling + 'px'}
+      else {
+        this.box1Size = size1*rescaling + 'px';
+        this.comment = '';
+      }
       if (size2*rescaling < 1) {
-        this.box2Size = 1 + 'px'
+        this.box2Size = 1 + 'px';
+        this.comment = 'Opmerking: op basis van je antwoorden zouden beide bollen eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';
+
       }
       else {this.box2Size = size2*rescaling + 'px'}
       this.box1Margin = margin1*rescaling + 'px';
       this.box2Margin = margin2*rescaling + 'px';
+    }
+    else {
+      this.comment = '';
     }
     console.log(this.box1Margin)
     console.log(this.box2Margin)

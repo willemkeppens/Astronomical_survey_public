@@ -10,7 +10,7 @@ export const json = {
                 {
                     "type": "expression",
                     "name": "Info_scherm_start",
-                    "title": "In deze enquête willen we graag jouw inschattingen over groottes en afstanden in de ruimte meten. De resultaten van deze test zijn volstrekt anoniem. Jouw naam zal dus nooit genoemd worden (ook niet met je leerkracht). Er zijn ook geen foute antwoorden, zolang je maar aangeeft wat je zelf denkt. Het is goed mogelijk dat je het antwoord op sommige vragen echt niet weet, en dat je dus moet gokken. Dat is helemaal niet erg.\n\nWe geven je regelmatig de kans om aan te geven of een bepaald antwoord een willekeurige gok was. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
+                    "title": "In deze enquête willen we graag jouw kennis over astronomie meten. De resultaten van deze test worden volledig anoniem verwerkt. Jouw naam zal dus nooit gedeeld worden, ook niet met je leraar. Er zijn ook geen foute antwoorden, zolang je maar aangeeft wat je zelf denkt. Het is goed mogelijk dat je het antwoord op sommige vragen echt niet weet, en dat je dus moet gokken. Dat is helemaal niet erg. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
                   },
                 {
                     "type": "text",
@@ -54,8 +54,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Richting",
-                    "title": "Welke richting volg je op school?",
+                    "name": "Studierichting",
+                    "title": "Welke studierichting volg je op school?",
                     //"isRequired": true
                 },
                 {
@@ -66,43 +66,71 @@ export const json = {
                 }
             ],
             "description": "Inleiding",
-            "title": "Enquête: Astronomische groottes en afstanden "
+            "title": "Enquête: Astronomische kennis middelbare scholieren"
         },
         {
             "name":"Initial_input_page_sun",
             "elements": [
                 {
-              "type": "comment",
+              "type": "checkbox",
               "name": "Initial_question_apparentsun",
-              "title": "Stel je even voor dat je rechtstreeks naar de Zon zou kijken (met de nodige bescherming voor je ogen). Ziet de Zon er dan altijd even groot uit? Of zou dat kunnen variëren afhankelijk van wanneer je naar de Zon kijkt? Of van waar je kijkt? Of van waar aan de hemel je de Zon ziet? Leg je antwoord uit, en maak eventueel een tekening in het canvas hieronder.",
-              "description": "Het gaat hier natuurlijk niet over de fysieke grootte van de Zon, maar wel over hoe groot hij eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Zon.",
+              "title": "Stel je even voor dat je rechtstreeks naar de Zon zou kijken (met de nodige bescherming voor je ogen). Ziet de Zon er dan altijd en overal even groot uit?",
+              "description": "Het gaat hier natuurlijk niet over de echte, fysieke grootte van de Zon, maar wel over hoe groot hij eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Zon.",
+              "choices": [
+                "Ja, de Zon ziet er altijd en overal even groot uit.",
+                "Nee, dat varieert doorheen de tijd",
+                "Nee, dat varieert afhankelijk van waar op Aarde je staat",
+                "Nee, dat varieert afhankelijk van waar aan de hemel je de Zon ziet",
+                "Nee, andere:"
+              ]
+            },
+            {
+                "type": "comment",
+                "name": "Initial_question_apparentsun_explain",
+                "title": "Leg je antwoord uit, en maak eventueel een schets in het canvas hieronder.",
+                "visibleIf": "{Initial_question_apparentsun} notempty",
             },
             {
                 "type": "html",
                 "name": "canvas_question_apparentsun",
-                "html": "<div id='canvas-container'></div>"
-            },
-
-
-            ]
+                "html": "<div id='canvas-container'></div>",
+                //"visibleIf": "{Initial_question_apparentsun} notempty",  //DOES NOT WORK, TO FI
+            }
+            ],
+            "description": "Deel 1/4"
         },
         {
             "name":"Initial_input_page_moon",
             "elements": [
                 {
-              "type": "comment",
-              "name": "Initial_question",
-              "title": "Stel je nu even voor dat je naar een volle Maan kijkt. Ziet die volle Maan er dan altijd even groot uit? Of zou dat kunnen variëren afhankelijk van wanneer je naar de Maan kijkt? Of van waar je kijkt? Of van waar aan de hemel je de Maan ziet? Leg je antwoord uit, en maak eventueel een tekening in het canvas hieronder.",
-              "description": "Het gaat hier natuurlijk niet over de fysieke grootte van de Maan, maar wel over hoe groot hij eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Maan.",
+              "type": "checkbox",
+              "name": "Initial_question_apparentmoon",
+              "title": "Stel je nu even voor dat je naar een volle Maan kijkt. Ziet de Maan er altijd en overal even groot uit?",
+              "description": "Het gaat hier natuurlijk niet over de echte, fysieke grootte van de Maan, maar wel over hoe groot hij eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Maan.",
+              "choices": [
+                "Ja, de Maan ziet er altijd en overal even groot uit.",
+                "Nee, dat varieert doorheen de tijd",
+                "Nee, dat varieert afhankelijk van waar op Aarde je staat",
+                "Nee, dat varieert afhankelijk van waar aan de hemel je de Maan ziet",
+                "Nee, andere:"
+              ]
+            },
+            {
+                "type": "comment",
+                "name": "Initial_question_apparentmoon_explain",
+                "title": "Leg je antwoord uit, en maak eventueel een schets in het canvas hieronder.",
+                "visibleIf": "{Initial_question_apparentmoon} notempty",
             },
             {
                 "type": "html",
-                "name": "canvas_question",
-                "html": "<div id='canvas-container'></div>"
-            },
+                "name": "canvas_question_apparentmoon",
+                "html": "<div id='canvas-container'></div>",
+                //"visibleIf": "{Initial_question_apparentmoon} notempty",  //DOES NOT WORK, TO FI
+            }
 
+            ],
+            "description": "Deel 1/4"
 
-            ]
         },
         {
             "name": "Concept_cartoon_apparentSun1",
@@ -149,7 +177,8 @@ export const json = {
                     ],
                     "isRequired": true
                   },
-            ]
+            ],
+        "description": "Deel 2/4",
         },
         {
             "name": "Evaluation_apparentsun1",
@@ -158,13 +187,13 @@ export const json = {
                     "type": "html",
                     "name": "first_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_equator.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/apparentsun_lightrays.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
                     "name": "First_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat je dan fysiek dichter bij de Zon bent dan wanneer je hem laag boven de horizon ziet). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon?",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat de parallelle lichtstralen dan minder uitgespreid worden over het Aardoppervlak). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -442,7 +471,9 @@ export const json = {
                     "visibleIf": "{First_image_refraction_evaluation_sun} = '7'",
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
-            ]
+            ],
+        "description": "Deel 2/4"
+
         },
 
         {
@@ -490,7 +521,9 @@ export const json = {
                     ],
                     "isRequired": true
                   },
-            ]
+            ],
+        "description": "Deel 2/4"
+
         },
         {
             "name": "Evaluation_apparentmoon1",
@@ -505,7 +538,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool?",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -783,7 +816,9 @@ export const json = {
                     "visibleIf": "{First_image_refraction_evaluation} = '7'",
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
-            ]
+            ],
+        "description": "Deel 2/4"
+
         },
 
         //RANKING QUESTIONS
@@ -792,12 +827,12 @@ export const json = {
             "elements": [
                 
                 {
-                    "type": "ranking",
+                    "type": "radiogroup",
                     "name": "rangschikking_afstanden",
-                    "title": "Rangschik de volgende afstanden van kleinste (1) naar grootste (2) door ze naar boven of beneden te slepen.",
+                    "title": "Welke van de twee onderstaande afstanden is het grootst?",
                     //"description": "Met 'Volgende ster' bedoelen we de ster die het dichtst bij de Zon staat van alle sterren in het heelal.",
                     "choices": [
-                        "Zon - Aarde",
+                        "Aarde - Zon",
                         //"Zon - Neptunus",
                         //"Zon - Volgende ster",
                         "Aarde - Maan"
@@ -809,19 +844,18 @@ export const json = {
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
-                    "title": "Rangschik de volgende objecten in de ruimte van kleinste (1) naar grootste (3) op dezelfde manier.",
+                    "title": "Rangschik de volgende objecten in de ruimte van kleinste (1) naar grootste (3) door ze naar boven of beneden te slepen.",
                     "choices": [
                         "Aarde",
                         "Maan",
                         "Zon",
-                        "Volgende ster"
+                        //"Volgende ster"
                     ],
                     "isRequired": true,
                     "choicesOrder": "random",
                 }
             ],
-            "description": "Rangschikkingsvragen",
-            "title": "Enquête: Astronomische groottes en afstanden "
+            "description": "Deel 3/4",
         },
 
         /*
@@ -1088,7 +1122,9 @@ export const json = {
                     ],
                     "isRequired": true
                 }
-            ]
+            ],
+        "description": "Deel 3/4",
+
         },
         {
             "name": "page10",
@@ -1124,7 +1160,8 @@ export const json = {
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
-            ]
+            ],
+        "description": "Deel 3/4",
 
         },
         //DISTANCES 1 VERSUS 2 (2)
@@ -1185,11 +1222,11 @@ export const json = {
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
-            ]
-
+            ],
+            "description": "Deel 3/4",
         },
-
         
+        /*
         {
             "name": "page300",
             "elements": [
@@ -1201,6 +1238,7 @@ export const json = {
              }
             ]
         },
+        */
         //SIZES 2 VERSUS 3 (1)
         {
             "name": "page12",
@@ -1235,7 +1273,8 @@ export const json = {
                     "isRequired": true
                 },
 
-            ]
+            ],
+            "description": "Deel 3/4",
         },
         {
             "name": "page13",
@@ -1271,7 +1310,8 @@ export const json = {
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
-            ]
+            ],
+            "description": "Deel 3/4",
 
         },
         //SIZES 2 VERSUS 3 (2)
@@ -1347,7 +1387,8 @@ export const json = {
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
-            ]
+            ],
+            "description": "Deel 3/4",
 
         },
         
@@ -1357,7 +1398,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun2",
-                "title": "We hernemen nu even de antwoorden van de vorige klas op een variabele (schijnbare) grootte van de Zon. Denk opnieuw na over de argumenten van Alex (A), Bob (B), Celine (C), Dirk (D) en Els (E), terwijl je de relatieve groottes van Aarde en Zon mee in gedachten houdt. We blijven het Aarde-Zon systeem hierboven ook tonen als geheugensteuntje (zoom in indien nodig)."
+                "title": "We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, met de relatieve groottes van Aarde en Zon in gedachten. We blijven het Aarde-Zon systeem hierboven ook tonen als geheugensteuntje (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -1396,7 +1437,8 @@ export const json = {
                     ],
                     "isRequired": true
                   },
-            ]
+            ],
+            "description": "Deel 3/4",
         },
         {
             "name": "Evaluation_apparentsun2",
@@ -1405,13 +1447,13 @@ export const json = {
                     "type": "html",
                     "name": "second_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_equator.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/apparentsun_lightrays.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat je dan fysiek dichter bij de Zon bent dan wanneer je hem laag boven de horizon ziet). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat de parallelle lichtstralen dan minder uitgespreid worden over het Aardoppervlak). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1689,7 +1731,8 @@ export const json = {
                     "visibleIf": "{Second_image_refraction_evaluation_sun} = '7'",
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
-            ]
+            ],
+            "description": "Deel 3/4",
         },
 
 
@@ -1725,7 +1768,8 @@ export const json = {
                     ],
                     "isRequired": true
                 },
-            ]
+            ],
+            "description": "Deel 3/4",
         },
         {
             "name": "page16",
@@ -1761,7 +1805,8 @@ export const json = {
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
-            ]
+            ],
+            "description": "Deel 3/4",
 
         },
         //SIZES 1 VERSUS 2 (2)
@@ -1836,7 +1881,8 @@ export const json = {
                     "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
                     "endText": "Heel zeker"
                 }
-            ]
+            ],
+            "description": "Deel 3/4",
         },
 
         {
@@ -1845,7 +1891,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon2",
-                "title": "We hernemen nu even de antwoorden van de vorige klas op een variabele (schijnbare) grootte van de Maan. Denk opnieuw na over de argumenten van Alex (A), Bob (B), Celine (C), Dirk (D) en Els (E), terwijl je de relatieve groottes van Aarde en Maan mee in gedachten houdt. We blijven het Aarde-Maan systeem hierboven ook tonen als geheugensteuntje (zoom in indien nodig)."
+                "title": "We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, met de relatieve groottes van Aarde en Maan in gedachten. We blijven het Aarde-Maan systeem hierboven ook tonen als geheugensteuntje (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -1884,7 +1930,8 @@ export const json = {
                     ],
                     "isRequired": true
                   },
-            ]
+            ],
+            "description": "Deel 3/4",
         },
         {
             "name": "Evaluation_apparentmoon2",
@@ -1899,7 +1946,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2176,7 +2223,8 @@ export const json = {
                     "visibleIf": "{Second_image_refraction_evaluation} = '7'",
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
-            ]
+            ],
+            "description": "Deel 3/4",
         },
 
          {
@@ -2185,7 +2233,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun3",
-                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de juiste schaalverhoudingen (rechts is de Zon, links de Aarde). We hernemen nog een laatste keer de antwoorden van de vorige klas op een variabele (schijnbare) grootte van de Zon. Denk opnieuw na over de argumenten van Alex (A), Bob (B), Celine (C), Dirk (D) en Els (E), terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de juiste schaalverhoudingen (rechts is de Zon, links de Aarde). We hernemen nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -2224,7 +2272,8 @@ export const json = {
                     ],
                     "isRequired": true
                   },
-            ]
+            ],
+            "description": "Deel 4/4",
         },
         {
             "name": "Evaluation_apparentsun3",
@@ -2233,13 +2282,13 @@ export const json = {
                     "type": "html",
                     "name": "third_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_equator.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/apparentsun_lightrays.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat je dan fysiek dichter bij de Zon bent dan wanneer je hem laag boven de horizon ziet). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat de parallelle lichtstralen dan minder uitgespreid worden over het Aardoppervlak). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2517,7 +2566,8 @@ export const json = {
                     "visibleIf": "{Third_image_refraction_evaluation_sun} = '7'",
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
-            ]
+            ],
+            "description": "Deel 4/4",
         },
 
         {
@@ -2526,7 +2576,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon3",
-                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). We hernemen nog een laatste keer de antwoorden van de vorige klas op een variabele (schijnbare) grootte van de Maan. Denk opnieuw na over de argumenten van Alex (A), Bob (B), Celine (C), Dirk (D) en Els (E), terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de juiste schaalverhoudingen (rechts is de Aarde, links de Maan). We hernemen nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -2565,7 +2615,8 @@ export const json = {
                     ],
                     "isRequired": true
                   },
-            ]
+            ],
+            "description": "Deel 4/4",
         },
         {
             "name": "Evaluation_apparentmoon3",
@@ -2580,7 +2631,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens (merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken). Hoeveel keer groter denk je dat, omwille van deze verklaring, de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2857,9 +2908,10 @@ export const json = {
                     "visibleIf": "{Third_image_refraction_evaluation} = '7'",
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
-            ]
+            ],
+            "description": "Deel 4/4",
         },
-
+/*
 
         {
             "name": "pagespecial",
@@ -2897,7 +2949,7 @@ export const json = {
             ]
 
         },
-        /*
+    
         {
             "name": "page18",
             "elements": [
