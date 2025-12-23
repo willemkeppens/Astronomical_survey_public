@@ -247,8 +247,18 @@ export class AppComponent implements OnInit {
 
   ngOnInit() {
     this.initializeSurvey();
+    this.surveyModel.onCurrentPageChanged.add(() => {
+    this.scrollToTop();
+  });
   }
 
+  scrollToTop() {
+    window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: 'smooth'
+    });
+  } 
 
   initializeSurvey() {
     const survey = new Model(json);
