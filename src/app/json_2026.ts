@@ -844,7 +844,7 @@ export const json = {
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
-                    "title": "Rangschik de volgende objecten in de ruimte van kleinste (1) naar grootste (3) door ze naar boven of beneden te slepen.",
+                    "title": "Rangschik de volgende objecten in de ruimte VAN KLEIN (1) NAAR GROOT (3) door ze naar boven of beneden te slepen.",
                     "choices": [
                         "Aarde",
                         "Maan",
@@ -2227,7 +2227,7 @@ export const json = {
             "description": "Deel 3/4",
         },
 
-         {
+        {
             "name": "Concept_cartoon_apparentSun3",
             "elements": [
                 {

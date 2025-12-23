@@ -1,5 +1,5 @@
  
-<div *ngIf="isVisible && isSize">
+<div *ngIf="isVisible && isSize1">
   <div class="container">
     
     <!-- Ball 1 -->
@@ -8,7 +8,7 @@
       [style.marginRight]="box1Margin"
     >
       <div
-        class="box"
+        class="boxblue"
         id="box1"
         [style.height]="box1Size"
         [style.width]="box1Size"
@@ -22,7 +22,7 @@
       [style.marginRight]="box2Margin"
     >
       <div
-        class="box"
+        class="boxyellow"
         id="box2"
         [style.height]="box2Size"
         [style.width]="box2Size"
@@ -32,6 +32,43 @@
 
   </div>
 </div>
+
+
+<div *ngIf="isVisible && isSize2">
+  <div class="container">
+    
+    <!-- Ball 1 -->
+    <div
+      class="ball-wrapper"
+      [style.marginRight]="box1Margin"
+    >
+      <div
+        class="boxgrey"
+        id="box1"
+        [style.height]="box1Size"
+        [style.width]="box1Size"
+      ></div>
+      <div class="arrow"></div>
+    </div>
+
+    <!-- Ball 2 -->
+    <div
+      class="ball-wrapper"
+      [style.marginRight]="box2Margin"
+    >
+      <div
+        class="boxblue"
+        id="box2"
+        [style.height]="box2Size"
+        [style.width]="box2Size"
+      ></div>
+      <div class="arrow"></div>
+    </div>
+
+  </div>
+</div>
+
+
 <p *ngIf="comment">{{ comment }}</p>
 
 

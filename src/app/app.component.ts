@@ -528,9 +528,14 @@ canvas.addEventListener('pointerup', e => {
   this.databaseService.addAnswer(surveyData);
 }
 
+currentQuestionName: string = '';
 
   handleValueChanged(options: any) {
     const value = options.value;
+    
+    if (options?.question?.jsonObj?.name) {
+    this.currentQuestionName = options.question.jsonObj.name;
+  }
 
     let newValue: string[];
     if (options.name === 'rangschikking_afstanden') {
@@ -641,7 +646,18 @@ canvas.addEventListener('pointerup', e => {
     }
 
     else if (
-      options.name === 'Extra_vraag_23bis' ||
+      options.name === 'Extra_vraag_23bis'    ) {
+      changeGlobal4(value)
+      console.log(aardestussen)
+      console.log(eerstereistijd)
+      this.visualisationService.triggerVisualisation(
+          newsizeanswer, 
+          aardestussen,
+          'size1'
+        );
+    }
+
+    else if (
       options.name === 'Extra_vraag_12bis'
     ) {
       changeGlobal4(value)
@@ -650,7 +666,7 @@ canvas.addEventListener('pointerup', e => {
       this.visualisationService.triggerVisualisation(
           newsizeanswer, 
           aardestussen,
-          'size'
+          'size2'
         );
     }
 
@@ -770,7 +786,7 @@ canvas.addEventListener('pointerup', e => {
         this.visualisationService.triggerVisualisation(
           this.currentSize, 
           aardestussen,
-          'size'
+          'size1'
         );
       }
 
@@ -787,7 +803,7 @@ canvas.addEventListener('pointerup', e => {
         this.visualisationService.triggerVisualisation(
           this.currentSize,
           aardestussen,
-          'size'
+          'size2'
         );
       }
     }
@@ -1184,11 +1200,18 @@ canvas.addEventListener('pointerup', e => {
         'distance'
       );
     }
-    if (object.name === 'page13' || object.name === 'page16') {
+    if (object.name === 'page13') {
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
-        'size'
+        'size1'
+      )
+    }
+    if (object.name === 'page16') {
+      this.visualisationService.triggerVisualisation(
+        this.currentSize,
+        aardestussen,
+        'size2'
       )
     }
     if (object.name === 'page28') {
@@ -1273,11 +1296,19 @@ canvas.addEventListener('pointerup', e => {
       );
     }
 
-    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun2' || options.question.jsonObj.name === 'Second_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Second_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Second_image_refraction_evaluation_sun' || options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation') {
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun2' || options.question.jsonObj.name === 'Second_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Second_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Second_image_refraction_evaluation_sun') {
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
-        'size'
+        'size1'
+      )
+    }
+
+      if (options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation') {
+      this.visualisationService.triggerVisualisation(
+        this.currentSize,
+        aardestussen,
+        'size2'
       )
     }
 
@@ -1285,7 +1316,7 @@ canvas.addEventListener('pointerup', e => {
       this.visualisationService.triggerVisualisation(
         3.67,
         30,
-        'size'
+        'size2'
       )
     }
 
@@ -1293,9 +1324,10 @@ canvas.addEventListener('pointerup', e => {
       this.visualisationService.triggerVisualisation(
         109,
         107,
-        'size'
+        'size1'
       )
     }
+      
   }
 
 }

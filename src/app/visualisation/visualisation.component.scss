@@ -14,8 +14,24 @@
 }
 
 /* Ball */
-.box {
-  background-color: red;
+.boxblue {
+  background-color: rgb(0, 8, 255);
+  display: block;
+  min-height: 2px;
+  min-width: 2px;
+  border-radius: 50%;
+}
+
+.boxyellow {
+  background-color: rgb(255, 238, 0);
+  display: block;
+  min-height: 2px;
+  min-width: 2px;
+  border-radius: 50%;
+}
+
+.boxgrey {
+  background-color: rgb(68, 70, 103);
   display: block;
   min-height: 2px;
   min-width: 2px;

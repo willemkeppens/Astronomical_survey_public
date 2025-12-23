@@ -12,7 +12,8 @@ import { Subscription } from 'rxjs';
 })
 export class VisualisationComponent implements OnInit, OnDestroy {
   isVisible: boolean = false;
-  isSize: boolean = false;
+  isSize1: boolean = false;
+  isSize2: boolean = false
   isDistance: boolean = false;
   private subscription!: Subscription;
 
@@ -45,10 +46,14 @@ export class VisualisationComponent implements OnInit, OnDestroy {
 
   showVisualization(input: any) {
    
-    if (input.option === 'size') {
+    if (input.option === 'size1') {
       this.resize(input.value, input.extravalue);
       this.isVisible = true;
-      this.isSize = true;
+      this.isSize1 = true;
+    } else if (input.option === 'size2') {
+      this.resize(input.value, input.extravalue);
+      this.isVisible = true;
+      this.isSize2 = true;
     } else if (input.option === 'distance') {
       this.changline(input.value);
       this.isVisible = true;
@@ -69,7 +74,8 @@ export class VisualisationComponent implements OnInit, OnDestroy {
 
   hideVisualization(): void {
     this.isVisible = false;
-    this.isSize = false;
+    this.isSize1 = false;
+    this.isSize2 = false;
     this.isDistance = false;
   }
 
