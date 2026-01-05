@@ -106,7 +106,7 @@ export const json = {
               "type": "checkbox",
               "name": "Initial_question_apparentmoon",
               "title": "Stel je nu even voor dat je naar een volle Maan kijkt. Ziet de Maan er altijd en overal even groot uit?",
-              "description": "Het gaat hier natuurlijk niet over de echte, fysieke grootte van de Maan, maar wel over hoe groot hij eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Maan.",
+              "description": "Het gaat hier natuurlijk niet over de echte, fysieke grootte van de Maan, maar wel over hoe groot ze eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Maan.",
               "choices": [
                 "Ja, de Maan ziet er altijd en overal even groot uit.",
                 "Nee, dat varieert doorheen de tijd",
