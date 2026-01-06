@@ -266,7 +266,9 @@ export class AppComponent implements OnInit {
     const survey = new Model(json);
     survey.focusFirstQuestionAutomatic = false;
 
+
     survey.onValueChanged.add((sender: any, options: any) => {
+
       tijdValidator = tempTijdValidator;
       //survey.getQuestionByName("Reistijd_afstanden_34").validate();
       this.handleValueChanged(options);
@@ -617,6 +619,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.currentSize,
           1,
+          0,
           'distance'
         );
       }
@@ -630,6 +633,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.currentSize,
           1,
+          0,
           'distance'
         );
       }
@@ -643,6 +647,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.currentSize,
           1,
+          0,
           'distance'
         );
       }
@@ -665,6 +670,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
           newsizeanswer, 
           aardestussen,
+          0,
           'size1'
         );
     }
@@ -678,6 +684,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
           newsizeanswer, 
           aardestussen,
+          0,
           'size2'
         );
     }
@@ -711,6 +718,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.reistijdratio,
           1,
+          0,
           'distance'
         );
       }
@@ -749,6 +757,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
           1,
+          0,
           'distance'
         );
       }
@@ -779,6 +788,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.reistijdratio3,
           1,
+          0,
           'distance'
         );
       }
@@ -798,6 +808,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.currentSize, 
           aardestussen,
+          0,
           'size1'
         );
       }
@@ -815,6 +826,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.currentSize,
           aardestussen,
+          0,
           'size2'
         );
       }
@@ -843,6 +855,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.reistijdratio,
           1,
+          0,
           'size'
         );
       }
@@ -874,6 +887,7 @@ currentQuestionName: string = '';
         this.visualisationService.triggerVisualisation(
           this.reistijdratio2,
           1,
+          0,
           'size'
         );
       }
@@ -1182,6 +1196,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         1,
+        0,
         'distance'
       );
     }
@@ -1195,6 +1210,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
         1,
+        0,
         'distance'
       );
     }
@@ -1202,6 +1218,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
         1,
+        0,
         'distance'
       );
     }
@@ -1209,6 +1226,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio3,
         1,
+        0,
         'distance'
       );
     }
@@ -1216,6 +1234,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
+        0,
         'size1'
       )
     }
@@ -1223,6 +1242,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
+        0,
         'size2'
       )
     }
@@ -1230,6 +1250,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
         aardestussen,
+        0,
         'size'
       )
     }
@@ -1237,6 +1258,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
         aardestussen,
+        0,
         'size'
       )
     }
@@ -1264,6 +1286,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         1,
+        0,
         'distance'
       );
     }
@@ -1272,6 +1295,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
         1,
+        0,
         'distance'
       );
     }
@@ -1280,6 +1304,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
         1,
+        0,
         'distance'
       );
     }
@@ -1288,6 +1313,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio3,
         1,
+        0,
         'distance'
       );
     }
@@ -1296,6 +1322,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
         1,
+        0,
         'size'
       );
     }
@@ -1304,6 +1331,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.reistijdratio2,
         1,
+        0,
         'size'
       );
     }
@@ -1312,6 +1340,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
+        0,
         'size1'
       )
     }
@@ -1320,6 +1349,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         this.currentSize,
         aardestussen,
+        0,
         'size2'
       )
     }
@@ -1328,6 +1358,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         3.67,
         30,
+        0,
         'size2'
       )
     }
@@ -1336,6 +1367,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         109,
         107,
+        1,
         'size1'
       )
     }

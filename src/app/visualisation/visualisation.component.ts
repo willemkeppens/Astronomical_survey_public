@@ -47,11 +47,11 @@ export class VisualisationComponent implements OnInit, OnDestroy {
   showVisualization(input: any) {
    
     if (input.option === 'size1') {
-      this.resize(input.value, input.extravalue);
+      this.resize(input.value, input.extravalue, input.commenttype);
       this.isVisible = true;
       this.isSize1 = true;
     } else if (input.option === 'size2') {
-      this.resize(input.value, input.extravalue);
+      this.resize(input.value, input.extravalue, input.commenttype);
       this.isVisible = true;
       this.isSize2 = true;
     } else if (input.option === 'distance') {
@@ -77,6 +77,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     this.isSize1 = false;
     this.isSize2 = false;
     this.isDistance = false;
+    this.comment = '';
   }
 
 /*
@@ -108,12 +109,13 @@ export class VisualisationComponent implements OnInit, OnDestroy {
 
   //---2026 VERSION---
 
-  resize(value: number, extravalue: number) {
+  resize(value: number, extravalue: number, commenttype: number) {
     this.box2Margin = "0";
     this.box1Margin = "0";
     let inp1 = 5;
     let inp2 = value;
     let offset = extravalue;
+    let commentnr = commenttype;
 
 
 
@@ -148,7 +150,11 @@ export class VisualisationComponent implements OnInit, OnDestroy {
       const rescaling = 1700/total
       if (size1*rescaling < 1) {
         this.box1Size = 1 + 'px';
-        this.comment = 'Opmerking: op basis van je antwoorden zou de linkse bol eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';
+        if (commentnr === 1) {
+          this.comment = 'Opmerking: de linkse bol zou eigenlijk nog kleiner moeten zijn.'
+        }
+        else {
+        this.comment = 'Opmerking: op basis van je antwoorden zou de linkse bol eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';}
       }
       else {
         this.box1Size = size1*rescaling + 'px';

@@ -11,10 +11,11 @@ export class VisualisationService {
   showVisualisation$ = this.showVisualisationSource.asObservable();
   hideVisualisation$ = this.hideVisualisationSource.asObservable();
 
-  triggerVisualisation(value: number, extravalue: number, option: string) {
+  triggerVisualisation(value: number, extravalue: number, commenttype: number, option: string) {
     const input = {
       value,
       extravalue,
+      commenttype,
       option
     }
     this.showVisualisationSource.next(input);

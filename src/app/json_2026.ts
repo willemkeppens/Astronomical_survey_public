@@ -199,7 +199,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -272,7 +272,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -344,7 +344,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -416,7 +416,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -544,7 +544,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -617,7 +617,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -689,7 +689,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -761,7 +761,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1459,7 +1459,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1532,7 +1532,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1604,7 +1604,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1676,7 +1676,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1952,7 +1952,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2024,7 +2024,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2096,7 +2096,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2168,7 +2168,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2294,7 +2294,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2367,7 +2367,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2439,7 +2439,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2511,7 +2511,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2637,7 +2637,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2709,7 +2709,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2781,7 +2781,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2853,7 +2853,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "0 – Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
