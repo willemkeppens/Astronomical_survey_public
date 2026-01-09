@@ -69,7 +69,9 @@
 </div>
 
 
-<p *ngIf="comment">{{ comment }}</p>
+<div *ngIf="comment" class="comment-box">
+  {{ comment }}
+</div>
 
 
 <div *ngIf="isVisible && isDistance">

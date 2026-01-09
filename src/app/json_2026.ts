@@ -97,7 +97,7 @@ export const json = {
                 "html": "<div id='canvas-container'></div>",
             }
             ],
-            "description": "Deel 1/4"
+            "description": "Deel 1/4",
         },
         {
             "name":"Initial_input_page_moon",
@@ -199,7 +199,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -272,7 +272,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -338,13 +338,13 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_elliptic_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer hij verder weg staa (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer hij verder weg staat (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -416,7 +416,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -544,7 +544,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -617,7 +617,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -689,7 +689,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -761,7 +761,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -852,7 +852,7 @@ export const json = {
                         //"Volgende ster"
                     ],
                     "isRequired": true,
-                    "choicesOrder": "random",
+                    //"choicesOrder": "random",
                 }
             ],
             "description": "Deel 3/4",
@@ -1459,7 +1459,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1532,7 +1532,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1604,7 +1604,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1676,7 +1676,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -1952,7 +1952,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2024,7 +2024,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2096,7 +2096,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2168,7 +2168,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2274,6 +2274,8 @@ export const json = {
                   },
             ],
             "description": "Deel 4/4",
+            "title": "Cartoon Zon met correcte schaalmodel",
+
         },
         {
             "name": "Evaluation_apparentsun3",
@@ -2294,7 +2296,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2367,7 +2369,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2439,7 +2441,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2511,7 +2513,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2568,6 +2570,7 @@ export const json = {
                 }, 
             ],
             "description": "Deel 4/4",
+            "title": "Verklaring(en) Zon met correcte schaalmodel",
         },
 
         {
@@ -2617,6 +2620,8 @@ export const json = {
                   },
             ],
             "description": "Deel 4/4",
+            "title": "Cartoon Maan met correcte schaalmodel",
+
         },
         {
             "name": "Evaluation_apparentmoon3",
@@ -2637,7 +2642,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2709,7 +2714,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2781,7 +2786,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2853,7 +2858,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil" },
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer groter" },
                         { "value": 2, "text": "1,5 keer groter" },
                         { "value": 3, "text": "2 keer groter" },
@@ -2910,6 +2915,8 @@ export const json = {
                 }, 
             ],
             "description": "Deel 4/4",
+            "title": "Verklarin(en) Maan met correcte schaalmodel",
+
         },
 /*
 

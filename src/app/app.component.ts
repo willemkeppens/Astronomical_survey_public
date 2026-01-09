@@ -599,7 +599,7 @@ currentQuestionName: string = '';
       //value2.splice(index, 1);
       console.log(value2)
       this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
-      this.updateQuestionTitles2(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
+      this.updateQuestionTitles20(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
       //this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
       this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_23', 'Extra_vraag_23bis', 2, 1);
       this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_12', 'Extra_vraag_12bis', 1, 0);
@@ -1128,8 +1128,35 @@ currentQuestionName: string = '';
       this.surveyModel.getQuestionByName(question1).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
       this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
       this.surveyModel.getQuestionByName(question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
-      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De grote bol rechts stelt hier de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
-      this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De grote bol rechts stelt hier nog steeds de ${value[value1]} voor, en de kleinere bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De gele bol rechts stelt hier de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De gele bol rechts stelt hier nog steeds de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+    
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du angav nyss att ${value[value2]} är mindre än ${value[value1]}. Enligt dig, hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}?`;
+      this.surveyModel.getQuestionByName(question1).description = `Exempel för att förtydliga: diametern på en tennisboll (± 6 cm) är ungefär 4 gånger mindre än diametern på en basketboll (± 24 cm).`;
+      this.surveyModel.getQuestionByName(question2).title = `Om du inte håller med om att den föregående ritningen är skalenlig, vad tror du skulle vara ett bättre svar? Hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}? `;
+      this.surveyModel.getQuestionByName(question2).description = `Exempel för att förtydliga: diametern på en tennisboll (± 6 cm) är ungefär 4 gånger mindre än diametern på en basketboll (± 24 cm).`;
+      this.surveyModel.getQuestionByName(question3).title = `Om vi plottar ditt tidigare svar i skala ser det ut så här. Här representerar den stora sfären till höger ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du med om denna visualisering, eller skulle du vilja ändra ditt svar?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu när du har gett ett nytt svar ser det ut så här i skala. Här representerar den stora sfären till höger fortfarande ${value[value1]}, och den mindre sfären till vänster representerar ${value[value2]}. Håller du nu med om denna visualisering? Om inte, justera ditt svar ovan tills du är nöjd med ritningen.`;
+    }
+    }
+
+    updateQuestionTitles20(value: any, question1: string, question2: string, question3: string, question4: string, value1: number = 0, value2: number = 0) {
+    if (taal === "English") {
+      this.surveyModel.getQuestionByName(question1).title = `You previously indicated that the ${value[value2]} is smaller than the ${value[value1]}. How many times smaller is the diameter of the ${value[value2]} than the diameter of the ${value[value1]} according to you?`;
+      this.surveyModel.getQuestionByName(question1).description = `Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).`;
+      this.surveyModel.getQuestionByName(question2).title = `If you do not agree with the previous scaled drawing, what do you think would be a better answer? How many times smaller is the diameter of the ${value[value2]} than the diameter of the ${value[value1]}?`;
+      this.surveyModel.getQuestionByName(question2).description = `Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).`;
+      this.surveyModel.getQuestionByName(question3).title = `If we draw your previous answer to scale, it looks like this. The large sphere on the right represents the ${value[value1]}, and the smaller sphere on the left represents the ${value[value2]}. Do you agree with this visualization, or would you prefer to change your answer?`;
+      this.surveyModel.getQuestionByName(question4).title = `Now that you've given a new answer, this is what it looks like to scale. The large sphere on the right still represents the ${value[value1]}, and the smaller sphere on the left represents the ${value[value2]}. Do you now agree with this visualization? If not, adjust your answer above until you're satisfied with the drawing.`;
+
+      } else if (taal === "Nederlands") {
+      this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]} volgens jou?`;
+      this.surveyModel.getQuestionByName(question1).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
+      this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
+      this.surveyModel.getQuestionByName(question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
+      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De blauwe bol rechts stelt hier de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+      this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De blauwe bol rechts stelt hier nog steeds de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
     
     } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(question1).title = `Du angav nyss att ${value[value2]} är mindre än ${value[value1]}. Enligt dig, hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}?`;
