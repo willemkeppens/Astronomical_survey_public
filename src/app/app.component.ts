@@ -1385,7 +1385,7 @@ currentQuestionName: string = '';
       this.visualisationService.triggerVisualisation(
         3.67,
         30,
-        0,
+        2,
         'size2'
       )
     }

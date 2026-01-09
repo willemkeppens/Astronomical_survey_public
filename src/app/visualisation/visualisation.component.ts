@@ -151,10 +151,11 @@ export class VisualisationComponent implements OnInit, OnDestroy {
       if (size1*rescaling < 1) {
         this.box1Size = 1 + 'px';
         if (commentnr === 1) {
-          this.comment = 'Opmerking: de linkse bol zou eigenlijk nog kleiner moeten zijn.'
-        }
+          this.comment =
+            'Correcte schaalmodel van de Aarde met de Zon.\n' +
+            'Opmerking: de LINKSE bol zou eigenlijk nog kleiner moeten zijn.';}
         else {
-        this.comment = 'Opmerking: op basis van je antwoorden zou de linkse bol eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';}
+        this.comment = 'Opmerking: op basis van je antwoorden zou de LINKSE bol eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';}
       }
       else {
         this.box1Size = size1*rescaling + 'px';
@@ -162,7 +163,7 @@ export class VisualisationComponent implements OnInit, OnDestroy {
       }
       if (size2*rescaling < 1) {
         this.box2Size = 1 + 'px';
-        this.comment = 'Opmerking: op basis van je antwoorden zouden beide bollen eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';
+        this.comment = 'Opmerking: op basis van je antwoorden zouden BEIDE bollen eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';
 
       }
       else {this.box2Size = size2*rescaling + 'px'}
@@ -176,6 +177,10 @@ export class VisualisationComponent implements OnInit, OnDestroy {
     console.log(this.box2Margin)
     console.log(this.box1Size)
     console.log(this.box2Size)
+
+    if (commentnr === 2) {
+      this.comment = 'Correcte schaalmodel van de Aarde en de Maan'
+    }
     
   }
   
