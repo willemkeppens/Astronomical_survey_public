@@ -81,13 +81,19 @@ export const json = {
                 "Nee, dat varieert doorheen de tijd",
                 "Nee, dat varieert afhankelijk van waar op Aarde je staat",
                 "Nee, dat varieert afhankelijk van waar aan de hemel je de Zon ziet",
-                "Nee, andere:"
+                "Nee, wegens een andere reden"
               ]
             },
+        ],
+    },
+    {
+        "name": "Initial_explanation_page_sun",
+        "visibleIf": "{Initial_question_apparentsun} contains 'Nee, dat varieert doorheen de tijd' || {Initial_question_apparentsun} contains 'Nee, dat varieert afhankelijk van waar op Aarde je staat' || {Initial_question_apparentsun} contains 'Nee, dat varieert afhankelijk van waar aan de hemel je de Zon ziet' || {Initial_question_apparentsun} contains 'Nee, wegens een andere reden'",
+        "elements": [
             {
                 "type": "comment",
                 "name": "Initial_question_apparentsun_explain",
-                "title": "Leg je antwoord uit, en maak eventueel een schets in het canvas hieronder.",
+                "title": "Leg je vorige antwoord uit: hoe komt het dat de schijnbare grootte van de Zon varieert? Maak eventueel een schets in het canvas hieronder.",
                 "visibleIf": "{Initial_question_apparentsun} notempty",
             },
             {
@@ -112,13 +118,19 @@ export const json = {
                 "Nee, dat varieert doorheen de tijd",
                 "Nee, dat varieert afhankelijk van waar op Aarde je staat",
                 "Nee, dat varieert afhankelijk van waar aan de hemel je de Maan ziet",
-                "Nee, andere:"
+                "Nee, wegens een andere reden"
               ]
-            },
+            }
+            ]
+        },
+        {
+            "name": "Initial_explanation_page_moon",
+            "visibleIf": "{Initial_question_apparentmoon} contains 'Nee, dat varieert doorheen de tijd' || {Initial_question_apparentmoon} contains 'Nee, dat varieert afhankelijk van waar op Aarde je staat' || {Initial_question_apparentmoon} contains 'Nee, dat varieert afhankelijk van waar aan de hemel je de Maan ziet' || {Initial_question_apparentmoon} contains 'Nee, wegens een andere reden'",
+            "elements": [
             {
                 "type": "comment",
                 "name": "Initial_question_apparentmoon_explain",
-                "title": "Leg je antwoord uit, en maak eventueel een schets in het canvas hieronder.",
+                "title": "Leg je vorige antwoord uit: hoe komt het dat de schijnbare grootte van de Maan varieert? Maak eventueel een schets in het canvas hieronder.",
                 "visibleIf": "{Initial_question_apparentmoon} notempty",
             },
             {
@@ -138,12 +150,12 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun1",
-                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D) en Els (E) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
                     "name": "first_concept_cartoon_apparentsun",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize2.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize_AI6people.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -171,6 +183,10 @@ export const json = {
                         "text": "Els (E)"
                       },
                       {
+                        "value": "other_variation",
+                        "text": "Finn (F)"
+                      },
+                      {
                         "value": "weet_niet",
                         "text": "Ik weet het echt niet"
                     }
@@ -187,13 +203,13 @@ export const json = {
                     "type": "html",
                     "name": "first_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_lightrays.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/apparentsun_overtime.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
                     "name": "First_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat de parallelle lichtstralen dan minder uitgespreid worden over het Aardoppervlak). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -212,7 +228,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_equator_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan hoog aan de hemel te zien zijn en de linkse Zon laag boven de horizon.",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
                     "hideNumber": true,
                 },
                 {
@@ -471,6 +487,13 @@ export const json = {
                     "visibleIf": "{First_image_refraction_evaluation_sun} = '7'",
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
+
+                {
+                    "type": "comment",
+                    "name": "First_otherexplanation_apparentsun",
+                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'other_variation'",
+                }
             ],
         "description": "Deel 2/4"
 
@@ -482,12 +505,12 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon1",
-                "title": "De leerkracht in de andere klas vroeg ook of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D) en Els (E) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "De leerkracht in de andere klas vroeg ook of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
                     "name": "first_concept_cartoon_apparentmoon",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize2.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize_AI6people.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -499,7 +522,7 @@ export const json = {
                         "text": "Alex (A)"
                       },
                       {
-                        "value": "horizon",
+                        "value": "hemisphere",
                         "text": "Bob (B)"
                       },
                       {
@@ -513,6 +536,10 @@ export const json = {
                       {
                         "value": "no_variation",
                         "text": "Els (E)"
+                      },
+                      {
+                        "value": "other_variation",
+                        "text": "Finn (F)"
                       },
                       {
                         "value": "weet_niet",
@@ -816,6 +843,13 @@ export const json = {
                     "visibleIf": "{First_image_refraction_evaluation} = '7'",
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
+
+                {
+                    "type": "comment",
+                    "name": "First_otherexplanation_apparentmoon",
+                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
+                    "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'other_variation'",
+                }
             ],
         "description": "Deel 2/4"
 
@@ -1403,7 +1437,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "second_concept_cartoon_apparentsun",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize2.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize_AI6people.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -1431,6 +1465,10 @@ export const json = {
                         "text": "Els (E)"
                       },
                       {
+                        "value": "other_variation",
+                        "text": "Finn (F)"
+                      },
+                      {
                         "value": "weet_niet",
                         "text": "Ik weet het echt niet"
                     }
@@ -1447,13 +1485,13 @@ export const json = {
                     "type": "html",
                     "name": "second_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_lightrays.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/apparentsun_overtime.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat de parallelle lichtstralen dan minder uitgespreid worden over het Aardoppervlak). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1472,7 +1510,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_equator_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan hoog aan de hemel te zien zijn en de linkse Zon laag boven de horizon.",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon laag tijdens zonsopgang.",
                     "hideNumber": true,
                 },
                 {
@@ -1731,6 +1769,13 @@ export const json = {
                     "visibleIf": "{Second_image_refraction_evaluation_sun} = '7'",
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
+
+                {
+                    "type": "comment",
+                    "name": "Second_otherexplanation_apparentsun",
+                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'other_variation'",
+                }
             ],
             "description": "Deel 3/4",
         },
@@ -1896,7 +1941,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "second_concept_cartoon_apparentmoon",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize2.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize_AI6people.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -1908,7 +1953,7 @@ export const json = {
                         "text": "Alex (A)"
                       },
                       {
-                        "value": "horizon",
+                        "value": "hemisphere",
                         "text": "Bob (B)"
                       },
                       {
@@ -1922,6 +1967,10 @@ export const json = {
                       {
                         "value": "no_variation",
                         "text": "Els (E)"
+                      },
+                      {
+                        "value": "other_variation",
+                        "text": "Finn (F)"
                       },
                       {
                         "value": "weet_niet",
@@ -1946,7 +1995,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de Noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2018,7 +2067,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als hij hoog aan de hemel staat dan wanneer hij laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer hij hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2223,6 +2272,13 @@ export const json = {
                     "visibleIf": "{Second_image_refraction_evaluation} = '7'",
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
+
+                {
+                    "type": "comment",
+                    "name": "Second_otherexplanation_apparentmoon",
+                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
+                    "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'other_variation'",
+                }
             ],
             "description": "Deel 3/4",
         },
@@ -2238,7 +2294,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "third_concept_cartoon_apparentsun",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize2.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize_AI6people.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -2266,6 +2322,10 @@ export const json = {
                         "text": "Els (E)"
                       },
                       {
+                        "value": "other_variation",
+                        "text": "Finn (F)"
+                      },
+                      {
                         "value": "weet_niet",
                         "text": "Ik weet het echt niet"
                     }
@@ -2284,13 +2344,13 @@ export const json = {
                     "type": "html",
                     "name": "third_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_lightrays.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/apparentsun_overtime.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus groter uitziet naarmate je hem hoger aan de hemel ziet (omdat de parallelle lichtstralen dan minder uitgespreid worden over het Aardoppervlak). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er hoog aan de hemel uitziet vergeleken met laag boven de horizon (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2309,7 +2369,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_equator_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan hoog aan de hemel te zien zijn en de linkse Zon laag boven de horizon.",
+                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruiziet. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
                     "hideNumber": true,
                 },
                 {
@@ -2568,6 +2628,13 @@ export const json = {
                     "visibleIf": "{Third_image_refraction_evaluation_sun} = '7'",
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
+
+                {
+                    "type": "comment",
+                    "name": "Third_otherexplanation_apparentsun",
+                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
+                    "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'other_variation'",
+                }
             ],
             "description": "Deel 4/4",
             "title": "Verklaring(en) Zon met correcte schaalmodel",
@@ -2584,7 +2651,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "third_concept_cartoon_apparentmoon",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize2.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize_AI6people.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -2596,7 +2663,7 @@ export const json = {
                         "text": "Alex (A)"
                       },
                       {
-                        "value": "horizon",
+                        "value": "hemisphere",
                         "text": "Bob (B)"
                       },
                       {
@@ -2610,6 +2677,10 @@ export const json = {
                       {
                         "value": "no_variation",
                         "text": "Els (E)"
+                      },
+                      {
+                        "value": "other_variation",
+                        "text": "Finn (F)"
                       },
                       {
                         "value": "weet_niet",
@@ -2913,6 +2984,13 @@ export const json = {
                     "visibleIf": "{Third_image_refraction_evaluation} = '7'",
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
+
+                {
+                    "type": "comment",
+                    "name": "Third_otherexplanation_apparentmoon",
+                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
+                    "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'other_variation'",
+                }
             ],
             "description": "Deel 4/4",
             "title": "Verklarin(en) Maan met correcte schaalmodel",

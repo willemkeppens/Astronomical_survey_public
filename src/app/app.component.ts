@@ -287,8 +287,8 @@ export class AppComponent implements OnInit {
 
   }
 
-   get showCanvas(): boolean {
-    return this.surveyModel?.currentPage?.name === 'Initial_input_page_moon';
+  get showCanvas(): boolean {
+    return this.surveyModel?.currentPage?.name === 'Initial_explanation_page_moon';
   }
 
   initializeCanvas(): void {
@@ -1228,7 +1228,7 @@ currentQuestionName: string = '';
       );
     }
 
-    if (object.name === 'Initial_input_page_moon' || object.name === 'Initial_input_page_sun') {
+    if (object.name === 'Initial_explanation_page_moon' || object.name === 'Initial_explanation_page_sun') {
       console.log('test1')
       setTimeout(() => this.initializeCanvas(), 0);
     }
