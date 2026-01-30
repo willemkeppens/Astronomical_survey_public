@@ -1,84 +1,103 @@
- 
 <div *ngIf="isVisible && isSize1">
   <div class="container">
-    
+
     <!-- Ball 1 -->
-    <div
-      class="ball-wrapper"
-      [style.marginRight]="box1Margin"
-    >
-      <div
-        class="boxblue"
-        id="box1"
-        [style.height]="box1Size"
-        [style.width]="box1Size"
-      ></div>
+    <div class="ball-wrapper" [style.marginRight]="box1Margin">
+      <div class="boxblue" id="box1" [style.height]="box1Size" [style.width]="box1Size"></div>
       <div class="arrow"></div>
     </div>
 
     <!-- Ball 2 -->
-    <div
-      class="ball-wrapper"
-      [style.marginRight]="box2Margin"
-    >
-      <div
-        class="boxyellow"
-        id="box2"
-        [style.height]="box2Size"
-        [style.width]="box2Size"
-      ></div>
+    <div class="ball-wrapper" [style.marginRight]="box2Margin">
+      <div class="boxyellow" id="box2" [style.height]="box2Size" [style.width]="box2Size"></div>
       <div class="arrow"></div>
     </div>
 
   </div>
 </div>
 
+<div *ngIf="isVisible && isSize12">
+  <div class="container">
+
+    <!-- Ball 1 -->
+    <div class="ball-wrapper" [style.marginRight]="box1Margin">
+      <div class="boxblue" id="box1" [style.height]="box1Size" [style.width]="box1Size"></div>
+      <div class="arrow"></div>
+    </div>
+
+    <!-- Ball 2 -->
+    <div class="ball-wrapper" [style.marginRight]="box2Margin">
+      <div class="boxyellow" id="box2" [style.height]="box2Size" [style.width]="box2Size"></div>
+      <div class="arrow"></div>
+    </div>
+
+    <!-- Ball 3 -->
+    <div class="ball-wrapper" [style.marginRight]="box3Margin">
+      <div class="boxblue2" id="box3" [style.height]="box3Size" [style.width]="box3Size"></div>
+      <div class="arrow"></div>
+    </div>
+
+  </div>
+</div>
 
 <div *ngIf="isVisible && isSize2">
   <div class="container">
-    
+
     <!-- Ball 1 -->
-    <div
-      class="ball-wrapper"
-      [style.marginRight]="box1Margin"
-    >
-      <div
-        class="boxgrey"
-        id="box1"
-        [style.height]="box1Size"
-        [style.width]="box1Size"
-      ></div>
+    <div class="ball-wrapper" [style.marginRight]="box1Margin">
+      <div class="boxgrey" [style.width]="box1Size" [style.height]="box1Size">
+      </div>
       <div class="arrow"></div>
     </div>
 
     <!-- Ball 2 -->
-    <div
-      class="ball-wrapper"
-      [style.marginRight]="box2Margin"
-    >
-      <div
-        class="boxblue"
-        id="box2"
-        [style.height]="box2Size"
-        [style.width]="box2Size"
-      ></div>
+    <div class="ball-wrapper" [style.marginRight]="box2Margin">
+      <div class="boxblue" [style.width]="box2Size" [style.height]="box2Size">
+      </div>
       <div class="arrow"></div>
     </div>
 
   </div>
 </div>
 
+<div *ngIf="isVisible && isSize22">
+  <div class="container">
 
-<div *ngIf="comment" class="comment-box">
-  {{ comment }}
-</div>
+    <!-- Ball 1 -->
+    <div class="ball-wrapper" [style.marginRight]="box1Margin">
+      <div class="boxgrey" [style.width]="box1Size" [style.height]="box1Size"></div>
+      <div class="arrow"></div>
+    </div>
 
+    <!-- Ball 3 -->
+    <div class="ball-wrapper" [style.marginRight]="box3Margin">
+      <div class="boxgrey2" [style.width]="box3Size" [style.height]="box3Size"></div>
+      <div class="arrow"></div>
+    </div>
 
-<div *ngIf="isVisible && isDistance">
-  <div class="containerlijn">
-    <div class="end-left"></div>
-    <div class="end-right"></div>
-    <div class="indicatorlijn" id="indicatorlijn" [style.left]="indicatorLeft"></div>
-    <div class="linelijn" id="linelijn"></div>
+    <!-- Ball 2 -->
+    <div class="ball-wrapper" [style.marginRight]="box2Margin">
+      <div class="boxblue" [style.width]="box2Size" [style.height]="box2Size"></div>
+      <div class="arrow"></div>
+    </div>
   </div>
 </div>
+
+
+
+  <div *ngIf="comment" class="comment-box">
+    {{ comment }}
+  </div>
+
+
+  <div *ngIf="isVisible && isDistance">
+    <h1>
+      <div class="test"> </div>
+    </h1>
+    <div class="containerlijn">
+      <div class="end-left"></div>
+      <div class="end-right"></div>
+      <div class="indicatorlijn" id="indicatorlijn" [style.left]="indicatorLeft"></div>
+      <div class="linelijn" id="linelijn"></div>
+    </div>
+  </div>

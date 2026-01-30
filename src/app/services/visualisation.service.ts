@@ -21,6 +21,18 @@ export class VisualisationService {
     this.showVisualisationSource.next(input);
   }
 
+  triggerVisualisation2(value: number, extravalue: number, commenttype: number, variation: number, option: string) {
+    const input = {
+      value,
+      extravalue,
+      commenttype,
+      variation,
+      option
+    }
+    this.showVisualisationSource.next(input);
+    console.log(variation)
+  }
+
   triggerHideVisualisation() {
     this.hideVisualisationSource.next();
   }

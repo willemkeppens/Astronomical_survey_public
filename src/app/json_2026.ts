@@ -3,7 +3,7 @@ export const json = {
     "widthMode": "static",
     "width": "900px",
     "pages": [
-
+/*
         {
             "name": "page1",
             "elements": [
@@ -854,7 +854,7 @@ export const json = {
         "description": "Deel 2/4"
 
         },
-
+*/
         //RANKING QUESTIONS
         {
             "name": "page2",
@@ -1422,6 +1422,131 @@ export const json = {
             ],
             "description": "Deel 3/4",
         },
+
+
+        //VARIATION IN MOON-EARTH DISTANCE
+        {
+            "name": "variation_moon_inputpage",
+            "elements": [
+                {
+                    "type": "text",
+                    "name": "First_variation_moondistance",
+                    "title": "Met hoeveel procent kan de afstand tussen de Aarde en de Maan variëren doorheen de tijd?",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "maxValue": 100,
+                            "text": "Voer een getal tussen 0 en 100 in."
+                        }
+                    ],
+                    "isRequired": true
+                },
+            ]
+        },
+
+        {
+            "name": "first_visualisation_moondistance",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Akkoord_variatie_maanafstand",
+                    "title": "Je vorige antwoord ziet er op schaal zo uit. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true
+                },
+                {
+                    "type": "boolean",
+                    "name": "Gok_variatie_maanafstand",
+                    "visibleIf": "{Akkoord_variatie_maanafstand} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Zekerheid_variatie_maanafstand",
+                    "visibleIf": "{Akkoord_variatie_maanafstand} = true && {Gok_variatie_maanafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ],
+            "description": "Deel 3/4",
+
+        },
+        //VARIATION MOON DISTANCE (2)
+        {
+            "name": "second_visualisation_moondistance",
+            "visibleIf": "{Akkoord_variatie_maanafstand} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "text",
+                    "name": "Second_variation_moondistance",
+                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat zou dan een beter antwoord zijn denk je? Met hoeveel procent kan de afstand tussen de Aarde en de Maan variëren doorheen de tijd?",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "maxValue": 100,
+                            "text": "Voer een getal tussen 0 en 100 in."
+                        }
+                    ],
+                    "isRequired": true
+                },
+                {
+                    "type": "boolean",
+                    "name": "Akkoord_variatie_maanafstandbis",
+                    "visibleIf": "{Second_variation_moondistance} notempty",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Akkoord_variatie_maanafstandbis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "name": "Gok_variatie_maanafstandbis",
+                    "visibleIf": "{Akkoord_variatie_maanafstandbis} = true",
+                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Zekerheid_variatie_maanafstandbis",
+                    "visibleIf": "{Akkoord_variatie_maanafstandbis} = true && {Gok_variatie_maanafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ],
+            "description": "Deel 3/4",
+        },
+
 
         {
             "name": "Concept_cartoon_apparentMoon2",

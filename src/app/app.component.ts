@@ -14,6 +14,7 @@ let tweedereistijd = { "seconds": 2, "hours": 5, "months": 1 };   //RANDOM TWEED
 let derdereistijd = { "seconds": 2, "hours": 5, "months": 1 };
 let aardestussen = 0;
 let newsizeanswer = 0;
+let newvariationanswer = 0;
 
 function changeGlobal(newVal: any) {                //FUNCTIE OM GLOBAL VARIABLES TE VERANDEREN
   eerstereistijd = newVal;
@@ -31,6 +32,10 @@ function changeGlobal4(newVal: any) {                //FUNCTIE OM GLOBAL VARIABL
 
 function changeGlobal5(newVal: any) {
   newsizeanswer = newVal;
+}
+
+function changeGlobal6(newVal:any) {
+  newvariationanswer = newVal
 }
 
 function formatObject(obj: { [key: string]: number }): string {
@@ -205,6 +210,7 @@ export class AppComponent implements OnInit {
   lastDrawingDataUrl: string | null = null;
   title = 'My First Survey';
   currentSize = 0;
+  currentvariation = 0;
   goeie_rang = false;
   surveyModel!: Model;
 
@@ -832,6 +838,25 @@ currentQuestionName: string = '';
       }
     }
 
+    else if (
+      options.name === 'First_variation_moondistance' ||
+      options.name === 'Second_variation_moondistance'
+    ) {
+      this.currentvariation = value;
+      if (options.name === 'Second_variation_moondistance') {
+        changeGlobal6(value)
+        this.visualisationService.triggerVisualisation2(
+          this.currentSize,
+          aardestussen,
+          0,
+          newvariationanswer,
+          'size22'
+        );
+        console.log(value)
+        console.log(newvariationanswer)
+      }
+    }
+
     if (
       options.name === 'Reistijd_groottes_23' ||                         //TRIGGER VISUALISATIE VAN GROOTTE VRAGEN - REISTIJDEN
       options.name === 'Reistijd_groottes_23bis'
@@ -1289,9 +1314,18 @@ currentQuestionName: string = '';
         'size'
       )
     }
+    if (object.name === 'first_visualisation_moondistance') {
+      this.visualisationService.triggerVisualisation2(
+        this.currentSize,
+        aardestussen,
+        0,
+        this.currentvariation,
+        'size22'
+      )
+    }
       
 
-    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31') {
+    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'first_visualisation_moondistance') {
       this.visualisationService.triggerHideVisualisation();
     }
   }
@@ -1397,8 +1431,7 @@ currentQuestionName: string = '';
         1,
         'size1'
       )
-    }
-      
+    }      
   }
 
 }
