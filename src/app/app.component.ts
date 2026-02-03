@@ -857,6 +857,25 @@ currentQuestionName: string = '';
       }
     }
 
+    else if (
+      options.name === 'First_variation_sundistance' ||
+      options.name === 'Second_variation_sundistance'
+    ) {
+      this.currentvariation = value;
+      if (options.name === 'Second_variation_sundistance') {
+        changeGlobal6(value)
+        this.visualisationService.triggerVisualisation2(
+          this.currentSize,
+          aardestussen,
+          0,
+          newvariationanswer,
+          'size12'
+        );
+        console.log(value)
+        console.log(newvariationanswer)
+      }
+    }
+
     if (
       options.name === 'Reistijd_groottes_23' ||                         //TRIGGER VISUALISATIE VAN GROOTTE VRAGEN - REISTIJDEN
       options.name === 'Reistijd_groottes_23bis'
@@ -1314,6 +1333,25 @@ currentQuestionName: string = '';
         'size'
       )
     }
+
+    if (object.name === 'variation_moon_inputpage') {
+      this.visualisationService.triggerVisualisation(
+        this.currentSize,
+        aardestussen,
+        0,
+        'size2'
+      )
+    }
+
+    if (object.name === 'variation_sun_inputpage') {
+      this.visualisationService.triggerVisualisation(
+        this.currentSize,
+        aardestussen,
+        0,
+        'size1'
+      )
+    }
+
     if (object.name === 'first_visualisation_moondistance') {
       this.visualisationService.triggerVisualisation2(
         this.currentSize,
@@ -1323,12 +1361,49 @@ currentQuestionName: string = '';
         'size22'
       )
     }
+
+    if (object.name === 'first_visualisation_sundistance') {
+      this.visualisationService.triggerVisualisation2(
+        this.currentSize,
+        aardestussen,
+        0,
+        this.currentvariation,
+        'size12'
+      )
+    }
       
 
-    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'first_visualisation_moondistance') {
+    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'variation_moon_inputpage' && object.name !== 'variation_sun_inputpage') {
+      this.visualisationService.triggerHideVisualisation();
+    }
+
+    if (object.name === 'first_visualisation_moondistance') {
+      this.visualisationService.triggerVisualisation2(
+        this.currentSize,
+        aardestussen,
+        0,
+        this.currentvariation,
+        'size22'
+      )
+    }
+
+    if (object.name === 'first_visualisation_sundistance') {
+      this.visualisationService.triggerVisualisation2(
+        this.currentSize,
+        aardestussen,
+        0,
+        this.currentvariation,
+        'size12'
+      )
+    }
+      
+
+    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'first_visualisation_moondistance' && object.name !== 'first_visualisation_sundistance' && object.name !== 'variation_moon_inputpage' && object.name !== 'variation_sun_inputpage') {
       this.visualisationService.triggerHideVisualisation();
     }
   }
+
+  
 
 // get showImage(): boolean {
 //   const pageName = this.surveyModel?.currentPage?.name;
@@ -1397,39 +1472,43 @@ currentQuestionName: string = '';
       );
     }
 
-    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun2' || options.question.jsonObj.name === 'Second_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Second_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Second_image_refraction_evaluation_sun') {
-      this.visualisationService.triggerVisualisation(
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun2' || options.question.jsonObj.name === 'Second_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Second_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Second_image_refraction_evaluation_sun' || options.question.jsonObj.name === 'Second_otherexplanation_apparentsun') {
+      this.visualisationService.triggerVisualisation2(
         this.currentSize,
         aardestussen,
         0,
-        'size1'
+        this.currentvariation,
+        'size12'
       )
     }
 
-      if (options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation') {
-      this.visualisationService.triggerVisualisation(
+      if (options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation' || options.question.jsonObj.name === 'Second_otherexplanation_apparentmoon') {
+      this.visualisationService.triggerVisualisation2(
         this.currentSize,
         aardestussen,
         0,
-        'size2'
+        this.currentvariation,
+        'size22'
       )
     }
 
     if (options.question.jsonObj.name === 'uitleg_conceptcartoon3' || options.question.jsonObj.name === 'Third_image_equator_evaluation' || options.question.jsonObj.name === 'Third_image_horizon_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation' || options.question.jsonObj.name === 'Third_image_refraction_evaluation') {
-      this.visualisationService.triggerVisualisation(
+      this.visualisationService.triggerVisualisation2(
         3.67,
-        30,
+        31.8,
         2,
-        'size2'
+        10.4,
+        'size22'
       )
     }
 
     if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun3' || options.question.jsonObj.name === 'Third_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Third_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Third_image_refraction_evaluation_sun') {
-      this.visualisationService.triggerVisualisation(
+      this.visualisationService.triggerVisualisation2(
         109,
-        107,
+        109.2,
         1,
-        'size1'
+        3.3,
+        'size12'
       )
     }      
   }

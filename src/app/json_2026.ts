@@ -1431,7 +1431,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_moondistance",
-                    "title": "Met hoeveel procent kan de afstand tussen de Aarde en de Maan variëren doorheen de tijd?",
+                    "title": "Hoezeer kan deze afstand tussen de Aarde en de Maan variëren doorheen de tijd? Druk je antwoord uit in procent: 0 komt overeen met helemaal geen variatie, 100 betekent maximale variatie.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1452,7 +1452,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstand",
-                    "title": "Je vorige antwoord ziet er op schaal zo uit. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
+                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse grijze bol is de Maan op zijn verste punt van de Aarde. De doorzichtige bol in het midden stel de Maan voor op zijn dichtste punt bij de Aarde. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -1462,7 +1462,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Gok_variatie_maanafstand",
                     "visibleIf": "{Akkoord_variatie_maanafstand} = true",
-                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "title": "Zou je zeggen dat je vorige antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
                     "labelTrue": "Gok",
                     "labelFalse": "Inschatting",
                     "isRequired": true
@@ -1471,7 +1471,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_variatie_maanafstand",
                     "visibleIf": "{Akkoord_variatie_maanafstand} = true && {Gok_variatie_maanafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
+                    "title": "Hoe zeker ben je van je vorige antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -1508,7 +1508,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstandbis",
                     "visibleIf": "{Second_variation_moondistance} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, grijze bol is de Maan op zijn verste punt van de Aarde. De doorzichtige bol in het midden stel de Maan voor op zijn dichtste punt bij de Aarde. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -1525,7 +1525,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Gok_variatie_maanafstandbis",
                     "visibleIf": "{Akkoord_variatie_maanafstandbis} = true",
-                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "title": "Zou je zeggen dat je vorige antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
                     "labelTrue": "Gok",
                     "labelFalse": "Inschatting",
                     "isRequired": true
@@ -1534,7 +1534,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_variatie_maanafstandbis",
                     "visibleIf": "{Akkoord_variatie_maanafstandbis} = true && {Gok_variatie_maanafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
+                    "title": "Hoe zeker ben je van je vorige antwoord?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -2053,6 +2053,129 @@ export const json = {
             "description": "Deel 3/4",
 
         },
+
+        //VARIATION IN SUN-EARTH DISTANCE
+        {
+            "name": "variation_sun_inputpage",
+            "elements": [
+                {
+                    "type": "text",
+                    "name": "First_variation_sundistance",
+                    "title": "Hoezeer kan deze afstand tussen de Aarde en de Zon variëren doorheen de tijd? Druk je antwoord uit in procent: 0 komt overeen met helemaal geen variatie, 100 betekent maximale variatie.",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "maxValue": 100,
+                            "text": "Voer een getal tussen 0 en 100 in."
+                        }
+                    ],
+                    "isRequired": true
+                },
+            ]
+        },
+
+        {
+            "name": "first_visualisation_sundistance",
+            "elements": [
+                {
+                    "type": "boolean",
+                    "name": "Akkoord_variatie_zonafstand",
+                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stel de Aarde voor op zijn dichtste punt bij de Zon. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true
+                },
+                {
+                    "type": "boolean",
+                    "name": "Gok_variatie_zonafstand",
+                    "visibleIf": "{Akkoord_variatie_zonafstand} = true",
+                    "title": "Zou je zeggen dat je vorige antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Zekerheid_variatie_zonafstand",
+                    "visibleIf": "{Akkoord_variatie_zonafstand} = true && {Gok_variatie_zonafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je vorige antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ],
+            "description": "Deel 3/4",
+
+        },
+        //VARIATION SUN DISTANCE (2)
+        {
+            "name": "second_visualisation_sundistance",
+            "visibleIf": "{Akkoord_variatie_zonafstand} = false",   //nieuwe kans om fractie in te geven
+            "elements": [
+                {
+                    "type": "text",
+                    "name": "Second_variation_sundistance",
+                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat zou dan een beter antwoord zijn denk je? Met hoeveel procent kan de afstand tussen de Aarde en de Zon variëren doorheen de tijd?",
+                    "inputType": "number",
+                    "validators": [
+                        {
+                            "type": "numeric",
+                            "minValue": 0,
+                            "maxValue": 100,
+                            "text": "Voer een getal tussen 0 en 100 in."
+                        }
+                    ],
+                    "isRequired": true
+                },
+                {
+                    "type": "boolean",
+                    "name": "Akkoord_variatie_zonafstandbis",
+                    "visibleIf": "{Second_variation_sundistance} notempty",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stel de Aarde voor op zijn dichtste punt bij de Zon. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
+                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
+                    "labelTrue": "Akkoord",
+                    "labelFalse": "Veranderen",
+                    "isRequired": true,
+                    "validators": [
+                        {
+                            "type": "expression",
+                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "expression": "{Akkoord_variatie_zonafstandbis}"
+                        }
+                    ]
+                },
+                {
+                    "type": "boolean",
+                    "name": "Gok_variatie_zonafstandbis",
+                    "visibleIf": "{Akkoord_variatie_zonafstandbis} = true",
+                    "title": "Zou je zeggen dat je vorige antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
+                    "labelTrue": "Gok",
+                    "labelFalse": "Inschatting",
+                    "isRequired": true
+                },
+                {
+                    "type": "text",
+                    "name": "Zekerheid_variatie_zonafstandbis",
+                    "visibleIf": "{Akkoord_variatie_zonafstandbis} = true && {Gok_variatie_zonafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "title": "Hoe zeker ben je van je vorige antwoord?",
+                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "inputType": "range",
+                    "min": "0",
+                    "max": "1000",
+                    "isRequired": true,
+                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
+                    "endText": "Heel zeker"
+                }
+            ],
+            "description": "Deel 3/4",
+        },
         
         {
             "name": "Concept_cartoon_apparentSun2",
@@ -2414,7 +2537,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon3",
-                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan). We hernemen nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op zijn verste en dichtste positie). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -2771,7 +2894,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun3",
-                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Zon, links de Aarde). We hernemen nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Zon, links de Aarde op zijn verste en dichtste positie). Zoals het tekstvak hierboven aangeeft, zou de Aarde eigenlijk nog kleiner getekend moeten worden. We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
