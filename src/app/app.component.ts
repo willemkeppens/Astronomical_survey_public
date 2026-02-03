@@ -381,7 +381,7 @@ export class AppComponent implements OnInit {
         <button id="circle">Circle</button>
         -->
         <button id="clear">Clear</button>
-        <button id="export">Export</button>
+        <!-- <button id="export">Export</button> -->
         <button id="undo">Undo</button>
       </div>
       <div class="drawing-board">
@@ -610,7 +610,13 @@ currentQuestionName: string = '';
       this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_23', 'Extra_vraag_23bis', 2, 1);
       this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_12', 'Extra_vraag_12bis', 1, 0);
       //this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
-      this.gerangschikte_groottes = value2
+      this.gerangschikte_groottes = value2;
+      if (value2[0] === 'Maan' && value2[1] === 'Aarde') {
+        this.surveyModel.setVariable('juiste_rangschikking_groottes', true)
+      }
+      else {
+        this.surveyModel.setVariable('juiste_rangschikking_groottes', false)
+      }
 
     }
 

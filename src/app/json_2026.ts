@@ -3,7 +3,7 @@ export const json = {
     "widthMode": "static",
     "width": "900px",
     "pages": [
-/*
+
         {
             "name": "page1",
             "elements": [
@@ -151,7 +151,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon1",
-                "title": "De leerkracht in de andere klas vroeg ook of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -168,7 +168,7 @@ export const json = {
                         "text": "Alex (A)"
                       },
                       {
-                        "value": "hemisphere",
+                        "value": "horizon",
                         "text": "Bob (B)"
                       },
                       {
@@ -495,6 +495,7 @@ export const json = {
                     "name": "First_otherexplanation_apparentmoon",
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'other_variation'",
+                    "isRequired": true, 
                 }
             ],
         "description": "Deel 2/4"
@@ -506,7 +507,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun1",
-                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "De leerkracht vroeg de leerlingen ook of ze dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg de leerlingen om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -849,12 +850,13 @@ export const json = {
                     "name": "First_otherexplanation_apparentsun",
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'other_variation'",
+                    "isRequired": true, 
                 }
             ],
         "description": "Deel 2/4"
 
         },
-*/
+
         //RANKING QUESTIONS
         {
             "name": "page2",
@@ -1277,6 +1279,7 @@ export const json = {
         //SIZES 1 VERSUS 2 (1)
         {
             "name": "page15",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "text",
@@ -1311,6 +1314,7 @@ export const json = {
         },
         {
             "name": "page16",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "boolean",
@@ -1427,6 +1431,7 @@ export const json = {
         //VARIATION IN MOON-EARTH DISTANCE
         {
             "name": "variation_moon_inputpage",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "text",
@@ -1448,11 +1453,12 @@ export const json = {
 
         {
             "name": "first_visualisation_moondistance",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstand",
-                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse grijze bol is de Maan op zijn verste punt van de Aarde. De doorzichtige bol in het midden stel de Maan voor op zijn dichtste punt bij de Aarde. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
+                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse grijze bol is de Maan op haar verste punt van de Aarde. De doorzichtige bol in het midden stelt de Maan voor op haar dichtste punt bij de Aarde. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -1508,7 +1514,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstandbis",
                     "visibleIf": "{Second_variation_moondistance} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, grijze bol is de Maan op zijn verste punt van de Aarde. De doorzichtige bol in het midden stel de Maan voor op zijn dichtste punt bij de Aarde. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, grijze bol is de Maan op haar verste punt van de Aarde. De doorzichtige bol in het midden stelt de Maan voor op haar dichtste punt bij de Aarde. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -1550,6 +1556,7 @@ export const json = {
 
         {
             "name": "Concept_cartoon_apparentMoon2",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                 "type": "expression",
@@ -1571,7 +1578,7 @@ export const json = {
                         "text": "Alex (A)"
                       },
                       {
-                        "value": "hemisphere",
+                        "value": "horizon",
                         "text": "Bob (B)"
                       },
                       {
@@ -1602,6 +1609,7 @@ export const json = {
         },
         {
             "name": "Evaluation_apparentmoon2",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "html",
@@ -1896,6 +1904,7 @@ export const json = {
                     "name": "Second_otherexplanation_apparentmoon",
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'other_variation'",
+                    "isRequired": true
                 }
             ],
             "description": "Deel 3/4",
@@ -1903,6 +1912,7 @@ export const json = {
 //SIZES 2 VERSUS 3 (1)
         {
             "name": "page12",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
 
                 {
@@ -1939,6 +1949,7 @@ export const json = {
         },
         {
             "name": "page13",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "boolean",
@@ -2057,6 +2068,7 @@ export const json = {
         //VARIATION IN SUN-EARTH DISTANCE
         {
             "name": "variation_sun_inputpage",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "text",
@@ -2078,11 +2090,12 @@ export const json = {
 
         {
             "name": "first_visualisation_sundistance",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                     "type": "boolean",
                     "name": "Akkoord_variatie_zonafstand",
-                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stel de Aarde voor op zijn dichtste punt bij de Zon. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
+                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stelt de Aarde voor op zijn dichtste punt bij de Zon. Ben je akkoord met deze tekening op schaal, of zou je je vorige antwoord liever nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -2138,7 +2151,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_zonafstandbis",
                     "visibleIf": "{Second_variation_sundistance} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stel de Aarde voor op zijn dichtste punt bij de Zon. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
+                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stelt de Aarde voor op zijn dichtste punt bij de Zon. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -2179,6 +2192,7 @@ export const json = {
         
         {
             "name": "Concept_cartoon_apparentSun2",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
                 {
                 "type": "expression",
@@ -2526,6 +2540,7 @@ export const json = {
                     "name": "Second_otherexplanation_apparentsun",
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'other_variation'",
+                    "isRequired": true
                 }
             ],
             "description": "Deel 3/4",
@@ -2537,7 +2552,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon3",
-                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op zijn verste en dichtste positie). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op haar verste en dichtste posities). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -2554,7 +2569,7 @@ export const json = {
                         "text": "Alex (A)"
                       },
                       {
-                        "value": "hemisphere",
+                        "value": "horizon",
                         "text": "Bob (B)"
                       },
                       {
@@ -2881,6 +2896,7 @@ export const json = {
                     "name": "Third_otherexplanation_apparentmoon",
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'other_variation'",
+                    "isRequired": true
                 }
             ],
             "description": "Deel 4/4",
@@ -2894,7 +2910,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun3",
-                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Zon, links de Aarde op zijn verste en dichtste positie). Zoals het tekstvak hierboven aangeeft, zou de Aarde eigenlijk nog kleiner getekend moeten worden. We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Zon, links de Aarde op zijn verste en dichtste posities). Zoals het tekstvak hierboven aangeeft, zou de Aarde eigenlijk nog kleiner getekend moeten worden. We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -3239,6 +3255,7 @@ export const json = {
                     "name": "Third_otherexplanation_apparentsun",
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'other_variation'",
+                    "isRequired": true
                 }
             ],
             "description": "Deel 4/4",
