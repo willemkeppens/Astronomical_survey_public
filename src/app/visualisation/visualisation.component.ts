@@ -39,6 +39,7 @@ ball3Size: Record<string, string> = {};
   box1Margin: string = "0";  //UNCOMMENT FOR 2026 VERSION
   indicatorLeft!: string;
   comment: string = '';
+  comment2: string = '';
 
   constructor(private visualizationService: VisualisationService) {}
 
@@ -111,6 +112,7 @@ ball3Size: Record<string, string> = {};
     this.isSize22 = false;
     this.isDistance = false;
     this.comment = '';
+    this.comment2 = '';
   }
 
 /*
@@ -313,6 +315,13 @@ ball3Size: Record<string, string> = {};
 
     if (commentnr === 2) {
       this.comment = 'Correcte schaalmodel van de Aarde en de Maan'
+    }
+
+    if (percent < 1) {
+      this.comment2 = 'Opmerking: De middelste bol zit mogelijks (deels) verstopt achter de linkse bol. Maar dat betekent niet dat je antwoord daarom per se fout is.'
+    }
+    else {
+      this.comment2 = '';
     }
   }
   

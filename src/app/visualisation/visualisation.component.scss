@@ -198,3 +198,17 @@ h1 {
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   white-space: pre-line;
 }
+
+.comment-box2 {
+  font-size: 1.4rem;          /* larger text */
+  text-align: center;         /* center the text */
+  max-width: 800px;           /* avoid super-wide lines */
+  margin: 2rem auto;          /* center the block horizontally */
+  padding: 1rem 1.5rem;
+  line-height: 1.6;
+
+  background-color: #f8ffe1;  /* optional: subtle highlight */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  white-space: pre-line;
+}

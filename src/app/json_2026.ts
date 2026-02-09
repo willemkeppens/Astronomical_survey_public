@@ -1436,7 +1436,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_moondistance",
-                    "title": "Hoezeer kan deze afstand tussen de Aarde en de Maan variëren doorheen de tijd? Druk je antwoord uit in procent: 0 komt overeen met helemaal geen variatie, 100 betekent maximale variatie.",
+                    "title": "Hoezeer kan deze afstand tussen de Aarde en de Maan variëren doorheen de tijd (laat ons zeggen: doorheen een jaar)? Druk je antwoord uit in procent: 0 komt overeen met helemaal geen variatie, 100 betekent maximale variatie.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1498,7 +1498,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_moondistance",
-                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat zou dan een beter antwoord zijn denk je? Met hoeveel procent kan de afstand tussen de Aarde en de Maan variëren doorheen de tijd?",
+                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat zou dan een beter antwoord zijn denk je? Met hoeveel procent kan de afstand tussen de Aarde en de Maan variëren doorheen de tijd (laat ons zeggen: doorheen een jaar)?",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2073,7 +2073,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_sundistance",
-                    "title": "Hoezeer kan deze afstand tussen de Aarde en de Zon variëren doorheen de tijd? Druk je antwoord uit in procent: 0 komt overeen met helemaal geen variatie, 100 betekent maximale variatie.",
+                    "title": "Hoezeer kan deze afstand tussen de Aarde en de Zon variëren doorheen de tijd (laat ons zeggen: doorheen een jaar)? Druk je antwoord uit in procent: 0 komt overeen met helemaal geen variatie, 100 betekent maximale variatie.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2135,7 +2135,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_sundistance",
-                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat zou dan een beter antwoord zijn denk je? Met hoeveel procent kan de afstand tussen de Aarde en de Zon variëren doorheen de tijd?",
+                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat zou dan een beter antwoord zijn denk je? Met hoeveel procent kan de afstand tussen de Aarde en de Zon variëren doorheen de tijd (laat ons zeggen: doorheen een jaar)?",
                     "inputType": "number",
                     "validators": [
                         {
