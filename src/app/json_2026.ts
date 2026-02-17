@@ -1210,6 +1210,7 @@ export const json = {
                     "name": "Afstanden_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    //"defaultValueExpression": "{firstguess}",
                     "validators": [
                         {
                             "type": "numeric",
@@ -1361,6 +1362,7 @@ export const json = {
                     "name": "Groottes_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    //"defaultValueExpression": "{firstguesssize}",
                     "validators": [
                         {
                             "type": "numeric",
@@ -1375,6 +1377,7 @@ export const json = {
                     "name": "Extra_vraag_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
+                    //"defaultValueExpression": "{firstguessdistance}",
                     "validators": [
                         {
                             "type": "numeric",
@@ -2552,7 +2555,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon3",
-                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op haar verste en dichtste posities). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op haar verste en dichtste posities doorheen het jaar). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -2910,7 +2913,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun3",
-                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Zon, links de Aarde op zijn verste en dichtste posities). Zoals het tekstvak hierboven aangeeft, zou de Aarde eigenlijk nog kleiner getekend moeten worden. We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Zon, links de Aarde op zijn verste en dichtste posities doorheen het jaar). Zoals het tekstvak hierboven aangeeft, zou de Aarde eigenlijk nog kleiner getekend moeten worden. We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",

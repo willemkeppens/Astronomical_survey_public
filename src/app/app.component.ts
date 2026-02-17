@@ -655,6 +655,7 @@ currentQuestionName: string = '';
       options.name === 'Afstanden_12bis'
     ) {
       this.currentSize = value;
+      this.surveyModel.setVariable('firstguess', value);
       if (options.name === 'Afstanden_12bis') {
         this.visualisationService.triggerVisualisation(
           this.currentSize,
@@ -669,6 +670,7 @@ currentQuestionName: string = '';
       options.name === 'Extra_vraag_23' ||
       options.name === 'Extra_vraag_12'
     ) {
+      this.surveyModel.setVariable('firstguessdistance', value);
       changeGlobal4(value)
       console.log(aardestussen)
       console.log(eerstereistijd)
@@ -831,6 +833,7 @@ currentQuestionName: string = '';
       options.name === 'Groottes_12' ||
       options.name === 'Groottes_12bis'
     ) {
+      this.surveyModel.setVariable('firstguesssize', value);
       console.log('test')
       this.currentSize = value;
       if (options.name === 'Groottes_12bis') {
