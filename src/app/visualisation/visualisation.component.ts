@@ -287,7 +287,7 @@ ball3Size: Record<string, string> = {};
         this.box3Size = 1 + 'px';
         if (commentnr === 1) {
           this.comment =
-            'Correcte schaalmodel van de Aarde met de Zon.\n' +
+            'CORRECTE schaalmodel van de Aarde met de Zon.\n' +
             'Opmerking: de twee LINKSE bollen zou eigenlijk nog kleiner moeten zijn.';}
         else {
         this.comment = 'Opmerking: op basis van je antwoorden zou de twee LINKSE bollen eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';}
@@ -314,7 +314,7 @@ ball3Size: Record<string, string> = {};
     }
 
     if (commentnr === 2) {
-      this.comment = 'Correcte schaalmodel van de Aarde en de Maan'
+      this.comment = 'CORRECTE schaalmodel van de Aarde en de Maan'
     }
 
     if (percent < 1) {

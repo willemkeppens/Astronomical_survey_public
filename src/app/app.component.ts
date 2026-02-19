@@ -654,9 +654,18 @@ currentQuestionName: string = '';
       options.name === 'Afstanden_12' ||
       options.name === 'Afstanden_12bis'
     ) {
+      const value = options.value;
       this.currentSize = value;
-      this.surveyModel.setVariable('firstguess', value);
-      if (options.name === 'Afstanden_12bis') {
+      //this.surveyModel.setVariable('firstguess', value);
+
+      const q2 = this.surveyModel.getQuestionByName('Afstanden_12bis');
+
+      if (q2 && !q2['isModified']) {
+        this.surveyModel.setValue('Afstanden_12bis', value);
+      }
+
+      //console.log(value)
+      if (options.name === 'Afstanden_12bis' && this.surveyModel.currentPage?.name === 'page11') {
         this.visualisationService.triggerVisualisation(
           this.currentSize,
           1,
@@ -667,40 +676,58 @@ currentQuestionName: string = '';
     }
 
     else if (
-      options.name === 'Extra_vraag_23' ||
       options.name === 'Extra_vraag_12'
     ) {
-      this.surveyModel.setVariable('firstguessdistance', value);
+      const value = options.value
       changeGlobal4(value)
-      console.log(aardestussen)
-      console.log(eerstereistijd)
+      
+      this.currentSize = value;
+
+      const q2 = this.surveyModel.getQuestionByName('Extra_vraag_12bis');
+
+      if (q2 && !q2['isModified']) {
+        this.surveyModel.setValue('Extra_vraag_12bis', value);
+      }
     }
 
     else if (
-      options.name === 'Extra_vraag_23bis'    ) {
-      changeGlobal4(value)
-      console.log(aardestussen)
-      console.log(eerstereistijd)
-      this.visualisationService.triggerVisualisation(
-          newsizeanswer, 
-          aardestussen,
-          0,
-          'size1'
-        );
-    }
-
-    else if (
-      options.name === 'Extra_vraag_12bis'
+      options.name === 'Extra_vraag_23'
     ) {
+      const value = options.value
       changeGlobal4(value)
-      console.log(aardestussen)
-      console.log(eerstereistijd)
-      this.visualisationService.triggerVisualisation(
-          newsizeanswer, 
-          aardestussen,
-          0,
-          'size2'
+      
+      this.currentSize = value;
+
+      const q2 = this.surveyModel.getQuestionByName('Extra_vraag_23bis');
+
+      if (q2 && !q2['isModified']) {
+        this.surveyModel.setValue('Extra_vraag_23bis', value);
+      }
+    }
+
+    else if (options.name === 'Extra_vraag_23bis') {
+      changeGlobal4(value)
+      if (this.surveyModel.currentPage?.name === 'page14') {
+        this.visualisationService.triggerVisualisation(
+            newsizeanswer, 
+            aardestussen,
+            0,
+            'size1'
+          );
+      }
+    }
+
+    else if (options.name === 'Extra_vraag_12bis') {
+      changeGlobal4(value)
+      if (this.surveyModel.currentPage?.name === 'page17') {
+        console.log('yup')
+        this.visualisationService.triggerVisualisation(
+            newsizeanswer, 
+            aardestussen,
+            0,
+            'size2'
         );
+      }
     }
 
 
@@ -814,36 +841,54 @@ currentQuestionName: string = '';
       options.name === 'Groottes_23' ||                                    //TRIGGER VISUALISATIE VAN GROOTTE VRAGEN
       options.name === 'Groottes_23bis'
     ) {
-      console.log('test')
-      console.log(aardestussen)
+      const value = options.value;
+      this.currentSize = value;
+      this.currentSize = value;
+
+      const q2 = this.surveyModel.getQuestionByName('Groottes_23bis');
+      if (q2 && !q2['isModified']) {
+        this.surveyModel.setValue('Groottes_23bis', value);
+      }
+
       this.currentSize = value;
       if (options.name === 'Groottes_23bis') {
         changeGlobal5(value)
-        this.visualisationService.triggerVisualisation(
-          this.currentSize, 
-          aardestussen,
-          0,
-          'size1'
-        );
+        if (this.surveyModel.currentPage?.name === 'page14') {
+          this.visualisationService.triggerVisualisation(
+            this.currentSize, 
+            aardestussen,
+            0,
+            'size1'
+          );
+        }
       }
-
     }
 
     else if (
       options.name === 'Groottes_12' ||
       options.name === 'Groottes_12bis'
     ) {
-      this.surveyModel.setVariable('firstguesssize', value);
-      console.log('test')
+      const value = options.value;
+      this.currentSize = value;
+
+      const q2 = this.surveyModel.getQuestionByName('Groottes_12bis');
+
+      if (q2 && !q2['isModified']) {
+        this.surveyModel.setValue('Groottes_12bis', value);
+      }
+
       this.currentSize = value;
       if (options.name === 'Groottes_12bis') {
         changeGlobal5(value)
-        this.visualisationService.triggerVisualisation(
-          this.currentSize,
-          aardestussen,
-          0,
-          'size2'
-        );
+        if (this.surveyModel.currentPage?.name === 'page17') {
+          console.log('yess')
+          this.visualisationService.triggerVisualisation(
+            this.currentSize,
+            aardestussen,
+            0,
+            'size2'
+          );
+        }
       }
     }
 
@@ -851,18 +896,27 @@ currentQuestionName: string = '';
       options.name === 'First_variation_moondistance' ||
       options.name === 'Second_variation_moondistance'
     ) {
-      this.currentvariation = value;
+
+      const value = options.value;
+      this.currentSize = value;
+
+      const q2 = this.surveyModel.getQuestionByName('Second_variation_moondistance');
+
+      if (q2 && !q2['isModified']) {
+        this.surveyModel.setValue('Second_variation_moondistance', value);
+      }
+
       if (options.name === 'Second_variation_moondistance') {
         changeGlobal6(value)
-        this.visualisationService.triggerVisualisation2(
-          this.currentSize,
-          aardestussen,
-          0,
-          newvariationanswer,
-          'size22'
-        );
-        console.log(value)
-        console.log(newvariationanswer)
+        if (this.surveyModel.currentPage?.name === 'second_visualisation_moondistance'){
+          this.visualisationService.triggerVisualisation2(
+            newsizeanswer,
+            aardestussen,
+            0,
+            newvariationanswer,
+            'size22'
+          );
+        }
       }
     }
 
@@ -870,18 +924,26 @@ currentQuestionName: string = '';
       options.name === 'First_variation_sundistance' ||
       options.name === 'Second_variation_sundistance'
     ) {
-      this.currentvariation = value;
+      
+      const value = options.value;
+      this.currentSize = value;
+
+      const q2 = this.surveyModel.getQuestionByName('Second_variation_sundistance');
+
+      if (q2 && !q2['isModified']) {
+        this.surveyModel.setValue('Second_variation_sundistance', value);
+      }
       if (options.name === 'Second_variation_sundistance') {
         changeGlobal6(value)
-        this.visualisationService.triggerVisualisation2(
-          this.currentSize,
-          aardestussen,
-          0,
-          newvariationanswer,
-          'size12'
-        );
-        console.log(value)
-        console.log(newvariationanswer)
+        if (this.surveyModel.currentPage?.name === 'second_visualisation_sundistance'){
+          this.visualisationService.triggerVisualisation2(
+            newsizeanswer,
+            aardestussen,
+            0,
+            newvariationanswer,
+            'size12'
+          );
+        }
       }
     }
 
@@ -974,15 +1036,25 @@ currentQuestionName: string = '';
       this.updateQuestionTitles3(value, 'Zekerheid_afstanden_12')
     } else if (options.name === 'Afstanden_12bis') {
       this.updateQuestionTitles3(value, 'Zekerheid_afstanden_12bis')
-    } else if (options.name === 'Groottes_23') {
-      this.updateQuestionTitles3(value, 'Zekerheid_groottes_23')
-    } else if (options.name === 'Groottes_23bis') {
-      this.updateQuestionTitles3(value, 'Zekerheid_groottes_23bis')
-    } else if (options.name === 'Groottes_12') {
-      this.updateQuestionTitles3(value, 'Zekerheid_groottes_12')
-    } else if (options.name === 'Groottes_12bis') {
-      this.updateQuestionTitles3(value, 'Zekerheid_groottes_12bis')
-    }
+    } else if (options.name === 'First_variation_moondistance') {
+      this.updateQuestionTitles30(value, 'Zekerheid_variatie_maanafstand')
+    } else if (options.name === 'Second_variation_moondistance') {
+      this.updateQuestionTitles30(value, 'Zekerheid_variatie_maanafstandbis')
+    } else if (options.name === 'First_variation_sundistance') {
+      this.updateQuestionTitles30(value, 'Zekerheid_variatie_zonafstand')
+    } else if (options.name === 'Second_variation_sundistance') {
+      this.updateQuestionTitles30(value, 'Zekerheid_variatie_zonafstandbis')
+    } 
+    
+    //else if (options.name === 'Groottes_23') {
+      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_23')
+    //} else if (options.name === 'Groottes_23bis') {
+      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_23bis')
+    //} else if (options.name === 'Groottes_12') {
+      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_12')
+    //} else if (options.name === 'Groottes_12bis') {
+      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_12bis')
+    //}
   }
 
   //UITSCHRIJVEN VAN AFSTANDEN VRAGEN FORMULERING
@@ -1020,7 +1092,7 @@ currentQuestionName: string = '';
         question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
 
       this.surveyModel.getQuestionByName(
-        question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+        question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
     
       } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(
@@ -1181,8 +1253,8 @@ currentQuestionName: string = '';
       this.surveyModel.getQuestionByName(question1).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
       this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
       this.surveyModel.getQuestionByName(question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
-      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De gele bol rechts stelt hier de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
-      this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De gele bol rechts stelt hier nog steeds de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoorden op schaal uittekenen, dan ziet dat er zo uit. De gele bol rechts stelt hier de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+      this.surveyModel.getQuestionByName(question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De gele bol rechts stelt hier nog steeds de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoorden hierboven aan totdat je tevreden bent over de tekening.`;
     
     } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(question1).title = `Du angav nyss att ${value[value2]} är mindre än ${value[value1]}. Enligt dig, hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}?`;
@@ -1208,8 +1280,8 @@ currentQuestionName: string = '';
       this.surveyModel.getQuestionByName(question1).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
       this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
       this.surveyModel.getQuestionByName(question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
-      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. De blauwe bol rechts stelt hier de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
-      this.surveyModel.getQuestionByName(question4).title = `Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De blauwe bol rechts stelt hier nog steeds de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
+      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoorden op schaal uittekenen, dan ziet dat er zo uit. De blauwe bol rechts stelt hier de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
+      this.surveyModel.getQuestionByName(question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De blauwe bol rechts stelt hier nog steeds de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoorden hierboven aan totdat je tevreden bent over de tekening.`;
     
     } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(question1).title = `Du angav nyss att ${value[value2]} är mindre än ${value[value1]}. Enligt dig, hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}?`;
@@ -1224,6 +1296,20 @@ currentQuestionName: string = '';
   updateQuestionTitles3(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
     const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
     const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
+    if (taal === "English") {
+      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+    } else if (taal === "Nederlands") {
+      this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net ${value} op de vorige vraag. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+      //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
+    }
+  }
+
+  updateQuestionTitles30(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
+    const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
+    let maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : Number((value * 1.5).toFixed(1)));
+    if (maxValue > 100) {maxValue = 100}
     if (taal === "English") {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
@@ -1310,22 +1396,26 @@ currentQuestionName: string = '';
         'distance'
       );
     }
-    if (object.name === 'page13') {
+    if (object.name === 'page13' || object.name == 'page14') {
       this.visualisationService.triggerVisualisation(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
         'size1'
       )
     }
-    if (object.name === 'page16') {
+    if (object.name === 'page16' || object.name === 'page17') {
       this.visualisationService.triggerVisualisation(
-        this.currentSize,
+        //this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
-        'size2'
+        'size2',
       )
+      console.log(newsizeanswer, aardestussen)
     }
+
+
     if (object.name === 'page28') {
       this.visualisationService.triggerVisualisation(
         this.reistijdratio,
@@ -1345,7 +1435,7 @@ currentQuestionName: string = '';
 
     if (object.name === 'variation_moon_inputpage') {
       this.visualisationService.triggerVisualisation(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
         'size2'
@@ -1354,60 +1444,61 @@ currentQuestionName: string = '';
 
     if (object.name === 'variation_sun_inputpage') {
       this.visualisationService.triggerVisualisation(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
         'size1'
       )
     }
 
-    if (object.name === 'first_visualisation_moondistance') {
+    if (object.name === 'first_visualisation_moondistance' || object.name === 'second_visualisation_moondistance') {
       this.visualisationService.triggerVisualisation2(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
-        this.currentvariation,
+        newvariationanswer,
         'size22'
       )
     }
 
-    if (object.name === 'first_visualisation_sundistance') {
+    if (object.name === 'first_visualisation_sundistance' || object.name === 'second_visualisation_sundistance') {
       this.visualisationService.triggerVisualisation2(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
-        this.currentvariation,
+        newvariationanswer,
         'size12'
       )
     }
       
 
-    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'variation_moon_inputpage' && object.name !== 'variation_sun_inputpage') {
+    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page14' && object.name !== 'page16' && object.name !== 'page17' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'variation_moon_inputpage' && object.name !== 'variation_sun_inputpage') {
       this.visualisationService.triggerHideVisualisation();
     }
+    
 
-    if (object.name === 'first_visualisation_moondistance') {
+    if (object.name === 'first_visualisation_moondistance'|| object.name === 'second_visualisation_moondistance') {
       this.visualisationService.triggerVisualisation2(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
-        this.currentvariation,
+        newvariationanswer,
         'size22'
       )
     }
 
-    if (object.name === 'first_visualisation_sundistance') {
+    if (object.name === 'first_visualisation_sundistance' || object.name === 'second_visualisation_sundistance') {
       this.visualisationService.triggerVisualisation2(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
-        this.currentvariation,
+        newvariationanswer,
         'size12'
       )
     }
       
 
-    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page16' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'first_visualisation_moondistance' && object.name !== 'first_visualisation_sundistance' && object.name !== 'variation_moon_inputpage' && object.name !== 'variation_sun_inputpage') {
+    if (object.name !== 'page4' && object.name !== 'page7' && object.name !== 'page10' && object.name !== 'page13' && object.name !== 'page14' && object.name !== 'page16' && object.name !== 'page17' && object.name !== 'page19' && object.name !== 'page22' && object.name !== 'page25' && object.name !== 'page28' && object.name !== 'page31' && object.name !== 'first_visualisation_moondistance' && object.name !== 'second_visualisation_moondistance' && object.name !== 'first_visualisation_sundistance' && object.name !== 'second_visualisation_sundistance' && object.name !== 'variation_moon_inputpage' && object.name !== 'variation_sun_inputpage') {
       this.visualisationService.triggerHideVisualisation();
     }
   }
@@ -1483,20 +1574,20 @@ currentQuestionName: string = '';
 
     if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun2' || options.question.jsonObj.name === 'Second_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Second_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Second_image_refraction_evaluation_sun' || options.question.jsonObj.name === 'Second_otherexplanation_apparentsun') {
       this.visualisationService.triggerVisualisation2(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
-        this.currentvariation,
+        newvariationanswer,
         'size12'
       )
     }
 
       if (options.question.jsonObj.name === 'uitleg_conceptcartoon2' || options.question.jsonObj.name === 'Second_image_equator_evaluation' || options.question.jsonObj.name === 'Second_image_horizon_evaluation' || options.question.jsonObj.name === 'Second_image_elliptic_evaluation' || options.question.jsonObj.name === 'Second_image_refraction_evaluation' || options.question.jsonObj.name === 'Second_otherexplanation_apparentmoon') {
       this.visualisationService.triggerVisualisation2(
-        this.currentSize,
+        newsizeanswer,
         aardestussen,
         0,
-        this.currentvariation,
+        newvariationanswer,
         'size22'
       )
     }

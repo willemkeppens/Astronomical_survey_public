@@ -1210,7 +1210,8 @@ export const json = {
                     "name": "Afstanden_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
-                    //"defaultValueExpression": "{firstguess}",
+                    //"setValueExpression": "{firstguess}",
+                    //"setValueIf": "{Afstanden_12bis} empty or not {Afstanden_12.isModified}",
                     "validators": [
                         {
                             "type": "numeric",
@@ -1339,7 +1340,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_12",
                     "visibleIf": "{Akkoord_groottes_12} = true && {Gok_groottes_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
+                    "title": "Hoe zeker ben je van deze antwoorden?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -1362,7 +1363,8 @@ export const json = {
                     "name": "Groottes_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
-                    //"defaultValueExpression": "{firstguesssize}",
+                    //"setValueExpression": "{firstguesssize}",
+                    //"setValueIf": "{Groottes_12bis} empty or not {Groottes_12.isModified}",
                     "validators": [
                         {
                             "type": "numeric",
@@ -1377,7 +1379,8 @@ export const json = {
                     "name": "Extra_vraag_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
-                    //"defaultValueExpression": "{firstguessdistance}",
+                    //"setValueExpression": "{firstguessdistance}",
+                    //"setValueIf": "{Extra_vraag_12bis} empty or {Extra_vraag_12bis} = {firstguessdistance}",
                     "validators": [
                         {
                             "type": "numeric",
@@ -1417,7 +1420,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_groottes_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
+                    "title": "Hoe zeker ben je van deze antwoorden?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -1517,7 +1520,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstandbis",
                     "visibleIf": "{Second_variation_moondistance} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, grijze bol is de Maan op haar verste punt van de Aarde. De doorzichtige bol in het midden stelt de Maan voor op haar dichtste punt bij de Aarde. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
+                    "title": "Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, grijze bol is de Maan op haar verste punt van de Aarde. De doorzichtige bol in het midden stelt de Maan voor op haar dichtste punt bij de Aarde. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -1976,7 +1979,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_23",
                     "visibleIf": "{Akkoord_groottes_23} = true && {Gok_groottes_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
+                    "title": "Hoe zeker ben je van deze antwoorden?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -2054,7 +2057,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_groottes_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
+                    "title": "Hoe zeker ben je van deze antwoorden?",
                     "description": "(Links = heel onzeker, Rechts = heel zeker)",
                     "inputType": "range",
                     "min": "0",
@@ -2154,7 +2157,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_zonafstandbis",
                     "visibleIf": "{Second_variation_sundistance} notempty",
-                    "title": "Nu je een nieuw antwoord hebt gegeven, ziet het er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stelt de Aarde voor op zijn dichtste punt bij de Zon. Ben je nu wel akkoord met de visualisatie, of zou je je antwoord liever nog veranderen?",
+                    "title": "Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op zijn verste punt van de Zon. De doorzichtige bol in het midden stelt de Aarde voor op zijn dichtste punt bij de Zon. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
