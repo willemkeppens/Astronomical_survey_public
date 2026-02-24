@@ -1046,15 +1046,25 @@ currentQuestionName: string = '';
       this.updateQuestionTitles30(value, 'Zekerheid_variatie_zonafstandbis')
     } 
     
-    //else if (options.name === 'Groottes_23') {
-      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_23')
-    //} else if (options.name === 'Groottes_23bis') {
-      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_23bis')
-    //} else if (options.name === 'Groottes_12') {
-      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_12')
-    //} else if (options.name === 'Groottes_12bis') {
-      //this.updateQuestionTitles3(value, 'Zekerheid_groottes_12bis')
-    //}
+    else if (options.name === 'Groottes_23') {
+      this.updateQuestionTitles_certainty_sizes23(value, 'Zekerheid_groottes_23')
+    } else if (options.name === 'Groottes_23bis') {
+      this.updateQuestionTitles_certainty_sizes23(value, 'Zekerheid_groottes_23bis')
+    } else if (options.name === 'Groottes_12') {
+      this.updateQuestionTitles_certainty_sizes12(value, 'Zekerheid_groottes_12')
+    } else if (options.name === 'Groottes_12bis') {
+      this.updateQuestionTitles_certainty_sizes12(value, 'Zekerheid_groottes_12bis')
+    }
+
+        else if (options.name === 'Extra_vraag_23') {
+      this.updateQuestionTitles_certainty_distance23(value, 'Zekerheid_extravraag_23')
+    } else if (options.name === 'Extra_vraag_23bis') {
+      this.updateQuestionTitles_certainty_distance23(value, 'Zekerheid_extravraag_23bis')
+    } else if (options.name === 'Extra_vraag_12') {
+      this.updateQuestionTitles_certainty_distance12(value, 'Zekerheid_extravraag_12')
+    } else if (options.name === 'Extra_vraag_12bis') {
+      this.updateQuestionTitles_certainty_distance12(value, 'Zekerheid_extravraag_12bis')
+    }
   }
 
   //UITSCHRIJVEN VAN AFSTANDEN VRAGEN FORMULERING
@@ -1078,18 +1088,18 @@ currentQuestionName: string = '';
 
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(
-        question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' kleiner is dan de afstand '${value[value1]}'. Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}' volgens jou?`;
+        question1).title = `Je gaf daarnet aan dat de afstand '${value[value2]}' kleiner is dan de afstand '${value[value1]}'. Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}'?`;
       this.surveyModel.getQuestionByName(
         question1).description = `Voorbeeld ter verduidelijking: de afstand 'Brussel - Antwerpen' (± 50km) is ongeveer 4 keer kleiner dan de afstand 'Brussel - Amsterdam' (± 200km).`;
 
       this.surveyModel.getQuestionByName(
-        question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}'? `;
+        question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat is dan een beter antwoord? Hoeveel keer kleiner is de afstand '${value[value2]}' dan de afstand '${value[value1]}'? `;
       this.surveyModel.getQuestionByName(
         question2).description = `Voorbeeld ter verduidelijking: de afstand 'Brussel - Antwerpen' (± 50km) is ongeveer 4 keer kleiner dan de afstand 'Brussel - Amsterdam' (± 200km).`;
 
 
       this.surveyModel.getQuestionByName(
-        question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of zou je je antwoord liever nog veranderen?`;
+        question3).title = `Als we je vorige antwoord op schaal uittekenen, dan ziet het er zo uit. Het volledige lijnstuk stelt de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je akkoord met deze visualisatie, of wil je je antwoord nog veranderen?`;
 
       this.surveyModel.getQuestionByName(
         question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. Het volledige lijnstuk stelt nog steeds de afstand '${value[value1]}' voor. Het deel van het lijnstuk tussen de linkergrens en de rode streep stelt de afstand '${value[value2]}' voor. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.`;
@@ -1116,8 +1126,8 @@ currentQuestionName: string = '';
 
   updateQuestionTitlesaantaltussen(value:any, question1:string, question2: string, value1:number, value2:number) {
     if (taal === "Nederlands") {
-      this.surveyModel.getQuestionByName(question1).title = `Hoeveer keer past de ${value[value1]} in de afstand tussen de ${value[value2]} en de ${value[value1]} denk je?`;
-      this.surveyModel.getQuestionByName(question2).title = `Hier kan je een nieuw antwoord geven op de vraag: Hoeveer keer past de ${value[value1]} in de afstand tussen de ${value[value2]} en de ${value[value1]} denk je?`;
+      this.surveyModel.getQuestionByName(question1).title = `Hoeveer keer past de ${value[value1]} maximaal in de afstand tussen de ${value[value2]} en de ${value[value1]}?`;
+      this.surveyModel.getQuestionByName(question2).title = `Hier kan je een nieuw antwoord geven op de vraag: Hoeveer keer past de ${value[value1]} maximaal in de afstand tussen de ${value[value2]} en de ${value[value1]}?`;
     }
   }
 
@@ -1249,12 +1259,12 @@ currentQuestionName: string = '';
       this.surveyModel.getQuestionByName(question4).title = `Now that you've given a new answer, this is what it looks like to scale. The large sphere on the right still represents the ${value[value1]}, and the smaller sphere on the left represents the ${value[value2]}. Do you now agree with this visualization? If not, adjust your answer above until you're satisfied with the drawing.`;
 
       } else if (taal === "Nederlands") {
-      this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]} volgens jou?`;
+      this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}?`;
       this.surveyModel.getQuestionByName(question1).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
-      this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
+      this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat is dan een beter antwoord? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
       this.surveyModel.getQuestionByName(question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
-      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoorden op schaal uittekenen, dan ziet dat er zo uit. De gele bol rechts stelt hier de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
-      this.surveyModel.getQuestionByName(question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De gele bol rechts stelt hier nog steeds de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoorden hierboven aan totdat je tevreden bent over de tekening.`;
+      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoorden op schaal uittekenen, dan ziet dat er zo uit. De gele bol rechts stelt hier de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen zijn op schaal getekend. Ben je akkoord met deze visualisatie, of wil je je antwoord nog veranderen?`;
+      this.surveyModel.getQuestionByName(question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De gele bol rechts stelt hier nog steeds de ${value[value1]} voor, en de blauwe bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen zijn op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoorden hierboven aan totdat je tevreden bent over de tekening.`;
     
     } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(question1).title = `Du angav nyss att ${value[value2]} är mindre än ${value[value1]}. Enligt dig, hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}?`;
@@ -1276,12 +1286,12 @@ currentQuestionName: string = '';
       this.surveyModel.getQuestionByName(question4).title = `Now that you've given a new answer, this is what it looks like to scale. The large sphere on the right still represents the ${value[value1]}, and the smaller sphere on the left represents the ${value[value2]}. Do you now agree with this visualization? If not, adjust your answer above until you're satisfied with the drawing.`;
 
       } else if (taal === "Nederlands") {
-      this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]} volgens jou?`;
+      this.surveyModel.getQuestionByName(question1).title = `Je gaf daarnet aan dat de ${value[value2]} kleiner is dan de ${value[value1]}. Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}?`;
       this.surveyModel.getQuestionByName(question1).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
-      this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat zou dan een beter antwoord zijn denk je? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
+      this.surveyModel.getQuestionByName(question2).title = `Als je niet akkoord bent met de vorige tekening op schaal, wat is dan een beter antwoord? Hoeveel keer kleiner is de diameter van de ${value[value2]} dan de diameter van de ${value[value1]}? `;
       this.surveyModel.getQuestionByName(question2).description = `Voorbeeld ter verduidelijking: de diameter van een tennisbal (± 6cm) is ongeveer 4 keer kleiner dan de diameter van een basketbal (± 24cm).`;
-      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoorden op schaal uittekenen, dan ziet dat er zo uit. De blauwe bol rechts stelt hier de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je akkoord met deze visualisatie, of zou je je antwoord liever toch nog veranderen?`;
-      this.surveyModel.getQuestionByName(question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De blauwe bol rechts stelt hier nog steeds de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen is op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoorden hierboven aan totdat je tevreden bent over de tekening.`;
+      this.surveyModel.getQuestionByName(question3).title = `Als we je vorige antwoorden op schaal uittekenen, dan ziet dat er zo uit. De blauwe bol rechts stelt hier de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen zijn op schaal getekend. Ben je akkoord met deze visualisatie, of wil je je antwoord nog veranderen?`;
+      this.surveyModel.getQuestionByName(question4).title = `Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De blauwe bol rechts stelt hier nog steeds de ${value[value1]} voor, en de grijze bol links stelt de ${value[value2]} voor. Zowel de groottes van de bollen als de afstand ertussen zijn op schaal getekend. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoorden hierboven aan totdat je tevreden bent over de tekening.`;
     
     } else if (taal === "Swedish") {
       this.surveyModel.getQuestionByName(question1).title = `Du angav nyss att ${value[value2]} är mindre än ${value[value1]}. Enligt dig, hur många gånger mindre är diametern på ${value[value2]} än diametern på ${value[value1]}?`;
@@ -1306,6 +1316,57 @@ currentQuestionName: string = '';
     }
   }
 
+    updateQuestionTitles_certainty_sizes12(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
+    const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
+    const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
+    if (taal === "English") {
+      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+    } else if (taal === "Nederlands") {
+      this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de diameter van de Maan ${value} keer kleiner is dan die van de Aarde. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+      //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
+    }
+  }
+
+    updateQuestionTitles_certainty_distance12(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
+    const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
+    const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
+    if (taal === "English") {
+      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+    } else if (taal === "Nederlands") {
+      this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de Aarde maximaal ${value} keer in de afstand tussen de Aarde en de Maan past. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+      //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
+    }
+  }
+
+      updateQuestionTitles_certainty_sizes23(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
+    const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
+    const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
+    if (taal === "English") {
+      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+    } else if (taal === "Nederlands") {
+      this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de diameter van de Aarde ${value} keer kleiner is dan die van de Zon. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+      //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
+    }
+  }
+
+    updateQuestionTitles_certainty_distance23(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
+    const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
+    const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
+    if (taal === "English") {
+      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+    } else if (taal === "Nederlands") {
+      this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de Zon maximaal ${value} keer in de afstand tussen de Aarde en de Zon past. Hoe zeker ben je ervan dat het exact juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
+      //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
+    } else if (taal === "Swedish") {
+      this.surveyModel.getQuestionByName(question1).title = `Du svarade just ${value} på den föregående frågan. Hur säker är du på att det exakt rätta svaret ligger mellan ${minValue} och ${maxValue}?`;
+    }
+  }
   updateQuestionTitles30(value: number, question1: string) {        //UITSCHRIJVEN VAN ZEKERHEID VRAAG 
     const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
     let maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : Number((value * 1.5).toFixed(1)));
