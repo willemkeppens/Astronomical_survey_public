@@ -16,7 +16,7 @@ export const json = {
                     "type": "text",
                     "name": "Naam",
                     "title": "Naam:",
-                    //"isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "text",
@@ -30,7 +30,7 @@ export const json = {
                             "text": "Voer een leeftijd groter dan 0 in."
                         }
                     ],
-                    //"isRequired": true
+                    "isRequired": true
 
                 },
                 {
@@ -44,25 +44,25 @@ export const json = {
                         "Zeg ik liever niet",
                     ],
                     "otherText": "F",
-                    //"isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "School",
                     "title": "Naar welke school ga je?",
-                    //"isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Studierichting",
                     "title": "Welke studierichting volg je op school?",
-                    //"isRequired": true
+                    "isRequired": true
                 },
                 {
                     "type": "comment",
                     "name": "Astronomie",
                     "title": "Heb je ooit iets over sterrenkunde geleerd op school? Zo ja, wat en wanneer?",
-                    //"isRequired": true
+                    "isRequired": true
                 }
             ],
             "description": "Inleiding",
@@ -82,7 +82,8 @@ export const json = {
                 "Nee, dat varieert afhankelijk van waar op Aarde je staat",
                 "Nee, dat varieert afhankelijk van waar aan de hemel je de Maan ziet",
                 "Nee, wegens een andere reden"
-              ]
+              ],
+              "isRequired": true
             }
             ]
         },
@@ -95,6 +96,7 @@ export const json = {
                 "name": "Initial_question_apparentmoon_explain",
                 "title": "Leg je vorige antwoord uit: hoe komt het dat de schijnbare grootte van de Maan varieert? Maak eventueel een schets in het canvas hieronder.",
                 "visibleIf": "{Initial_question_apparentmoon} notempty",
+                "isRequired": true
             },
             {
                 "type": "html",
@@ -121,7 +123,8 @@ export const json = {
                 "Nee, dat varieert afhankelijk van waar op Aarde je staat",
                 "Nee, dat varieert afhankelijk van waar aan de hemel je de Zon ziet",
                 "Nee, wegens een andere reden"
-              ]
+              ],
+              "isRequired": true
             },
         ],
     },
@@ -134,6 +137,7 @@ export const json = {
                 "name": "Initial_question_apparentsun_explain",
                 "title": "Leg je vorige antwoord uit: hoe komt het dat de schijnbare grootte van de Zon varieert? Maak eventueel een schets in het canvas hieronder.",
                 "visibleIf": "{Initial_question_apparentsun} notempty",
+                "isRequired": true
             },
             {
                 "type": "html",
