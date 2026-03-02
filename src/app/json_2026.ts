@@ -81,7 +81,8 @@ export const json = {
                 "Nee, dat varieert doorheen de tijd",
                 "Nee, dat varieert afhankelijk van waar op Aarde je staat",
                 "Nee, dat varieert afhankelijk van waar aan de hemel je de Maan ziet",
-                "Nee, wegens een andere reden"
+                "Nee, wegens een andere reden",
+                "Ik weet het echt niet"
               ],
               "isRequired": true
             }
@@ -122,7 +123,8 @@ export const json = {
                 "Nee, dat varieert doorheen de tijd",
                 "Nee, dat varieert afhankelijk van waar op Aarde je staat",
                 "Nee, dat varieert afhankelijk van waar aan de hemel je de Zon ziet",
-                "Nee, wegens een andere reden"
+                "Nee, wegens een andere reden",
+                "Ik weet het echt niet"
               ],
               "isRequired": true
             },
@@ -1493,7 +1495,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_moondistance",
-                    "title": "Als dit de maximale afstand tussen de Aarde en de Maan is, met hoeveel procent kan die dan afnemen (doorheen een maand) om de minimale afstand te bekomen?",
+                    "title": "Als dit de maximale afstand tussen de Aarde en de Maan is, met hoeveel procent kan die dan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1555,7 +1557,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_moondistance",
-                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Maan afnemen (doorheen een maand) om de minimale afstand te bekomen?",
+                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Maan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2176,7 +2178,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_sundistance",
-                    "title": "Als dit de maximale afstand tussen de Aarde en de Zon is, met hoeveel procent kan die dan afnemen (doorheen een jaar) om de minimale afstand te bekomen?",
+                    "title": "Als dit de maximale afstand tussen de Aarde en de Zon is, met hoeveel procent kan die dan afnemen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2238,7 +2240,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_sundistance",
-                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Zon afnamen (doorheen een jaar) om de minimale afstand te bekomen?",
+                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Zon afnamen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2655,7 +2657,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon3",
-                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op haar maximale en minimale afstanden doorheen het jaar). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op haar maximale en minimale afstanden doorheen een maand). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -3003,7 +3005,7 @@ export const json = {
                 }
             ],
             "description": "Deel 4/4",
-            "title": "Verklarin(en) Maan met correcte schaalmodel",
+            //"title": "Verklarin(en) Maan met correcte schaalmodel",
 
         },
 
@@ -3362,7 +3364,7 @@ export const json = {
                 }
             ],
             "description": "Deel 4/4",
-            "title": "Verklaring(en) Zon met correcte schaalmodel",
+            //"title": "Verklaring(en) Zon met correcte schaalmodel",
         },
 
 /*

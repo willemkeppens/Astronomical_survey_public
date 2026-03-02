@@ -1371,6 +1371,7 @@ currentQuestionName: string = '';
     const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
     let maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : Number((value * 1.5).toFixed(1)));
     if (maxValue > 100) {maxValue = 100}
+    if (maxValue === 0) {maxValue = 2}
     if (taal === "English") {
       this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
