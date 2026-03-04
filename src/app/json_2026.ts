@@ -10,7 +10,7 @@ export const json = {
                 {
                     "type": "expression",
                     "name": "Info_scherm_start",
-                    "title": "In deze enquête willen we graag jouw kennis over astronomie meten. De resultaten van deze test worden volledig anoniem verwerkt. Jouw naam zal dus nooit gedeeld worden, ook niet met je leraar. Er zijn ook geen foute antwoorden, zolang je maar aangeeft wat je zelf denkt. Als er bepaalde zaken niet duidelijk zijn doorheen de test, kan je altijd om hulp vragen aan de toezichthouder."
+                    "title": "In deze enquête willen we graag jouw kennis over astronomie meten. De resultaten worden volledig anoniem verwerkt. Jouw naam zal dus nooit gedeeld worden, ook niet met je leraar. We zijn in deze test enkel geïnteresseerd in wat jij zelf denkt. Als er onduidelijkheden zijn, kan je altijd om hulp vragen aan de toezichthouder."
                   },
                 {
                     "type": "text",
@@ -157,7 +157,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon1",
-                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg de leerlingen ook om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg hen ook om hun antwoord met een schets te verduidelijken. Ze moesten zich daarbij geen zorgen moesten maken over de juistheid van de schaal in de schets. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -167,7 +167,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_moonsize_variation1",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
                     "choices": [
                       {
                         "value": "equator",
@@ -217,7 +217,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -236,7 +236,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_equator_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet.",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet.",
                     "hideNumber": true,
                 },
                 {
@@ -290,7 +290,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -309,7 +309,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_horizon_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
                 },
                 {
                     "type": "html",
@@ -362,7 +362,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -381,7 +381,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_elliptic_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
                 },
                 {
                     "type": "html",
@@ -434,7 +434,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -453,7 +453,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_refraction_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
                 },
                 {
                     "type": "html",
@@ -513,7 +513,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun1",
-                "title": "De leerkracht vroeg de leerlingen ook of ze dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg de leerlingen om eventueel een schets te maken om hun antwoord te verduidelijken, waarbij ze zich geen zorgen moesten maken over de juistheid van de schaal in de tekening. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "De leerkracht vroeg de leerlingen ook of ze dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg hen ook om hun antwoord met een schets te verduidelijken. Ze moesten zich daarbij geen zorgen maken over de juistheid van de schaal in de schets. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -523,7 +523,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_sunsize_variation1",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
                     "choices": [
                       {
                         "value": "equator",
@@ -572,7 +572,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -591,7 +591,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_equator_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
                     "hideNumber": true,
                 },
                 {
@@ -645,7 +645,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_hemisphere_evaluation",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'hemisphere'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -664,7 +664,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_hemisphere_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
                 },
                 {
                     "type": "html",
@@ -717,7 +717,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_elliptic_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -736,7 +736,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_elliptic_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
                 },
                 {
                     "type": "html",
@@ -789,7 +789,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_refraction_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)?",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -808,7 +808,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_refraction_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
                 },
                 {
                     "type": "html",
@@ -900,18 +900,21 @@ export const json = {
             "description": "Deel 3/4",
         },
 
-        /*
+        
         {
             "name": "page200",
+            "visibleIf": "{juiste_rangschikking_groottes} = true",
             "elements": [
              {
               "type": "expression",
               "name": "Info_scherm_afstanden_fracties",
-              "title": "In de volgende vragen gaan we wat dieper in op je vorige rangschikking over afstanden tussen verschillende objecten in de ruimte. Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat afstand X veel groter was dan afstand Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
+              "title": "In het vervolg van de test gaan we wat dieper in op je ideeën over afstanden en groottes in de ruimte. Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
+              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat object X veel groter was dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
             },
             ]
         },
+
+        /*
         //DISTANCES 3 VERSUS 4 (1)
         {
             "name": "page3",
@@ -1239,7 +1242,7 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",    //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",    //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_afstanden_12bis}"
                         }
                     ]
@@ -1432,7 +1435,7 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_groottes_12bis}"
                         }
                     ]
@@ -1495,7 +1498,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_moondistance",
-                    "title": "Als dit de maximale afstand tussen de Aarde en de Maan is, met hoeveel procent kan die dan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
+                    "title": "Als dit de maximale afstand tussen de Aarde en de Maan is, met hoeveel procent kan die dan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Maan helemaal tot tegen de Aarde kan komen, vul dan 100 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1517,7 +1520,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstand",
-                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse donkergrijze bol is de Maan op haar maximale afstand van de Aarde. De doorzichtige bol in het midden stelt de Maan voor op haar minimale afstand van de Aarde. Ben je akkoord met deze tekening op schaal, of wil je je vorige antwoord nog veranderen?",
+                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse donkergrijze bol is de Maan op haar maximale afstand van de Aarde. De doorzichtige bol rechts daarvan stelt de Maan voor op haar minimale afstand van de Aarde. Ga je akkoord met deze tekening op schaal, of wil je je vorige antwoord nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -1557,7 +1560,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_moondistance",
-                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Maan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
+                    "title": "Als je niet akkoord gaat met de vorige voorstelling, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Maan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Maan helemaal tot tegen de Aarde kan komen, vul dan 100 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1573,7 +1576,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstandbis",
                     "visibleIf": "{Second_variation_moondistance} notempty",
-                    "title": "Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, donkergrijze bol is de Maan op haar maximale afstand van de Aarde. De doorzichtige bol in het midden stelt de Maan voor op haar minimale afstand van de Aarde. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
+                    "title": "Wanneer je een nieuw antwoord ingeeft (en op enter drukt), zie je de voorstelling hierboven veranderen. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, donkergrijze bol is de Maan op haar maximale afstand van de Aarde. De doorzichtige bol rechts daarvan stelt de Maan voor op haar minimale afstand van de Aarde. Ga je nu wel akkoord met deze voorstelling? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -1581,7 +1584,7 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de voorstelling. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_variatie_maanafstandbis}"
                         }
                     ]
@@ -1620,7 +1623,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon2",
-                "title": "We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, met de relatieve groottes van Aarde en Maan in gedachten. We blijven het Aarde-Maan systeem hierboven ook tonen als geheugensteuntje (zoom in indien nodig)."
+                "title": "Hierboven blijven we het schaalmodel van het Aarde-Maan systeem tonen, op basis van de relatieve afstanden en groottes die je net aangaf. We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, met je schaalmodel van de Aarde en de Maan in gedachten (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -1630,7 +1633,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_moonsize_variation2",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
                     "choices": [
                       {
                         "value": "equator",
@@ -1680,7 +1683,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1699,7 +1702,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_equator_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet."
                 },
                 {
                     "type": "html",
@@ -1752,7 +1755,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1771,7 +1774,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_horizon_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
                 },
                 {
                     "type": "html",
@@ -1824,7 +1827,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1843,7 +1846,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_elliptic_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou te zien zijn wanneer ze dichtbij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou te zien zijn wanneer ze dichtbij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
                 },
                 {
                     "type": "html",
@@ -1896,7 +1899,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effet)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effet)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -1915,7 +1918,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_refraction_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
                 },
                 {
                     "type": "html",
@@ -2115,7 +2118,7 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_groottes_23bis}"
                         }
                     ]
@@ -2178,7 +2181,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_sundistance",
-                    "title": "Als dit de maximale afstand tussen de Aarde en de Zon is, met hoeveel procent kan die dan afnemen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
+                    "title": "Als dit de maximale afstand tussen de Aarde en de Zon is, met hoeveel procent kan die dan afnemen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Aarde helemaal tot tegen de Zon kan komen, vul dan 100 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2200,7 +2203,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_variatie_zonafstand",
-                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse blauwe bol is de Aarde op haar maximale afstand van de Zon. De doorzichtige bol in het midden stelt de Aarde voor op haar minimale afstand van de Zon. Ben je akkoord met deze tekening op schaal, of wil je je vorige antwoord nog veranderen?",
+                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse blauwe bol is de Aarde op haar maximale afstand van de Zon. De doorzichtige bol rechts daarvan stelt de Aarde voor op haar minimale afstand van de Zon. Ga je akkoord met deze tekening op schaal, of wil je je vorige antwoord nog veranderen?",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -2240,7 +2243,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_sundistance",
-                    "title": "Als je niet akkoord bent met de vorige visualisatie, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Zon afnamen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in.",
+                    "title": "Als je niet akkoord gaat met de vorige voorstelling, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Zon afnamen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Aarde helemaal tot tegen de Zon kan komen, vul dan 100 in.",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2256,7 +2259,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_zonafstandbis",
                     "visibleIf": "{Second_variation_sundistance} notempty",
-                    "title": "Wanneer je een nieuw antwoord ingeeft, zie je de visualisatie hierboven veranderen. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op haar maximale afstand van de Zon. De doorzichtige bol in het midden stelt de Aarde voor op haar minimale afstand van de Zon. Ben je nu wel akkoord met deze visualisatie? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
+                    "title": "Wanneer je een nieuw antwoord ingeeft (en op enter drukt), zie je de voorstelling hierboven veranderen. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op haar maximale afstand van de Zon. De doorzichtige bol rechts daarvan stelt de Aarde voor op haar minimale afstand van de Zon. Ga je nu wel akkoord met deze voorstelling? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
                     "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
                     "labelTrue": "Akkoord",
                     "labelFalse": "Veranderen",
@@ -2264,7 +2267,7 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_variatie_zonafstandbis}"
                         }
                     ]
@@ -2302,7 +2305,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun2",
-                "title": "We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, met de relatieve groottes van Aarde en Zon in gedachten. We blijven het Aarde-Zon systeem hierboven ook tonen als geheugensteuntje (zoom in indien nodig)."
+                "title": "Hierboven blijven we het schaalmodel van het Aarde-Zon systeem tonen, op basis van de relatieve afstanden en groottes die je net aangaf. We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, met je schaalmodel van de Aarde en de Zon in gedachten (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
@@ -2312,7 +2315,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_sunsize_variation2",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
                     "choices": [
                       {
                         "value": "equator",
@@ -2361,7 +2364,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2380,7 +2383,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_equator_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
                     "hideNumber": true,
                 },
                 {
@@ -2434,7 +2437,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_hemisphere_evaluation",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'hemisphere'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2453,7 +2456,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_hemisphere_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
                 },
                 {
                     "type": "html",
@@ -2506,7 +2509,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_elliptic_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde dichter bij staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2525,7 +2528,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_elliptic_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
                 },
                 {
                     "type": "html",
@@ -2578,7 +2581,7 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_refraction_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2597,7 +2600,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_refraction_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
                 },
                 {
                     "type": "html",
@@ -2667,7 +2670,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_moonsize_variation3",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
                     "choices": [
                       {
                         "value": "equator",
@@ -2718,7 +2721,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent dan als je bij de noordpool staat). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2737,7 +2740,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_equator_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. Iemand op de evenaar zou de rechtse Maan zien wanneer iemand op de noordpool de linkse Maan ziet."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Iemand op de evenaar zou de rechtse Maan zien wanneer iemand op de noordpool de linkse Maan ziet."
                 },
                 {
                     "type": "html",
@@ -2790,7 +2793,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2809,7 +2812,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_horizon_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
                 },
                 {
                     "type": "html",
@@ -2862,7 +2865,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2881,7 +2884,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_elliptic_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
                 },
                 {
                     "type": "html",
@@ -2934,7 +2937,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -2953,7 +2956,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_refraction_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
                 },
                 {
                     "type": "html",
@@ -3025,7 +3028,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_sunsize_variation3",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden als je dat wilt.",
+                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
                     "choices": [
                       {
                         "value": "equator",
@@ -3076,7 +3079,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -3095,7 +3098,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_equator_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
                     "hideNumber": true,
                 },
                 {
@@ -3149,7 +3152,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_hemisphere_evaluation",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'hemisphere'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -3168,7 +3171,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_hemisphere_evaluation} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
                 },
                 {
                     "type": "html",
@@ -3221,7 +3224,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_elliptic_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde er dichter bij staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde dichter bij staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -3240,7 +3243,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_elliptic_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
                 },
                 {
                     "type": "html",
@@ -3293,7 +3296,7 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_refraction_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wilt met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -3312,7 +3315,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_refraction_evaluation_sun} notempty",
-                    "title": "Als visuele hulp geven we hiernaast even mee hoe dat verschil eruitziet. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
                 },
                 {
                     "type": "html",

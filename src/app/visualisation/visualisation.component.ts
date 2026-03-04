@@ -203,7 +203,7 @@ ball3Size: Record<string, string> = {};
             'Correcte schaalmodel van de Aarde met de Zon.\n' +
             'Opmerking: de LINKSE bol zou eigenlijk nog kleiner moeten zijn.';}
         else {
-        this.comment = 'Opmerking: op basis van je antwoorden zou de LINKSE bol eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';}
+        this.comment = 'Opmerking: op basis van je antwoorden zou de LINKSE bol eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';}
       }
       else {
         this.box1Size = size1*rescaling + 'px';
@@ -211,7 +211,7 @@ ball3Size: Record<string, string> = {};
       }
       if (size2*rescaling < 1) {
         this.box2Size = 1 + 'px';
-        this.comment = 'Opmerking: op basis van je antwoorden zouden BEIDE bollen eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';
+        this.comment = 'Opmerking: op basis van je antwoorden zouden BEIDE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';
 
       }
       else {this.box2Size = size2*rescaling + 'px'}
@@ -290,7 +290,7 @@ ball3Size: Record<string, string> = {};
             'CORRECTE schaalmodel van de Aarde met de Zon.\n' +
             'Opmerking: de twee LINKSE bollen zou eigenlijk nog kleiner moeten zijn.';}
         else {
-        this.comment = 'Opmerking: op basis van je antwoorden zou de twee LINKSE bollen eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';}
+        this.comment = 'Opmerking: op basis van je antwoorden zou de twee LINKSE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';}
       }
       else {
         this.box1Size = size1*rescaling + 'px';
@@ -299,7 +299,7 @@ ball3Size: Record<string, string> = {};
       }
       if (size2*rescaling < 1) {
         this.box2Size = 1 + 'px';
-        this.comment = 'Opmerking: op basis van je antwoorden zouden ALLE bollen eigenlijk nog kleiner moeten zijn. Maar dat betekent niet dat je antwoord daarom per se fout is.';
+        this.comment = 'Opmerking: op basis van je antwoorden zouden ALLE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';
       }
       else {
         this.box2Size = size2*rescaling + 'px'
