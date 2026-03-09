@@ -1654,7 +1654,7 @@ currentQuestionName: string = '';
       )
     }
 
-    if (options.question.jsonObj.name === 'uitleg_conceptcartoon3' || options.question.jsonObj.name === 'Third_image_equator_evaluation' || options.question.jsonObj.name === 'Third_image_horizon_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation' || options.question.jsonObj.name === 'Third_image_refraction_evaluation') {
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon3' || options.question.jsonObj.name === 'Third_image_equator_evaluation' || options.question.jsonObj.name === 'Third_image_horizon_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation' || options.question.jsonObj.name === 'Third_image_refraction_evaluation' || options.question.jsonObj.name === 'Third_otherexplanation_apparentmoon') {
       this.visualisationService.triggerVisualisation2(
         3.67,
         31.8,
@@ -1664,7 +1664,7 @@ currentQuestionName: string = '';
       )
     }
 
-    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun3' || options.question.jsonObj.name === 'Third_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Third_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Third_image_refraction_evaluation_sun') {
+    if (options.question.jsonObj.name === 'uitleg_conceptcartoon_Sun3' || options.question.jsonObj.name === 'Third_image_equator_evaluation_sun' || options.question.jsonObj.name === 'Third_image_hemisphere_evaluation' || options.question.jsonObj.name === 'Third_image_elliptic_evaluation_sun' || options.question.jsonObj.name === 'Third_image_refraction_evaluation_sun' || options.question.jsonObj.name === 'Third_otherexplanation_apparentsun') {
       this.visualisationService.triggerVisualisation2(
         109,
         109.2,

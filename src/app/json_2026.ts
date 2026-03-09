@@ -157,7 +157,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon1",
-                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg hen ook om hun antwoord met een schets te verduidelijken. Ze moesten zich daarbij geen zorgen moesten maken over de juistheid van de schaal in de schets. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg hen ook om hun antwoord met een schets te verduidelijken. Ze moesten zich daarbij geen zorgen maken over de juistheid van de schaal in de schets. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
                 },
                 {
                     "type": "html",
