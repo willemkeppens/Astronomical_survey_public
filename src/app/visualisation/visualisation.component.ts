@@ -288,9 +288,9 @@ ball3Size: Record<string, string> = {};
         if (commentnr === 1) {
           this.comment =
             'CORRECTE schaalmodel van de Aarde met de Zon.\n' +
-            'Opmerking: de twee LINKSE bollen zou eigenlijk nog kleiner moeten zijn.';}
+            'Opmerking: de twee LINKSE bollen zouden eigenlijk nog kleiner moeten zijn.';}
         else {
-        this.comment = 'Opmerking: op basis van je antwoorden zou de twee LINKSE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';}
+        this.comment = 'Opmerking: op basis van je antwoorden zouden de twee LINKSE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';}
       }
       else {
         this.box1Size = size1*rescaling + 'px';
