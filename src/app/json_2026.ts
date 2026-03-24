@@ -224,13 +224,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -297,13 +297,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -369,13 +369,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -441,13 +441,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -502,7 +502,73 @@ export const json = {
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'other_variation'",
                     "isRequired": true, 
-                }
+                },
+
+                {
+                     "type": "rating",
+                    "name": "First_image_other_evaluation",
+                    "visibleIf": "{First_otherexplanation_apparentmoon} notempty",
+                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Maan varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Maan kan worden omwille van deze reden?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_other_evaluation} notempty",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Maan op haar maximale grootte en links op haar minimale grootte."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '0'",
+                    "html": "<img id = 'moons_factor1' src='assets/moons_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '1'",
+                    "html": "<img id = 'moons_factor12' src='assets/moons_factor1,2.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '2'",
+                    "html": "<img id = 'moons_factor15' src='assets/moons_factor1,5.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '3'",
+                    "html": "<img id = 'moons_factor2' src='assets/moons_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '4'",
+                    "html": "<img id = 'moons_factor4' src='assets/moons_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '5'",
+                    "html": "<img id = 'moons_factor6' src='assets/moons_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '6'",
+                    "html": "<img id = 'moons_factor8' src='assets/moons_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation} = '7'",
+                    "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
             ],
         "description": "Deel 2/4"
 
@@ -578,14 +644,13 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -652,13 +717,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -724,13 +789,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -796,13 +861,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -857,7 +922,73 @@ export const json = {
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'other_variation'",
                     "isRequired": true, 
-                }
+                },
+
+                {
+                     "type": "rating",
+                    "name": "First_image_other_evaluation_sun",
+                    "visibleIf": "{First_otherexplanation_apparentsun} notempty",
+                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Zon varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Zon kan worden omwille van deze reden?",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{First_image_other_evaluation_sun} notempty",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Zon op haar maximale grootte en links op haar minimale grootte."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{First_image_other_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
             ],
         "description": "Deel 2/4"
 
@@ -867,7 +998,8 @@ export const json = {
         {
             "name": "page2",
             "elements": [
-                
+
+                /*
                 {
                     "type": "radiogroup",
                     "name": "rangschikking_afstanden",
@@ -882,6 +1014,7 @@ export const json = {
                     "isRequired": true,
                     "choicesOrder": "random",
                 },
+                */
                 
                 {
                     "type": "ranking",
@@ -1148,7 +1281,7 @@ export const json = {
             ]
 
         },
-        */
+        
         //DISTANCES 1 VERSUS 2 (1)
         {
             "name": "page9",
@@ -1273,7 +1406,7 @@ export const json = {
             "description": "Deel 3/4",
         },
         
-        /*
+        
         {
             "name": "page300",
             "elements": [
@@ -1690,13 +1823,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -1762,13 +1895,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -1834,13 +1967,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -1906,13 +2039,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -1967,7 +2100,73 @@ export const json = {
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'other_variation'",
                     "isRequired": true
-                }
+                },
+
+                {
+                     "type": "rating",
+                    "name": "Second_image_other_evaluation",
+                    "visibleIf": "{Second_otherexplanation_apparentmoon} notempty",
+                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Maan varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Maan kan worden omwille van deze reden? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Second_image_other_evaluation} notempty",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Maan op haar maximale grootte en links op haar minimale grootte."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '0'",
+                    "html": "<img id = 'moons_factor1' src='assets/moons_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '1'",
+                    "html": "<img id = 'moons_factor12' src='assets/moons_factor1,2.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '2'",
+                    "html": "<img id = 'moons_factor15' src='assets/moons_factor1,5.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '3'",
+                    "html": "<img id = 'moons_factor2' src='assets/moons_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '4'",
+                    "html": "<img id = 'moons_factor4' src='assets/moons_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '5'",
+                    "html": "<img id = 'moons_factor6' src='assets/moons_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '6'",
+                    "html": "<img id = 'moons_factor8' src='assets/moons_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation} = '7'",
+                    "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
             ],
             "description": "Deel 3/4",
         },
@@ -2371,13 +2570,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -2444,13 +2643,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -2516,13 +2715,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -2588,13 +2787,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -2649,7 +2848,73 @@ export const json = {
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'other_variation'",
                     "isRequired": true
-                }
+                },
+
+                {
+                     "type": "rating",
+                    "name": "Second_image_other_evaluation_apparentsun",
+                    "visibleIf": "{Second_otherexplanation_apparentsun} notempty",
+                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Zon varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Zon kan worden omwille van deze reden? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} notempty",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Zon op haar maximale grootte en links op haar minimale grootte."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Second_image_other_evaluation_apparentsun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
             ],
             "description": "Deel 3/4",
         },
@@ -2728,13 +2993,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -2800,13 +3065,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -2872,13 +3137,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -2944,13 +3209,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -3005,7 +3270,73 @@ export const json = {
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'other_variation'",
                     "isRequired": true
-                }
+                },
+
+                {
+                     "type": "rating",
+                    "name": "Third_image_other_evaluation",
+                    "visibleIf": "{Third_otherexplanation_apparentmoon} notempty",
+                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Maan varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Maan kan worden omwille van deze reden? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Third_image_other_evaluation} notempty",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Maan op haar maximale grootte en links op haar minimale grootte."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '0'",
+                    "html": "<img id = 'moons_factor1' src='assets/moons_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '1'",
+                    "html": "<img id = 'moons_factor12' src='assets/moons_factor1,2.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '2'",
+                    "html": "<img id = 'moons_factor15' src='assets/moons_factor1,5.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '3'",
+                    "html": "<img id = 'moons_factor2' src='assets/moons_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '4'",
+                    "html": "<img id = 'moons_factor4' src='assets/moons_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '5'",
+                    "html": "<img id = 'moons_factor6' src='assets/moons_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '6'",
+                    "html": "<img id = 'moons_factor8' src='assets/moons_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation} = '7'",
+                    "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
+                }, 
             ],
             "description": "Deel 4/4",
             //"title": "Verklarin(en) Maan met correcte schaalmodel",
@@ -3086,13 +3417,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -3159,13 +3490,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -3231,13 +3562,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -3303,13 +3634,13 @@ export const json = {
                     "isRequired": true, 
                     "rateValues": [
                         { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer groter" },
-                        { "value": 2, "text": "1,5 keer groter" },
-                        { "value": 3, "text": "2 keer groter" },
-                        { "value": 4, "text": "4 keer groter" },
-                        { "value": 5, "text": "6 keer groter" },
-                        { "value": 6, "text": "8 keer groter" },
-                        { "value": 7, "text": "10 keer groter" }
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
 ]
                 },
                 {
@@ -3364,7 +3695,73 @@ export const json = {
                     "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'other_variation'",
                     "isRequired": true
-                }
+                },
+
+                {
+                     "type": "rating",
+                    "name": "Third_image_other_evaluation_sun",
+                    "visibleIf": "{Third_otherexplanation_apparentsun} notempty",
+                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Zon varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Zon kan worden omwille van deze reden? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "rateMin": 0,
+                    "rateMax": 7,
+                    "rateStep": 1,
+                    "isRequired": true, 
+                    "rateValues": [
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
+                        { "value": 1, "text": "1,2 keer grotere diameter" },
+                        { "value": 2, "text": "1,5 keer grotere diameter" },
+                        { "value": 3, "text": "2 keer grotere diameter" },
+                        { "value": 4, "text": "4 keer grotere diameter" },
+                        { "value": 5, "text": "6 keer grotere diameter" },
+                        { "value": 6, "text": "8 keer grotere diameter" },
+                        { "value": 7, "text": "10 keer grotere diameter" }
+]
+                },
+                {
+                    "type": "expression",
+                    "visibleIf": "{Third_image_other_evaluation_sun} notempty",
+                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Zon op haar maximale grootte en links op haar minimale grootte."
+                },
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '0'",
+                    "html": "<img id = 'suns_factor1' src='assets/suns_factor1.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '1'",
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                },   
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '2'",
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '3'",
+                    "html": "<img id = 'suns_factor2' src='assets/suns_factor2.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '4'",
+                    "html": "<img id = 'suns_factor4' src='assets/suns_factor4.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '5'",
+                    "html": "<img id = 'suns_factor6' src='assets/suns_factor6.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '6'",
+                    "html": "<img id = 'suns_factor8' src='assets/suns_factor8.png' style='max-width:100%;' />"
+                }, 
+                {
+                    "type": "html",
+                    "visibleIf": "{Third_image_other_evaluation_sun} = '7'",
+                    "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
+                }, 
             ],
             "description": "Deel 4/4",
             //"title": "Verklaring(en) Zon met correcte schaalmodel",
