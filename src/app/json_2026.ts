@@ -3,6 +3,40 @@ export const json = {
     "widthMode": "static",
     "width": "900px",
     "pages": [
+        {
+            "name": "consentpage",
+            "elements": [
+                
+                {
+                "type": "html",
+                "name": "consentpage",
+                "html": "<iframe src='assets/consent.html' style='width:100%; height:80vh; border:none;'></iframe>"                
+                },
+
+                {
+                    "type": "radiogroup",
+                    "name": "contactinfo",
+                    "title": "Ik wil graag op de hoogte gehouden worden van de resultaten van dit onderzoek.",
+                    "choices": ["Ja", "Nee"]
+                },
+
+                {
+                    "type" : "text",
+                    "name" : "email",
+                    "title" : "Vul hieronder je emailadres in. Dit emailadres zal enkel gebruikt worden om de resultaten van het onderzoek te communiceren.",
+                    "visibleIf": "{contactinfo} contains Ja",
+                },
+
+                {
+                    "type" : "checkbox",
+                    "name" : "toestemming",
+                    "title" : "Ik heb bovenstaande informatie gelezen en begrepen en heb antwoord gekregen op al mijn vragen betreffende deze studie. Ik stem toe om deel te nemen.",
+                    "choices" : ["Ik stem toe."],
+                    "isRequired": true,
+                }
+
+            ]
+        },
 
         {
             "name": "page1",
