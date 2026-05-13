@@ -678,6 +678,7 @@ export const json = {
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
+                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
                         { "value": 1, "text": "1,2 keer grotere diameter" },
                         { "value": 2, "text": "1,5 keer grotere diameter" },
                         { "value": 3, "text": "2 keer grotere diameter" },
