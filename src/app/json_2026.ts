@@ -16,22 +16,22 @@ export const json = {
                 {
                     "type": "radiogroup",
                     "name": "contactinfo",
-                    "title": "Ik wil graag op de hoogte gehouden worden van de resultaten van dit onderzoek.",
-                    "choices": ["Ja", "Nee"]
+                    "title": "I would like to stay informed about the progress of this research.",
+                    "choices": ["Yes", "No"]
                 },
 
                 {
                     "type" : "text",
                     "name" : "email",
-                    "title" : "Vul hieronder je emailadres in. Dit emailadres zal enkel gebruikt worden om de resultaten van het onderzoek te communiceren.",
-                    "visibleIf": "{contactinfo} contains Ja",
+                    "title" : "Enter your email adress below. This email adress will only be used to communicate the results of this research.",
+                    "visibleIf": "{contactinfo} contains Yes",
                 },
 
                 {
                     "type" : "checkbox",
-                    "name" : "toestemming",
-                    "title" : "Ik heb bovenstaande informatie gelezen en begrepen en heb antwoord gekregen op al mijn vragen betreffende deze studie. Ik stem toe om deel te nemen.",
-                    "choices" : ["Ik stem toe."],
+                    "name" : "Consent",
+                    "title" : "I have read and understood the information above, and I have received answers to all my questions regarding this study. I agree to participate.",
+                    "choices" : ["I agree"],
                     "isRequired": true,
                 }
 
@@ -43,25 +43,25 @@ export const json = {
             "elements": [
                 {
                     "type": "expression",
-                    "name": "Info_scherm_start",
-                    "title": "In deze enquête willen we graag jouw kennis over astronomie meten. De resultaten worden volledig anoniem verwerkt. Jouw naam zal dus nooit gedeeld worden, ook niet met je leraar. We zijn in deze test enkel geïnteresseerd in wat jij zelf denkt. Als er onduidelijkheden zijn, kan je altijd om hulp vragen aan de toezichthouder."
+                    "name": "Info_screen_start",
+                    "title": "In this survey, we would like to assess your knowledge of astronomy. The results will be processed completely anonymously; your name will never be shared, not even with your teacher. For this test, we are only interested in your own thoughts. If anything is unclear, you can always ask the supervisor for help."
                   },
                 {
                     "type": "text",
-                    "name": "Naam",
-                    "title": "Naam:",
+                    "name": "Name",
+                    "title": "Name:",
                     "isRequired": true
                 },
                 {
                     "type": "text",
-                    "name": "Leeftijd",
-                    "title": "Leeftijd:",
+                    "name": "Age",
+                    "title": "Age:",
                     "inputType": "number",
                     "validators": [
                         {
                             "type": "numeric",
                             "minValue": 1,
-                            "text": "Voer een leeftijd groter dan 0 in."
+                            "text": "Please enter an age lager than 0."
                         }
                     ],
                     "isRequired": true
@@ -73,9 +73,9 @@ export const json = {
                     "title": "Gender:",
                     "choices": [
                         "M",
-                        "V",
+                        "F",
                         "X",
-                        "Zeg ik liever niet",
+                        "I would rather not say",
                     ],
                     "otherText": "F",
                     "isRequired": true
@@ -83,24 +83,24 @@ export const json = {
                 {
                     "type": "text",
                     "name": "School",
-                    "title": "Naar welke school ga je?",
+                    "title": "To which school are you going?",
                     "isRequired": true
                 },
                 {
                     "type": "text",
-                    "name": "Studierichting",
-                    "title": "Welke studierichting volg je op school?",
+                    "name": "Study_program",
+                    "title": "Which study program do you follow at school?",
                     "isRequired": true
                 },
                 {
                     "type": "comment",
-                    "name": "Astronomie",
-                    "title": "Heb je ooit iets over sterrenkunde geleerd op school? Zo ja, wat en wanneer?",
+                    "name": "Astronomy",
+                    "title": "Have you ever learned something about astronomy at school? If so, what and when?",
                     "isRequired": true
                 }
             ],
-            "description": "Inleiding",
-            "title": "Enquête: Astronomische kennis middelbare scholieren"
+            "description": "Introduction",
+            "title": "Survey: Astronomical knowledge of secondary school students"
         },
         {
             "name":"Initial_input_page_moon",
@@ -108,15 +108,15 @@ export const json = {
                 {
               "type": "checkbox",
               "name": "Initial_question_apparentmoon",
-              "title": "Stel je even voor dat je naar een volle Maan kijkt. Ziet de volle Maan er altijd en overal even groot uit? Duid hieronder één of meerdere antwoorden aan.",
-              "description": "Het gaat hier natuurlijk niet over de echte, fysieke grootte van de Maan, maar wel over hoe groot ze eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Maan.",
+              "title": "Imagine that you're looking at a full Moon. Does the full Moon always appear to be the same size, regardless of where you are? Select one or more answers below.",
+              "description": "Of course, we're not talking about the actual, physical size of the Moon, but rather about how large it appears to us in the sky. We also refer to this as the 'apparent size' of the Moon.",
               "choices": [
-                "Ja, de Maan ziet er altijd en overal even groot uit.",
-                "Nee, dat varieert doorheen de tijd",
-                "Nee, dat varieert afhankelijk van waar op Aarde je staat",
-                "Nee, dat varieert afhankelijk van waar aan de hemel je de Maan ziet",
-                "Nee, wegens een andere reden",
-                "Ik weet het echt niet"
+                "Yes, the Moon looks the same size, always and everywhere",
+                "No, it varies through time",
+                "No, it varies depending where you are on Earth",
+                "No, it depends on where in the sky you see the Moon",
+                "No, for another reason",
+                "I really don't know"
               ],
               "isRequired": true
             }
@@ -124,12 +124,12 @@ export const json = {
         },
         {
             "name": "Initial_explanation_page_moon",
-            "visibleIf": "{Initial_question_apparentmoon} contains 'Nee, dat varieert doorheen de tijd' || {Initial_question_apparentmoon} contains 'Nee, dat varieert afhankelijk van waar op Aarde je staat' || {Initial_question_apparentmoon} contains 'Nee, dat varieert afhankelijk van waar aan de hemel je de Maan ziet' || {Initial_question_apparentmoon} contains 'Nee, wegens een andere reden'",
+            "visibleIf": "{Initial_question_apparentmoon} contains 'No, it varies through time' || {Initial_question_apparentmoon} contains 'No, it varies depending where you are on Earth' || {Initial_question_apparentmoon} contains 'No, it depends on where in the sky you see the Moon' || {Initial_question_apparentmoon} contains 'No, for another reason'",
             "elements": [
             {
                 "type": "comment",
                 "name": "Initial_question_apparentmoon_explain",
-                "title": "Leg je vorige antwoord uit: hoe komt het dat de schijnbare grootte van de Maan varieert? Maak eventueel een schets in het canvas hieronder.",
+                "title": "Explain your previous answer: why does the apparent size of the Moon vary? You may include a sketch in the canvas below.",
                 "visibleIf": "{Initial_question_apparentmoon} notempty",
                 "isRequired": true
             },
@@ -141,7 +141,7 @@ export const json = {
             }
 
             ],
-            "description": "Deel 1/4"
+            "description": "Part 1/4"
 
         },
        {
@@ -150,15 +150,15 @@ export const json = {
                 {
               "type": "checkbox",
               "name": "Initial_question_apparentsun",
-              "title": "Stel je nu even voor dat je rechtstreeks naar de Zon zou kijken (met de nodige bescherming voor je ogen). Ziet de Zon er dan altijd en overal even groot uit? Duid hieronder één of meerdere antwoorden aan.",
-              "description": "Het gaat hier natuurlijk niet over de echte, fysieke grootte van de Zon, maar wel over hoe groot ze eruit ziet voor ons aan de hemel. We noemen dit ook wel de 'schijnbare grootte' van de Zon.",
+              "title": "Now imagine that you're looking directly at the Sun (while using appropriate eye protection). Does the Sun appear to be the same size, always and everywhere? Select one or more answers below.",
+              "description": "Of course, we're not talking about the actual, physical size of the Sun, but rather about how large it appears to us in the sky. We also refer to this as the 'apparent size' of the Sun.",
               "choices": [
-                "Ja, de Zon ziet er altijd en overal even groot uit.",
-                "Nee, dat varieert doorheen de tijd",
-                "Nee, dat varieert afhankelijk van waar op Aarde je staat",
-                "Nee, dat varieert afhankelijk van waar aan de hemel je de Zon ziet",
-                "Nee, wegens een andere reden",
-                "Ik weet het echt niet"
+                "Yes, the Sun looks the same size, always and everywhere",
+                "No, it varies through time",
+                "No, it varies depending where you are on Earth",
+                "No, it depends on where in the sky you see the Sun",
+                "No, for another reason",
+                "I really don't know"
               ],
               "isRequired": true
             },
@@ -166,12 +166,12 @@ export const json = {
     },
     {
         "name": "Initial_explanation_page_sun",
-        "visibleIf": "{Initial_question_apparentsun} contains 'Nee, dat varieert doorheen de tijd' || {Initial_question_apparentsun} contains 'Nee, dat varieert afhankelijk van waar op Aarde je staat' || {Initial_question_apparentsun} contains 'Nee, dat varieert afhankelijk van waar aan de hemel je de Zon ziet' || {Initial_question_apparentsun} contains 'Nee, wegens een andere reden'",
+        "visibleIf": "{Initial_question_apparentsun} contains 'No, it varies through time' || {Initial_question_apparentsun} contains 'No, it varies depending where you are on Earth' || {Initial_question_apparentsun} contains 'No, it depends on where in the sky you see the Sun' || {Initial_question_apparentsun} contains 'No, for another reason'",
         "elements": [
             {
                 "type": "comment",
                 "name": "Initial_question_apparentsun_explain",
-                "title": "Leg je vorige antwoord uit: hoe komt het dat de schijnbare grootte van de Zon varieert? Maak eventueel een schets in het canvas hieronder.",
+                "title": "Explain your previous answer: why does the apparent size of the Sun vary? You may include a sketch in the canvas below.",
                 "visibleIf": "{Initial_question_apparentsun} notempty",
                 "isRequired": true
             },
@@ -182,7 +182,7 @@ export const json = {
                 "html": "<div id='canvas-container'></div>",
             }
             ],
-            "description": "Deel 1/4",
+            "description": "Part 1/4",
         },
 
         {
@@ -190,8 +190,8 @@ export const json = {
             "elements": [
                 {
                 "type": "expression",
-                "name": "uitleg_conceptcartoon1",
-                "title": "Ook in een andere klas vroeg een leerkracht of de leerlingen dachten dat de Maan er altijd en overal even groot uitzag. Ze vroeg hen ook om hun antwoord met een schets te verduidelijken. Ze moesten zich daarbij geen zorgen maken over de juistheid van de schaal in de schets. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "name": "explanation_conceptcartoon1",
+                "title": "In another class, a teacher also asked the students whether they thought the Moon appeared to be the same size always and everywhere. She also asked them to illustrate their answers with a sketch, noting that they did not need to worry about the accuracy of the scale in their drawings. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E), and Finn (F) each provided a different answer. Read the students' responses below and examine their sketches (zoom in if necessary)."
                 },
                 {
                     "type": "html",
@@ -201,7 +201,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_moonsize_variation1",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
+                    "title": "Who do you think is right in the drawing above? You may select multiple answers.",
                     "choices": [
                       {
                         "value": "equator",
@@ -228,8 +228,8 @@ export const json = {
                         "text": "Finn (F)"
                       },
                       {
-                        "value": "weet_niet",
-                        "text": "Ik weet het echt niet"
+                        "value": "dont_know",
+                        "text": "I really don't know"
                     }
                     ],
                     "isRequired": true
@@ -251,20 +251,20 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)?",
+                    "title": "You just indicated that Alex (A) is right, and that the Moon thus appears larger as you are closer to the equator (because you are then physically closer to the Moon). Above, we show Alex's sketch once again. Note that Alex is not accounting for scale; the purpose of this sketch is simply to illustrate the effect. How many times larger do you think the Moon appears when viewed from the equator compared to when viewed from the North Pole (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
