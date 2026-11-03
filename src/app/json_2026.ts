@@ -251,7 +251,7 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
-                    "title": "You just indicated that Alex (A) is right, and that the Moon thus appears larger as you are closer to the equator (because you are then physically closer to the Moon). Above, we show Alex's sketch once again. Note that Alex is not accounting for scale; the purpose of this sketch is simply to illustrate the effect. How many times larger do you think the Moon appears when viewed from the equator compared to when viewed from the North Pole (due to this effect)?",
+                    "title": "You just indicated that Alex (A) is right, and that the Moon thus appears larger as you are closer to the equator (because you are then physically closer to the Moon). Above, we show Alex's sketch once again. Note that Alex does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon appears when viewed from the equator compared to when viewed from the North Pole (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
@@ -270,7 +270,7 @@ export const json = {
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_equator_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet.",
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. Someone on the equator would see the Moon on the right when someone on the North pole would see the Moon on the left.",
                     "hideNumber": true,
                 },
                 {
@@ -324,26 +324,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)?",
+                    "title": "You just indicated that Bob (B) is right, and that the Moon thus looks larger when it's highly elevated in the sky than when it's low above the horizon (because the distance to the Moon is shorter when it's highly elevated in the sky). Above, we show Bob's sketch again. Note that Bob does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon looks when it's high in the sky compared to low above the horizon (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_horizon_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon on the right would be visible high in the sky, and the Moon on the left would be visible low above the horizion."
                 },
                 {
                     "type": "html",
@@ -396,26 +396,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)?",
+                    "title": "You just indicated that Celine (C) is right, and that the Moon thus appears larger when it is closer to the Earth in its elliptical orbit. Above, we show Celine's sketch again. Note that Celine does not take scale into account; with this sketch, she just wants to illustrate the effect. How many times larger do you think the Moon appears when it is closer, compared to when it is further away (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_elliptic_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon to the right would be visible when it's close to Earth and the Moon to the left when it's further away."
                 },
                 {
                     "type": "html",
@@ -468,26 +468,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)?",
+                    "title": "You just indicated that Dirk (D) is right, and that the Moon thus appears larger as it lower above the horizon (due to the refraction of light by the atmosphere). Above, we show Dirk's sketch once again. Note that Dirk does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon appears when it is low above the horizon compared to when it is high in the sky (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_refraction_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon to the right would be visible low above the horizon and the Moon to the left high in the sky."
                 },
                 {
                     "type": "html",
@@ -533,7 +533,7 @@ export const json = {
                 {
                     "type": "comment",
                     "name": "First_otherexplanation_apparentmoon",
-                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
+                    "title": "You just indicated that Finn (F) is right, and that there is thus yet another reason why the apparent size of the Moon varies. Explain below what reason that is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'other_variation'",
                     "isRequired": true, 
                 },
@@ -542,26 +542,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_other_evaluation",
                     "visibleIf": "{First_otherexplanation_apparentmoon} notempty",
-                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Maan varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Maan kan worden omwille van deze reden?",
+                    "title": "You just explained another reason why the apparent size of the Moon varies. How many times larger do you think the apparent size of the Moon can be due to this effect?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_other_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Maan op haar maximale grootte en links op haar minimale grootte."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. To the right is the Moon at its maximal apparent size and to the left at its minimal apparent size."
                 },
                 {
                     "type": "html",
@@ -604,7 +604,7 @@ export const json = {
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
             ],
-        "description": "Deel 2/4"
+        "description": "Part 2/4"
 
         },
         {
@@ -613,7 +613,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun1",
-                "title": "De leerkracht vroeg de leerlingen ook of ze dachten dat de Zon er altijd en overal even groot uitzag. Ze vroeg hen ook om hun antwoord met een schets te verduidelijken. Ze moesten zich daarbij geen zorgen maken over de juistheid van de schaal in de schets. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E) en Finn (F) gaven elk een ander antwoord. Lees de antwoorden van de leerlingen hieronder en bekijk de schetsen (zoom in indien nodig)."
+                "title": "The teacher also asked the students whether they thought the Sun appeared to be the same size always and everywhere. She also asked them to illustrate their answers with a sketch, noting that they did not need to worry about the accuracy of the scale in their drawings. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E), and Finn (F) each provided a different answer. Read the students' responses below and examine their sketches (zoom in if necessary)."
                 },
                 {
                     "type": "html",
@@ -623,7 +623,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_sunsize_variation1",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
+                    "title": "Who do you think is right in the drawing above? You may select multiple answers.",
                     "choices": [
                       {
                         "value": "equator",
@@ -657,7 +657,7 @@ export const json = {
                     "isRequired": true
                   },
             ],
-        "description": "Deel 2/4",
+        "description": "Part 2/4",
         },
         {
             "name": "Evaluation_apparentsun1",
@@ -672,26 +672,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)?",
+                    "title": "You just indicated that Alex (A) is right, and that the Sun thus looks bigger at noon than at sunrise (because you are physically closer to the Sun at noon than at sunrise). Above we show Alex's accompanying sketch again. Note that Alex does not take the scale into account; with this sketch, he just wants to illustrate the effect. How much bigger do you think the Sun looks at noon compared to at sunrise (because of this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_equator_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible at noon and the Sun to the left at sunrise.",
                     "hideNumber": true,
                 },
                 {
@@ -745,26 +745,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_hemisphere_evaluation",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'hemisphere'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)?",
+                    "title": "You just indicated that Bob (B) is right, and that the Sun thus appears larger from one hemisphere than from the other (because the Earth's axis is tilted and therefore one hemisphere is closer to the Sun). Above, we show Bob's sketch once again. Note that Bob does not take the scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Sun appears from one hemisphere compared to the other (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_hemisphere_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible from the closer hemisphere, and the Sun to the left from the more distant hemisphere."
                 },
                 {
                     "type": "html",
@@ -817,26 +817,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_elliptic_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde dichter bij staat in zijn elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)?",
+                    "title": "You just indicated that Celine (C) is right, and that the Sun thus appears larger when the Earth is closer to it in its elliptical orbit. Above, we show Celine's sketch once again. Note that Celine does not take the scale into account; with this sketch, she just wants to illustrate the effect. How many times larger do you think the Sun appears when the Earth is closer, compared to when it is further away (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_elliptic_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible when it's closer to Earth, and the Sun to the left when it's further away."
                 },
                 {
                     "type": "html",
@@ -889,26 +889,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_refraction_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)?",
+                    "title": "You just indicated that Dirk (D) is right, and that the Sun thus appears larger as it lower above the horizon (due to the refraction of light by the atmosphere). Above, we show Dirk's sketch once again. Note that Dirk does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Sun appears when it is low above the horizon compared to when it is high in the sky (due to this effect)?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_refraction_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible low above the horizon and the Sun to the left high in the sky."
                 },
                 {
                     "type": "html",
@@ -954,7 +954,7 @@ export const json = {
                 {
                     "type": "comment",
                     "name": "First_otherexplanation_apparentsun",
-                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
+                    "title": "You just indicated that Finn (F) is right, and that there is thus yet another reason why the apparent size of the Sun varies. Explain below what reason that is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'other_variation'",
                     "isRequired": true, 
                 },
@@ -963,26 +963,26 @@ export const json = {
                      "type": "rating",
                     "name": "First_image_other_evaluation_sun",
                     "visibleIf": "{First_otherexplanation_apparentsun} notempty",
-                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Zon varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Zon kan worden omwille van deze reden?",
+                    "title": "You just explained another reason why the apparent size of the Sun varies. How many times larger do you think the apparent size of the Sun can be due to this effect?",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{First_image_other_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Zon op haar maximale grootte en links op haar minimale grootte."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer.  To the right is the Sun at its maximal apparent size and to the left at its minimal apparent size."
                 },
                 {
                     "type": "html",
@@ -1025,7 +1025,7 @@ export const json = {
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
             ],
-        "description": "Deel 2/4"
+        "description": "Part 2/4"
 
         },
 
@@ -1054,18 +1054,18 @@ export const json = {
                 {
                     "type": "ranking",
                     "name": "rangschikking_groottes",
-                    "title": "Rangschik de volgende objecten in de ruimte VAN KLEIN (1) NAAR GROOT (3) door ze naar boven of beneden te slepen.",
+                    "title": "Rank the following objects in space from SMALLEST (1) TO LARGEST (3) by dragging them up or down.",
                     "choices": [
-                        "Aarde",
-                        "Maan",
-                        "Zon",
+                        "Earth",
+                        "Moon",
+                        "Sun",
                         //"Volgende ster"
                     ],
                     "isRequired": true,
                     //"choicesOrder": "random",
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
 
         
@@ -1075,9 +1075,9 @@ export const json = {
             "elements": [
              {
               "type": "expression",
-              "name": "Info_scherm_afstanden_fracties",
-              "title": "In het vervolg van de test gaan we wat dieper in op je ideeën over afstanden en groottes in de ruimte. Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat we ooit in de klas hebben geleerd dat object X veel groter was dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
+              "name": "Info_page_scales",
+              "title": "In the next part of the test, we will explore your ideas regarding distances and sizes in space in greater depth. You will frequently have the opportunity to revise an answer and to indicate whether a given answer was a random guess. If your answer was not a guess but rather a (rough) estimate, you will also have the chance to specify how certain you are of that answer.",
+            "description": "By a ''guess'',  we always mean that your answer was completely random, so that you simply stated something without any reasoning behind it. As soon as you employ some form of reasoning, it is no longer a guess. For example, the following counts as reasoning: ''I recall learning in class that object X was much larger than object Y but I forgot exactly how much larger, so I just entered a large number''."
             },
             ]
         },
@@ -1469,7 +1469,7 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
+                            "text": "Please enter a number larger than 1."
                         }
                     ],
                     "isRequired": true
@@ -1483,13 +1483,13 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "text": "Please enter a number larger than 0."
                         }
                     ],
                     "isRequired": true
                 },
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
         {
             "name": "page16",
@@ -1499,55 +1499,51 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Gok_groottes_12",
                     "visibleIf": "{Akkoord_groottes_12} = true",
-                    "title": "Was je antwoord over de relatieve groottes van de Aarde en de Maan een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the relative sizes of the Earth and the Moon a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_groottes_12",
-                    "visibleIf": "{Akkoord_groottes_12} = true && {Gok_groottes_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "visibleIf": "{Akkoord_groottes_12} = true && {Gok_groottes_12} = false",    
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 },
                 
                 {
                     "type": "boolean",
                     "name": "Gok_extravraag_12",
                     "visibleIf": "{Akkoord_groottes_12} = true",
-                    "title": "Was je antwoord over de afstand tussen de Aarde en de Maan een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the distance between the Earth and the Moon a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_extravraag_12",
                     "visibleIf": "{Akkoord_groottes_12} = true && {Gok_extravraag_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
 
             ],
@@ -1564,13 +1560,11 @@ export const json = {
                     "name": "Groottes_12bis",
                     "title": "Wordt geformuleerd in app.component.ts",
                     "inputType": "number",
-                    //"setValueExpression": "{firstguesssize}",
-                    //"setValueIf": "{Groottes_12bis} empty or not {Groottes_12.isModified}",
                     "validators": [
                         {
                             "type": "numeric",
                             "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
+                            "text": "Please enter a number larger than 1."
                         }
                     ],
                     "isRequired": true
@@ -1586,7 +1580,7 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "text": "Please enter a number larger than 0."
                         }
                     ],
                     "isRequired": true
@@ -1596,14 +1590,14 @@ export const json = {
                     "name": "Akkoord_groottes_12bis",
                     "visibleIf": "{Groottes_12bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_groottes_12bis}"
                         }
                     ]
@@ -1612,49 +1606,45 @@ export const json = {
                     "type": "boolean",
                     "name": "Gok_groottes_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true",
-                    "title": "Was je antwoord over de relatieve groottes van de Aarde en de Maan een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the relative sizes of the Earth and the Moon a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_groottes_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_groottes_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 },
 
                 {
                     "type": "boolean",
                     "name": "Gok_extravraag_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true",
-                    "title": "Was je antwoord over de afstand tussen de Aarde en de Maan een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the distance between the Earth and the Moon a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_extravraag_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_extravraag_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
 
 
@@ -1666,14 +1656,14 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_moondistance",
-                    "title": "Als dit de maximale afstand tussen de Aarde en de Maan is, met hoeveel procent kan die dan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Maan helemaal tot tegen de Aarde kan komen, vul dan 100 in.",
+                    "title": "If this is the maximum distance between the Earth and the Moon, by what percentage can it decrease (over the course of a month) to reach the minimum distance? If you believe the distance does not vary, enter 0. If you believe the Moon can approach the Earth entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
                         {
                             "type": "numeric",
                             "minValue": 0,
                             "maxValue": 100,
-                            "text": "Voer een getal tussen 0 en 100 in."
+                            "text": "Please enter a number between 0 and 100."
                         }
                     ],
                     "isRequired": true
@@ -1688,36 +1678,34 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstand",
-                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse donkergrijze bol is de Maan op haar maximale afstand van de Aarde. De doorzichtige bol rechts daarvan stelt de Maan voor op haar minimale afstand van de Aarde. Ga je akkoord met deze tekening op schaal, of wil je je vorige antwoord nog veranderen?",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "title": "Your previous answer looks like this when drawn to scale. The blue sphere on the right still represents the Earth. The dark grey sphere on the left represents the Moon at its maximum distance from the Earth. The transparent sphere to the right of that represents the Moon at its minimum distance from the Earth. Do you agree with this drawing to scale, or would you rather like to reconsider your previous answer?",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Gok_variatie_maanafstand",
                     "visibleIf": "{Akkoord_variatie_maanafstand} = true",
-                    "title": "Was je vorige antwoord een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your previous answer a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_variatie_maanafstand",
                     "visibleIf": "{Akkoord_variatie_maanafstand} = true && {Gok_variatie_maanafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je vorige antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
 
         },
         //VARIATION MOON DISTANCE (2)
@@ -1728,14 +1716,14 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_moondistance",
-                    "title": "Als je niet akkoord gaat met de vorige voorstelling, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Maan afnemen (doorheen een maand) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Maan helemaal tot tegen de Aarde kan komen, vul dan 100 in.",
+                    "title": "If you do not agree with the previous representation, what would be a better answer? By what percentage can the maximum distance between the Earth and the Moon decrease (over the course of a month) to reach the minimum distance? If you believe that this distance does not vary, enter 0. If you believe the Moon can approach the Earth entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
                         {
                             "type": "numeric",
                             "minValue": 0,
                             "maxValue": 100,
-                            "text": "Voer een getal tussen 0 en 100 in."
+                            "text": "Please enter a number between 0 and 100."
                         }
                     ],
                     "isRequired": true
@@ -1744,15 +1732,15 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_maanafstandbis",
                     "visibleIf": "{Second_variation_moondistance} notempty",
-                    "title": "Wanneer je een nieuw antwoord ingeeft (en op enter drukt), zie je de voorstelling hierboven veranderen. De rechtse, blauwe bol stelt nog steeds de Aarde voor. De linkse, donkergrijze bol is de Maan op haar maximale afstand van de Aarde. De doorzichtige bol rechts daarvan stelt de Maan voor op haar minimale afstand van de Aarde. Ga je nu wel akkoord met deze voorstelling? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "title": "When you enter a new answer (and press Enter), you will see the representation above change. The blue sphere on the right still represents the Earth. The dark-grey sphere on the left represents the Moon at its maximum distance from the Earth. The transparent sphere to the right of that represents the Moon at its minimum distance from the Earth. Do you now agree with this representation? If not, adjust your answer above until you are satisfied with the drawing.",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de voorstelling. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",  
                             "expression": "{Akkoord_variatie_maanafstandbis}"
                         }
                     ]
@@ -1761,26 +1749,24 @@ export const json = {
                     "type": "boolean",
                     "name": "Gok_variatie_maanafstandbis",
                     "visibleIf": "{Akkoord_variatie_maanafstandbis} = true",
-                    "title": "Was je vorige antwoord een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your previous answer a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_variatie_maanafstandbis",
                     "visibleIf": "{Akkoord_variatie_maanafstandbis} = true && {Gok_variatie_maanafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je vorige antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
 
 
@@ -1791,7 +1777,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon2",
-                "title": "Hierboven blijven we het schaalmodel van het Aarde-Maan systeem tonen, op basis van de relatieve afstanden en groottes die je net aangaf. We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, met je schaalmodel van de Aarde en de Maan in gedachten (zoom in indien nodig)."
+                "title": "Above, we continue to display the scale model of the Earth-Moon system, based on the relative distances and sizes you just specified. Let's revisit the earlier explanations provided by the students regarding the apparent size of the Moon. Review these explanations once more, keeping your scale model of the Earth and the Moon in mind (zoom in if necessary)."
                 },
                 {
                     "type": "html",
@@ -1801,7 +1787,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_moonsize_variation2",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
+                    "title": "Who do you think is right in the drawing above? You may select multiple answers.",
                     "choices": [
                       {
                         "value": "equator",
@@ -1828,8 +1814,8 @@ export const json = {
                         "text": "Finn (F)"
                       },
                       {
-                        "value": "weet_niet",
-                        "text": "Ik weet het echt niet"
+                        "value": "dont_know",
+                        "text": "I really don't know"
                     }
                     ],
                     "isRequired": true
@@ -1851,26 +1837,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Alex (A) is right, and that the Moon thus appears larger as you are closer to the equator (because you are then physically closer to the Moon). Above, we show Alex's sketch once again. Note that Alex does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon appears when viewed from the equator compared to when viewed from the North Pole (due to this effect)? Take into account the scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_equator_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Iemand op de evenaar zou de rechtse grootte zien wanneer iemand op de noordpool de linkse grootte ziet."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. Someone on the equator would see the Moon on the right when someone on the North pole would see the Moon on the left.",
                 },
                 {
                     "type": "html",
@@ -1923,26 +1909,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Bob (B) is right, and that the Moon thus looks larger when it's highly elevated in the sky than when it's low above the horizon (because the distance to the Moon is shorter when it's highly elevated in the sky). Above, we show Bob's sketch again. Note that Bob does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon looks when it's high in the sky compared to low above the horizon (due to this effect)? Take into account the scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_horizon_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon on the right would be visible high in the sky, and the Moon on the left would be visible low above the horizion."
                 },
                 {
                     "type": "html",
@@ -1995,26 +1981,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer hij dichterbij staat vergeleken met wanneer hij verder weg staat (omwille van dit effect)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Celine (C) is right, and that the Moon thus appears larger when it is closer to the Earth in its elliptical orbit. Above, we show Celine's sketch again. Note that Celine does not take scale into account; with this sketch, she just wants to illustrate the effect. How many times larger do you think the Moon appears when it is closer, compared to when it is further away (due to this effect)? Take into account the scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_elliptic_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou te zien zijn wanneer ze dichtbij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon to the right would be visible when it's close to Earth and the Moon to the left when it's further away."
                 },
                 {
                     "type": "html",
@@ -2067,26 +2053,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effet)? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Dirk (D) is right, and that the Moon thus appears larger as it lower above the horizon (due to the refraction of light by the atmosphere). Above, we show Dirk's sketch once again. Note that Dirk does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon appears when it is low above the horizon compared to when it is high in the sky (due to this effect)? Take into account the scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_refraction_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon to the right would be visible low above the horizon and the Moon to the left high in the sky."
                 },
                 {
                     "type": "html",
@@ -2132,7 +2118,7 @@ export const json = {
                 {
                     "type": "comment",
                     "name": "Second_otherexplanation_apparentmoon",
-                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
+                    "title": "You just indicated that Finn (F) is right, and that there is thus yet another reason why the apparent size of the Moon varies. Explain below what reason that is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'other_variation'",
                     "isRequired": true
                 },
@@ -2141,26 +2127,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_other_evaluation",
                     "visibleIf": "{Second_otherexplanation_apparentmoon} notempty",
-                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Maan varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Maan kan worden omwille van deze reden? Neem het schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just explained another reason why the apparent size of the Moon varies. How many times larger do you think the apparent size of the Moon can be due to this effect? Take into account the scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_other_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Maan op haar maximale grootte en links op haar minimale grootte."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. To the right is the Moon at its maximal apparent size and to the left at its minimal apparent size."
                 },
                 {
                     "type": "html",
@@ -2203,7 +2189,7 @@ export const json = {
                     "html": "<img id = 'moons_factor10' src='assets/moons_factor10.png' style='max-width:100%;' />"
                 }, 
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
 //SIZES 2 VERSUS 3 (1)
         {
@@ -2220,7 +2206,7 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
+                            "text": "Please enter a number larger than 1."
                         }
                     ],
                     "isRequired": true
@@ -2234,14 +2220,14 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "text": "Please enter a number larger than 0."
                         }
                     ],
                     "isRequired": true
                 },
 
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
         {
             "name": "page13",
@@ -2251,58 +2237,54 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Gok_groottes_23",
                     "visibleIf": "{Akkoord_groottes_23} = true",
-                    "title": "Was je antwoord over de relatieve groottes van de Aarde en de Zon een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the relative sizes of the Earth and the Sun a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_groottes_23",
                     "visibleIf": "{Akkoord_groottes_23} = true && {Gok_groottes_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 },
 
                 {
                     "type": "boolean",
                     "name": "Gok_extravraag_23",
                     "visibleIf": "{Akkoord_groottes_23} = true",
-                    "title": "Was je antwoord over de afstand tussen de Aarde en de Zon een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the distance between the Earth and the Sun a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_extravraag_23",
                     "visibleIf": "{Akkoord_groottes_23} = true && {Gok_extravraag_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
 
         },
 
@@ -2321,7 +2303,7 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
+                            "text": "Please enter a number larger than 1."
                         }
                     ],
                     "isRequired": true
@@ -2335,7 +2317,7 @@ export const json = {
                         {
                             "type": "numeric",
                             "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
+                            "text": "Please enter a number larger than 0."
                         }
                     ],
                     "isRequired": true
@@ -2345,14 +2327,14 @@ export const json = {
                     "name": "Akkoord_groottes_23bis",
                     "visibleIf": "{Groottes_23bis} notempty && {Extra_vraag_23bis} notempty",
                     "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_groottes_23bis}"
                         }
                     ]
@@ -2361,49 +2343,45 @@ export const json = {
                     "type": "boolean",
                     "name": "Gok_groottes_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true",
-                    "title": "Was je antwoord over de relatieve groottes van de Aarde en de Zon een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the relative sizes of the Earth and the Sun a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_groottes_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_groottes_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 },
 
                 {
                     "type": "boolean",
                     "name": "Gok_extravraag_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true",
-                    "title": "Was je antwoord over de afstand tussen de Aarde en de Zon een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your answer about the distance between the Earth and the Sun a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_extravraag_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_extravraag_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van deze antwoorden?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
 
         },
 
@@ -2415,14 +2393,14 @@ export const json = {
                 {
                     "type": "text",
                     "name": "First_variation_sundistance",
-                    "title": "Als dit de maximale afstand tussen de Aarde en de Zon is, met hoeveel procent kan die dan afnemen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Aarde helemaal tot tegen de Zon kan komen, vul dan 100 in.",
+                    "title": "If this is the maximum distance between the Earth and the Sun, by what percentage can it decrease (over the course of a year) to reach the minimum distance? If you believe the distance does not vary, enter 0. If you believe the Earth can approach the Sun entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
                         {
                             "type": "numeric",
                             "minValue": 0,
                             "maxValue": 100,
-                            "text": "Voer een getal tussen 0 en 100 in."
+                            "text": "Please enter a number between 0 and 100."
                         }
                     ],
                     "isRequired": true
@@ -2437,36 +2415,34 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_variatie_zonafstand",
-                    "title": "Je vorige antwoord ziet er op schaal zo uit. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse blauwe bol is de Aarde op haar maximale afstand van de Zon. De doorzichtige bol rechts daarvan stelt de Aarde voor op haar minimale afstand van de Zon. Ga je akkoord met deze tekening op schaal, of wil je je vorige antwoord nog veranderen?",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "title": "Your previous answer looks like this when drawn to scale. The yellow sphere on the right still represents the Sun. The blue sphere on the left represents the Earth at its maximum distance from the Sun. The transparent sphere to the right of that represents the Earth at its minimum distance from the Sun. Do you agree with this drawing to scale, or would you rather like to reconsider your previous answer?",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true
                 },
                 {
                     "type": "boolean",
                     "name": "Gok_variatie_zonafstand",
                     "visibleIf": "{Akkoord_variatie_zonafstand} = true",
-                    "title": "Was je vorige antwoord een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your previous answer a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_variatie_zonafstand",
                     "visibleIf": "{Akkoord_variatie_zonafstand} = true && {Gok_variatie_zonafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je vorige antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
 
         },
         //VARIATION SUN DISTANCE (2)
@@ -2477,14 +2453,14 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Second_variation_sundistance",
-                    "title": "Als je niet akkoord gaat met de vorige voorstelling, wat is dan een beter antwoord? Met hoeveel procent kan de maximale afstand tussen de Aarde en de Zon afnamen (doorheen een jaar) om de minimale afstand te bekomen? Als je denkt dat die afstand niet varieert, vul dan 0 in. Als je denkt dat de Aarde helemaal tot tegen de Zon kan komen, vul dan 100 in.",
+                    "title": "If you do not agree with the previous representation, what would be a better answer? By what percentage can the maximum distance between the Earth and the Sun decrease (over the course of a year) to reach the minimum distance? If you believe that this distance does not vary, enter 0. If you believe the Earth can approach the Sun entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
                         {
                             "type": "numeric",
                             "minValue": 0,
                             "maxValue": 100,
-                            "text": "Voer een getal tussen 0 en 100 in."
+                            "text": "Please enter a number between 0 and 100."
                         }
                     ],
                     "isRequired": true
@@ -2493,15 +2469,15 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_variatie_zonafstandbis",
                     "visibleIf": "{Second_variation_sundistance} notempty",
-                    "title": "Wanneer je een nieuw antwoord ingeeft (en op enter drukt), zie je de voorstelling hierboven veranderen. De rechtse, gele bol stelt nog steeds de Zon voor. De linkse, blauwe bol is de Aarde op haar maximale afstand van de Zon. De doorzichtige bol rechts daarvan stelt de Aarde voor op haar minimale afstand van de Zon. Ga je nu wel akkoord met deze voorstelling? Zo niet, pas dan je antwoord hierboven aan totdat je tevreden bent over de tekening.",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
+                    "title": "When you enter a new answer (and press Enter), you will see the representation above change. The yellow sphere on the right still represents the Sun. The blue sphere on the left represents the Earth at its maximum distance from the Sun. The transparent sphere to the right of that represents the Earth at its minimum distance from the Sun. Do you now agree with this representation? If not, adjust your answer above until you are satisfied with the drawing.",
+                    "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
+                    "labelTrue": "Agree",
+                    "labelFalse": "Reconsider",
                     "isRequired": true,
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
                             "expression": "{Akkoord_variatie_zonafstandbis}"
                         }
                     ]
@@ -2510,26 +2486,24 @@ export const json = {
                     "type": "boolean",
                     "name": "Gok_variatie_zonafstandbis",
                     "visibleIf": "{Akkoord_variatie_zonafstandbis} = true",
-                    "title": "Was je vorige antwoord een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
+                    "title": "Was your previous answer a completely random guess or a reasoned estimate?",
+                    "labelTrue": "Guess",
+                    "labelFalse": "Estimate",
                     "isRequired": true
                 },
                 {
                     "type": "text",
                     "name": "Zekerheid_variatie_zonafstandbis",
                     "visibleIf": "{Akkoord_variatie_zonafstandbis} = true && {Gok_variatie_zonafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je vorige antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
+                    "title": "How certain are you of your answer?",
+                    "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
                     "max": "1000",
                     "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
                 }
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
         
         {
@@ -2539,7 +2513,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun2",
-                "title": "Hierboven blijven we het schaalmodel van het Aarde-Zon systeem tonen, op basis van de relatieve afstanden en groottes die je net aangaf. We hernemen nu even de eerdere verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, met je schaalmodel van de Aarde en de Zon in gedachten (zoom in indien nodig)."
+                "title": "Above, we continue to display the scale model of the Earth-Sun system, based on the relative distances and sizes you just specified. Let's revisit the earlier explanations provided by the students regarding the apparent size of the Sun. Review these explanations once more, keeping your scale model of the Earth and the Sun in mind (zoom in if necessary)."
                 },
                 {
                     "type": "html",
@@ -2549,7 +2523,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_sunsize_variation2",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
+                    "title": "Who do you think is right in the drawing above? You may select multiple answers.",
                     "choices": [
                       {
                         "value": "equator",
@@ -2576,8 +2550,8 @@ export const json = {
                         "text": "Finn (F)"
                       },
                       {
-                        "value": "weet_niet",
-                        "text": "Ik weet het echt niet"
+                        "value": "dont_know",
+                        "text": "I really don't know"
                     }
                     ],
                     "isRequired": true
@@ -2598,26 +2572,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Alex (A) is right, and that the Sun thus looks bigger at noon than at sunrise (because you are physically closer to the Sun at noon than at sunrise). Above we show Alex's accompanying sketch again. Note that Alex does not take the scale into account; with this sketch, he just wants to illustrate the effect. How much bigger do you think the Sun looks at noon compared to at sunrise (because of this effect)? Take into account the scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_equator_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible at noon and the Sun to the left at sunrise.",
                     "hideNumber": true,
                 },
                 {
@@ -2671,26 +2645,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_hemisphere_evaluation",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'hemisphere'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Bob (B) is right, and that the Sun thus appears larger from one hemisphere than from the other (because the Earth's axis is tilted and therefore one hemisphere is closer to the Sun). Above, we show Bob's sketch once again. Note that Bob does not take the scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Sun appears from one hemisphere compared to the other (due to this effect)? Take into account the scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_hemisphere_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible from the closer hemisphere, and the Sun to the left from the more distant hemisphere."
                 },
                 {
                     "type": "html",
@@ -2743,26 +2717,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_elliptic_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde dichter bij staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Celine (C) is right, and that the Sun thus appears larger when the Earth is closer to it in its elliptical orbit. Above, we show Celine's sketch once again. Note that Celine does not take the scale into account; with this sketch, she just wants to illustrate the effect. How many times larger do you think the Sun appears when the Earth is closer, compared to when it is further away (due to this effect)? Take into account the scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_elliptic_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible when it's closer to Earth, and the Sun to the left when it's further away."
                 },
                 {
                     "type": "html",
@@ -2815,26 +2789,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_refraction_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Dirk (D) is right, and that the Sun thus appears larger as it lower above the horizon (due to the refraction of light by the atmosphere). Above, we show Dirk's sketch once again. Note that Dirk does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Sun appears when it is low above the horizon compared to when it is high in the sky (due to this effect)? Take into account the scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Second_image_refraction_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible low above the horizon and the Sun to the left high in the sky."
                 },
                 {
                     "type": "html",
@@ -2880,7 +2854,7 @@ export const json = {
                 {
                     "type": "comment",
                     "name": "Second_otherexplanation_apparentsun",
-                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
+                    "title": "You just indicated that Finn (F) is right, and that there is thus yet another reason why the apparent size of the Sun varies. Explain below what reason that is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'other_variation'",
                     "isRequired": true
                 },
@@ -2889,26 +2863,26 @@ export const json = {
                      "type": "rating",
                     "name": "Second_image_other_evaluation_apparentsun",
                     "visibleIf": "{Second_otherexplanation_apparentsun} notempty",
-                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Zon varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Zon kan worden omwille van deze reden? Neem het schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just explained another reason why the apparent size of the Sun varies. How many times larger do you think the apparent size of the Sun can be due to this effect? Take into account the scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
-                    "visibleIf": "{Second_image_other_evaluation_apparentsun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Zon op haar maximale grootte en links op haar minimale grootte."
+                    "visibleIf": "{Second_image_other_evaluation_sun} notempty",
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. To the right is the Sun at its maximal apparent size and to the left at its minimal apparent size."
                 },
                 {
                     "type": "html",
@@ -2951,7 +2925,7 @@ export const json = {
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
         },
 
         {
@@ -2960,7 +2934,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon3",
-                "title": "Hierboven geven we nu het Aarde-Maan systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Aarde, links de Maan op haar maximale en minimale afstanden doorheen een maand). We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Maan. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Maan mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Above, we now present the Earth-Moon system using the CORRECT SCALE PROPORTIONS (the Earth is on the right; the Moon is on the left, shown at its maximum and minimum distances over the course of a month). Let's revisit the students' explanations regarding the apparent size of the Moon one last time. Review these explanations while keeping this correct scale model of the Earth and Moon in mind (zoom in if necessary)."
                 },
                 {
                     "type": "html",
@@ -2970,7 +2944,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_moonsize_variation3",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
+                    "title": "Who do you think is right in the drawing above? You may select multiple answers.",
                     "choices": [
                       {
                         "value": "equator",
@@ -2997,15 +2971,15 @@ export const json = {
                         "text": "Finn (F)"
                       },
                       {
-                        "value": "weet_niet",
-                        "text": "Ik weet het echt niet"
+                        "value": "dont_know",
+                        "text": "I really don't know"
                     }
                     ],
                     "isRequired": true
                   },
             ],
             "description": "Deel 4/4",
-            "title": "Cartoon Maan met correcte schaalmodel",
+            "title": "Cartoon Moon with correct scale model",
 
         },
         {
@@ -3021,26 +2995,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Maan er dus groter uitziet naarmate je dichter bij de evenaar staat (omdat je dan fysiek dichter bij de Maan bent). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet vanop de evenaar vergeleken met vanop de noordpool (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Alex (A) is right, and that the Moon thus appears larger as you are closer to the equator (because you are then physically closer to the Moon). Above, we show Alex's sketch once again. Note that Alex does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon appears when viewed from the equator compared to when viewed from the North Pole (due to this effect)? Take into account the correct scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_equator_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Iemand op de evenaar zou de rechtse Maan zien wanneer iemand op de noordpool de linkse Maan ziet."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. Someone on the equator would see the Moon on the right when someone on the North pole would see the Moon on the left.",
                 },
                 {
                     "type": "html",
@@ -3093,26 +3067,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_horizon_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'horizon'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Maan er dus groter uitziet als ze hoog aan de hemel staat dan wanneer ze laag boven de horizon staat (omdat de afstand tot de Maan kleiner is wanneer ze hoog aan de hemel staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet hoog aan de hemel vergeleken met laag boven de horizon (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Bob (B) is right, and that the Moon thus looks larger when it's highly elevated in the sky than when it's low above the horizon (because the distance to the Moon is shorter when it's highly elevated in the sky). Above, we show Bob's sketch again. Note that Bob does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon looks when it's high in the sky compared to low above the horizon (due to this effect)? Take into account the correct scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_horizon_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou hoog aan de hemel te zien zijn en de linkse Maan laag boven de horizon."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon on the right would be visible high in the sky, and the Moon on the left would be visible low above the horizion."
                 },
                 {
                     "type": "html",
@@ -3165,26 +3139,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_elliptic_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze dichter bij de Aarde staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Celine (C) is right, and that the Moon thus appears larger when it is closer to the Earth in its elliptical orbit. Above, we show Celine's sketch again. Note that Celine does not take scale into account; with this sketch, she just wants to illustrate the effect. How many times larger do you think the Moon appears when it is closer, compared to when it is further away (due to this effect)? Take into account the correct scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_elliptic_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Maan wanneer ze verder weg staat."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon to the right would be visible when it's close to Earth and the Moon to the left when it's further away."
                 },
                 {
                     "type": "html",
@@ -3237,26 +3211,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_refraction_evaluation",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Maan er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Maan eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Dirk (D) is right, and that the Moon thus appears larger as it lower above the horizon (due to the refraction of light by the atmosphere). Above, we show Dirk's sketch once again. Note that Dirk does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Moon appears when it is low above the horizon compared to when it is high in the sky (due to this effect)? Take into account the correct scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_refraction_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Maan zou laag boven de horizon te zien zijn en de linkse Maan hoog aan de hemel."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Moon to the right would be visible low above the horizon and the Moon to the left high in the sky."
                 },
                 {
                     "type": "html",
@@ -3302,7 +3276,7 @@ export const json = {
                 {
                     "type": "comment",
                     "name": "Third_otherexplanation_apparentmoon",
-                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Maan varieert. Leg hieronder uit welke reden dat is.",
+                    "title": "You just indicated that Finn (F) is right, and that there is thus yet another reason why the apparent size of the Moon varies. Explain below what reason that is.",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'other_variation'",
                     "isRequired": true
                 },
@@ -3311,26 +3285,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_other_evaluation",
                     "visibleIf": "{Third_otherexplanation_apparentmoon} notempty",
-                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Maan varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Maan kan worden omwille van deze reden? Neem het correcte schaalmodel van het Aarde-Maan systeem (hierboven) mee in rekening.",
+                    "title": "You just explained another reason why the apparent size of the Moon varies. How many times larger do you think the apparent size of the Moon can be due to this effect? Take into account the correct scale model of the Earth-Moon system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
-                    "visibleIf": "{Third_image_other_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Maan op haar maximale grootte en links op haar minimale grootte."
+                    "visibleIf": "{Second_image_other_evaluation} notempty",
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. To the right is the Moon at its maximal apparent size and to the left at its minimal apparent size."
                 },
                 {
                     "type": "html",
@@ -3384,7 +3358,7 @@ export const json = {
                 {
                 "type": "expression",
                 "name": "uitleg_conceptcartoon_Sun3",
-                "title": "Hierboven geven we nu het Aarde-Zon systeem weer met de JUISTE SCHAALVERHOUDINGEN (rechts is de Zon, links de Aarde op zijn maximale en minimale afstanden doorheen het jaar). Zoals het tekstvak hierboven aangeeft, zou de Aarde eigenlijk nog kleiner getekend moeten worden. We hernemen nu nog een laatste keer de verklaringen van de leerlingen over de schijnbare grootte van de Zon. Bekijk deze verklaringen opnieuw, terwijl je dit correcte schaalmodel van Aarde en Zon mee in gedachten houdt (zoom in indien nodig)."
+                "title": "Above, we now present the Earth-Sun system using the CORRECT SCALE PROPORTIONS (the Sun is on the right; the Earth is on the left, shown at its maximum and minimum distances throughout the year). As noted in the text box above, the Earth should actually be drawn even smaller. Let's revisit the students' explanations regarding the apparent size of the Sun one last time. Review these explanations while keeping this correct scale model of the Earth and Sun in mind (zoom in if necessary)."
                 },
                 {
                     "type": "html",
@@ -3394,7 +3368,7 @@ export const json = {
                 {
                     "type": "checkbox",
                     "name": "checkbox_apparent_sunsize_variation3",
-                    "title": "Wie denk je dat gelijk heeft in bovenstaande tekening? Je mag meerdere antwoorden aanduiden.",
+                    "title": "Who do you think is right in the drawing above? You may select multiple answers.",
                     "choices": [
                       {
                         "value": "equator",
@@ -3421,15 +3395,15 @@ export const json = {
                         "text": "Finn (F)"
                       },
                       {
-                        "value": "weet_niet",
-                        "text": "Ik weet het echt niet"
+                        "value": "dont_know",
+                        "text": "I really don't know"
                     }
                     ],
                     "isRequired": true
                   },
             ],
             "description": "Deel 4/4",
-            "title": "Cartoon Zon met correcte schaalmodel",
+            "title": "Cartoon Sun with correct scale model",
 
         },
         {
@@ -3445,26 +3419,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_equator_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
-                    "title": "Je gaf net aan dat Alex (A) gelijk heeft, en dat de Zon er dus 's middags groter uitziet dan bij zonsopgang (omdat je 's middags fysiek dichter bij de Zon bent dan tijdens zonsopgang). Hierboven tonen we de bijhorende schets van Alex nog eens. Merk op dat Alex geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon er 's middags uitziet vergeleken met tijdens zonsopgang (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Alex (A) is right, and that the Sun thus looks bigger at noon than at sunrise (because you are physically closer to the Sun at noon than at sunrise). Above we show Alex's accompanying sketch again. Note that Alex does not take the scale into account; with this sketch, he just wants to illustrate the effect. How much bigger do you think the Sun looks at noon compared to at sunrise (because of this effect)? Take into account the correct scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_equator_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou dan 's middags te zien zijn en de linkse Zon tijdens zonsopgang.",
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible at noon and the Sun to the left at sunrise.",
                     "hideNumber": true,
                 },
                 {
@@ -3518,26 +3492,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_hemisphere_evaluation",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'hemisphere'",
-                    "title": "Je gaf net aan dat Bob (B) gelijk heeft, en dat de Zon er dus groter uitziet vanop het ene halfrond dan vanop het andere (omdat de Aardas gekanteld is en het ene halfrond dus dichter bij de Zon staat). Hierboven tonen we de bijhorende schets van Bob nog eens. Merk op dat Bob geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet vanop het ene halfrond vergeleken met het andere halfrond (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Bob (B) is right, and that the Sun thus appears larger from one hemisphere than from the other (because the Earth's axis is tilted and therefore one hemisphere is closer to the Sun). Above, we show Bob's sketch once again. Note that Bob does not take the scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Sun appears from one hemisphere compared to the other (due to this effect)? Take into account the correct scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_hemisphere_evaluation} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou vanop het dichtere halfrond te zien zijn en de linkse Zon vanop het verdere halfrond."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible from the closer hemisphere, and the Sun to the left from the more distant hemisphere."
                 },
                 {
                     "type": "html",
@@ -3590,26 +3564,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_elliptic_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'elliptic'",
-                    "title": "Je gaf net aan dat Celine (C) gelijk heeft, en dat de Zon er dus groter uitziet naarmate de Aarde dichter bij staat in haar elliptische baan. Hierboven tonen we de bijhorende schets van Celine nog eens. Merk op dat Celine geen rekening houdt met de schaal, ze wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer de Aarde dichterbij staat vergeleken met wanneer ze verder weg staat (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Celine (C) is right, and that the Sun thus appears larger when the Earth is closer to it in its elliptical orbit. Above, we show Celine's sketch once again. Note that Celine does not take the scale into account; with this sketch, she just wants to illustrate the effect. How many times larger do you think the Sun appears when the Earth is closer, compared to when it is further away (due to this effect)? Take into account the correct scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
-                    "visibleIf": "{Third_image_elliptic_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou te zien zijn wanneer ze dicht bij de Aarde staat en de linkse Zon wanneer ze verder weg staat."
+                    "visibleIf": "{Third_image_elliptic_evaluation} notempty",
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible when it's close to Earth and the Sun to the left when it's further away."
                 },
                 {
                     "type": "html",
@@ -3662,26 +3636,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_refraction_evaluation_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'refraction'",
-                    "title": "Je gaf net aan dat Dirk (D) gelijk heeft, en dat de Zon er dus groter uitziet naarmate ze lager aan de horizon staat (vanwege de breking van het licht door de atmosfeer). Hierboven tonen we de bijhorende schets van Dirk nog eens. Merk op dat Dirk geen rekening houdt met de schaal, hij wil met deze schets enkel het effect duidelijk maken. Hoeveel keer groter denk je dat de Zon eruitziet wanneer ze laag boven de horizon staat vergeleken met hoog aan de hemel (omwille van dit effect)? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just indicated that Dirk (D) is right, and that the Sun thus appears larger as it lower above the horizon (due to the refraction of light by the atmosphere). Above, we show Dirk's sketch once again. Note that Dirk does not take scale into account; with this sketch, he just wants to illustrate the effect. How many times larger do you think the Sun appears when it is low above the horizon compared to when it is high in the sky (due to this effect)? Take into account the correct scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_refraction_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. De rechtse Zon zou laag boven de horizon te zien zijn en de linkse Zon hoog aan de hemel."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. The Sun to the right would be visible low above the horizon and the Sun to the left high in the sky."
                 },
                 {
                     "type": "html",
@@ -3727,7 +3701,7 @@ export const json = {
                 {
                     "type": "comment",
                     "name": "Third_otherexplanation_apparentsun",
-                    "title": "Je gaf net aan dat Finn (F) gelijk had, en dat er dus een andere reden is waarom de schijnbare grootte van de Zon varieert. Leg hieronder uit welke reden dat is.",
+                    "title": "You just indicated that Finn (F) is right, and that there is thus yet another reason why the apparent size of the Sun varies. Explain below what reason that is.",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'other_variation'",
                     "isRequired": true
                 },
@@ -3736,26 +3710,26 @@ export const json = {
                      "type": "rating",
                     "name": "Third_image_other_evaluation_sun",
                     "visibleIf": "{Third_otherexplanation_apparentsun} notempty",
-                    "title": "Je legde net nog een andere reden uit waarom de schijnbare grootte van de Zon varieert. Hoeveel keer groter denk je dat de schijnbare grootte van de Zon kan worden omwille van deze reden? Neem het correcte schaalmodel van het Aarde-Zon systeem (hierboven) mee in rekening.",
+                    "title": "You just explained another reason why the apparent size of the Sun varies. How many times larger do you think the apparent size of the Sun can be due to this effect? Take into account the correct scale model of the Earth-Sun system (above).",
                     "rateMin": 0,
                     "rateMax": 7,
                     "rateStep": 1,
                     "isRequired": true, 
                     "rateValues": [
-                        { "value": 0, "text": "Geen waarneembaar verschil (met het blote oog)" },
-                        { "value": 1, "text": "1,2 keer grotere diameter" },
-                        { "value": 2, "text": "1,5 keer grotere diameter" },
-                        { "value": 3, "text": "2 keer grotere diameter" },
-                        { "value": 4, "text": "4 keer grotere diameter" },
-                        { "value": 5, "text": "6 keer grotere diameter" },
-                        { "value": 6, "text": "8 keer grotere diameter" },
-                        { "value": 7, "text": "10 keer grotere diameter" }
+                        { "value": 0, "text": "No observable difference (with the naked eye)" },
+                        { "value": 1, "text": "1,2 times larger diameter" },
+                        { "value": 2, "text": "1,5 times larger diameter" },
+                        { "value": 3, "text": "2 times larger diameter" },
+                        { "value": 4, "text": "4 times larger diameter" },
+                        { "value": 5, "text": "6 times larger diameter" },
+                        { "value": 6, "text": "8 times larger diameter" },
+                        { "value": 7, "text": "10 times larger diameter" }
 ]
                 },
                 {
                     "type": "expression",
                     "visibleIf": "{Third_image_other_evaluation_sun} notempty",
-                    "title": "In de figuur hiernaast zie je hoe dat verschil er volgens jouw antwoord uit zou zien. Rechts staat de Zon op haar maximale grootte en links op haar minimale grootte."
+                    "title": "In the figure to the right, you can see what that difference would look like according to your answer. To the right is the Sun at its maximal apparent size and to the left at its minimal apparent size."
                 },
                 {
                     "type": "html",
@@ -3798,102 +3772,10 @@ export const json = {
                     "html": "<img id = 'suns_factor10' src='assets/suns_factor10.png' style='max-width:100%;' />"
                 }, 
             ],
-            "description": "Deel 4/4",
-            //"title": "Verklaring(en) Zon met correcte schaalmodel",
-        },
-
-/*
-
-        {
-            "name": "pagespecial",
-            "elements": [
-                {
-                    "type": "text",
-                    "name": 'kleinste_afstand_km',
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
-                        }
-                    ],
-                    "isRequired": true
-
-                },
-                {
-                    "type": "text",
-                    "name": 'kleinste_grootte_km',
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 0,
-                            "text": "Voer een getal groter dan 0 in."
-                        }
-                    ],
-                    "isRequired": true
-
-                },
-            ]
+            "description": "Part 4/4",
 
         },
-    
-        {
-            "name": "page18",
-            "elements": [
-                  {
-                    "type": "radiogroup",
-                    "name": "oorzaak_seizoenen",
-                    "title": "In België ervaren we verschillende seizoenen doorheen het jaar. Wat is de belangrijkste oorzaak hiervan?",
-                    "choices": [
-                        "De afstand van de Aarde tot de Zon verandert doorheen het jaar",
-                        "De snelheid van de Aarde op haar baan rond de Zon verandert doorheen het jaar",
-                        "Door de schuine stand van de aardas bevindt België zich soms korter en soms verder van de Zon doorheen het jaar",
-                        "Door de schuine stand van de aardas verandert de maximumhoogte die de Zon bereikt op een dag doorheen het jaar",
-                        "Tijdens de winter zijn er meer wolken dan tijdens de zomer, waardoor de Aarde minder kan opwarmen tijdens de winter",
-                        "Ik weet het niet"
-                    ],
-                    "otherText": "F",
-                    "isRequired": true
-                },
-                {
-                    "type": "checkbox",
-                    "name": "oorzaak_maanfasen",
-                    "title": "Waarom lijkt de vorm van de Maan, zoals we die zien vanop Aarde, te veranderen doorheen de tijd? Meerdere antwoorden zijn mogelijk.",
-                    "choices": [
-                      {
-                        "value": "object",
-                        "text": "Soms blokkeren bepaalde objecten ons zicht op (een deel van) de Maan"
-                      },
-                      {
-                        "value": "schaduw_zon",
-                        "text": "Soms ligt de Maan (gedeeltelijk) in de schaduw van de Zon"
-                      },
-                      {
-                        "value": "schaduw_aarde",
-                        "text": "Soms ligt de Maan (gedeeltelijk) in de schaduw van de Aarde"
-                      },
-                      {
-                        "value": "relatieve_positie_maan",
-                        "text": "De positie van de Maan relatief tot die van de Aarde en de Zon verandert doorheen de tijd"
-                      },
-                      {
-                        "value": "rotatie",
-                        "text": "De Maan heeft een lichte en een donkere kant en draait rond zijn as"
-                      },
-                      {
-                        "value": "weet_niet",
-                        "text": "Ik weet het niet"
-                    }
-                    ],
-                    "isRequired": true
-                  },
-            ]
-        },
-        */
+
     ],
     "allowResizeComment": false,
     "showPrevButton": false,
