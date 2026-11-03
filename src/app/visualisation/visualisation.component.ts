@@ -314,7 +314,8 @@ ball3Size: Record<string, string> = {};
     }
 
     if (commentnr === 2) {
-      this.comment = 'CORRECTE schaalmodel van de Aarde en de Maan'
+      //this.comment = 'CORRECTE schaalmodel van de Aarde en de Maan'
+      this.comment = 'CORRECT scale model of the Earth and the Moon'
     }
 
     if (percent < 1) {
