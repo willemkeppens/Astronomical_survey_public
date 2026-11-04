@@ -200,10 +200,10 @@ ball3Size: Record<string, string> = {};
         this.box1Size = 1 + 'px';
         if (commentnr === 1) {
           this.comment =
-            'Correcte schaalmodel van de Aarde met de Zon.\n' +
-            'Opmerking: de LINKSE bol zou eigenlijk nog kleiner moeten zijn.';}
+            'CORRECT scale model of the Earth and the Sun \n' +
+            'Remark: the LEFT sphere should actually even be smaller.';}
         else {
-        this.comment = 'Opmerking: op basis van je antwoorden zou de LINKSE bol eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';}
+        this.comment = 'Remark: based on your answers, the LEFT sphere should actually even be smaller. The screen can not display that, but that does not necessarily mean your answers are wrong.';}
       }
       else {
         this.box1Size = size1*rescaling + 'px';
@@ -211,7 +211,7 @@ ball3Size: Record<string, string> = {};
       }
       if (size2*rescaling < 1) {
         this.box2Size = 1 + 'px';
-        this.comment = 'Opmerking: op basis van je antwoorden zouden BEIDE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';
+        this.comment = 'Remark: based on your answers, BOTH spheres should actually be even smaller. The screen can not display that, but that does not necessarily mean your answers are wrong.';
 
       }
       else {this.box2Size = size2*rescaling + 'px'}
@@ -227,7 +227,7 @@ ball3Size: Record<string, string> = {};
     //console.log(this.box2Size)
 
     if (commentnr === 2) {
-      this.comment = 'Correcte schaalmodel van de Aarde en de Maan'
+      this.comment = 'CORRECT scale model of the Earth and the Moon'
     }
     
   }
@@ -287,10 +287,10 @@ ball3Size: Record<string, string> = {};
         this.box3Size = 1 + 'px';
         if (commentnr === 1) {
           this.comment =
-            'CORRECTE schaalmodel van de Aarde met de Zon.\n' +
-            'Opmerking: de twee LINKSE bollen zouden eigenlijk nog kleiner moeten zijn.';}
+            'CORRECT scale model of the Earth and the Sun \n' +
+            'Remark: the two spheres on the left should actually even be smaller.';}
         else {
-        this.comment = 'Opmerking: op basis van je antwoorden zouden de twee LINKSE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';}
+        this.comment = 'Remark: based on your answers, the two spheres to the LEFT should actually even be smaller. The screen con not display that, but that does not necessarily mean your answers are wrong.';}
       }
       else {
         this.box1Size = size1*rescaling + 'px';
@@ -299,7 +299,7 @@ ball3Size: Record<string, string> = {};
       }
       if (size2*rescaling < 1) {
         this.box2Size = 1 + 'px';
-        this.comment = 'Opmerking: op basis van je antwoorden zouden ALLE bollen eigenlijk nog kleiner moeten zijn. Het scherm kan dat niet tonen, maar dat betekent niet dat je antwoord daarom per se fout is.';
+        this.comment = 'Remark: based on your answers, ALL spheres should actually even be smaller. The screen con not display that, but that does not necessarily mean your answers are wrong.';
       }
       else {
         this.box2Size = size2*rescaling + 'px'
@@ -319,7 +319,7 @@ ball3Size: Record<string, string> = {};
     }
 
     if (percent < 1) {
-      this.comment2 = 'Opmerking: De middelste bol zit mogelijks (deels) verstopt achter de linkse bol. Maar dat betekent niet dat je antwoord daarom per se fout is.'
+      this.comment2 = 'Remark: the middle sphere might be (partially) hidden behind the sphere on the left. But that does not necessarily mean your answer is wrong.'
     }
     else {
       this.comment2 = '';

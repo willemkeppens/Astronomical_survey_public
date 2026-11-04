@@ -4,7 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { Model, FunctionFactory } from 'survey-core';
 import { json } from './json_2026';
 
-const taal:String = "Nederlands";
+const taal:String = "English";
 
 let tijdValidator = true;
 let tempTijdValidator = tijdValidator;
@@ -604,14 +604,14 @@ currentQuestionName: string = '';
       }     
       //value2.splice(index, 1);
       console.log(value2)
-      this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
-      this.updateQuestionTitles20(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
+      //this.updateQuestionTitles2(value2, 'Groottes_23', 'Groottes_23bis', 'Akkoord_groottes_23', 'Akkoord_groottes_23bis', 2, 1);        //FORMULERING VAN GROOTTE VRAGEN
+      //this.updateQuestionTitles20(value2, 'Groottes_12', 'Groottes_12bis', 'Akkoord_groottes_12', 'Akkoord_groottes_12bis', 1, 0);
       //this.updateQuestionTitleslaatstegrootte(value, 'kleinste_grootte_km', 0);
-      this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_23', 'Extra_vraag_23bis', 2, 1);
-      this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_12', 'Extra_vraag_12bis', 1, 0);
+      //this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_23', 'Extra_vraag_23bis', 2, 1);
+      //this.updateQuestionTitlesaantaltussen(value2, 'Extra_vraag_12', 'Extra_vraag_12bis', 1, 0);
       //this.updateQuestionTitlesRTgrts(value2, 'Reistijd_groottes_23', 'Reistijd_groottes_23bis', 'Reistijd_akkoord_groottes_23', 'Reistijd_akkoord_groottes_23bis', 2, 1);
       this.gerangschikte_groottes = value2;
-      if (value2[0] === 'Maan' && value2[1] === 'Aarde') {
+      if (value2[0] === 'Moon' && value2[1] === 'Earth') {
         this.surveyModel.setVariable('juiste_rangschikking_groottes', true)
       }
       else {
@@ -1320,7 +1320,7 @@ currentQuestionName: string = '';
     const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
     const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
     if (taal === "English") {
-      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+      this.surveyModel.getQuestionByName(question1).title = `You just answered that the diameter of the Moon is ${value} times smaller than the diameter of the Earth. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de diameter van de Maan ${value} keer kleiner is dan die van de Aarde. Hoe zeker ben je ervan dat het juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
       //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
@@ -1333,7 +1333,7 @@ currentQuestionName: string = '';
     const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
     const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
     if (taal === "English") {
-      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+      this.surveyModel.getQuestionByName(question1).title = `You just answered that the Earth maximally fits ${value} times in the distance between the Earth and the Moon. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de Aarde maximaal ${value} keer in de afstand tussen de Aarde en de Maan past. Hoe zeker ben je ervan dat het juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
       //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
@@ -1346,7 +1346,7 @@ currentQuestionName: string = '';
     const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
     const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
     if (taal === "English") {
-      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+      this.surveyModel.getQuestionByName(question1).title = `You just answered that the diameter of the Earth is ${value} times smaller than the diameter of the Sun. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de diameter van de Aarde ${value} keer kleiner is dan die van de Zon. Hoe zeker ben je ervan dat het juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
       //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 
@@ -1359,7 +1359,7 @@ currentQuestionName: string = '';
     const minValue = (value * 0.5 % 1 === 0 ? (value * 0.5) : (value * 0.5).toFixed(1));
     const maxValue = (value * 1.5 % 1 === 0 ? (value * 1.5) : (value * 1.5).toFixed(1));
     if (taal === "English") {
-      this.surveyModel.getQuestionByName(question1).title = `You just answered ${value} to the previous question. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
+      this.surveyModel.getQuestionByName(question1).title = `You just answered that the Sun maximally fits ${value} times in the distance between the Earth and the Sun. How sure are you that the exact correct answer lies between ${minValue} and ${maxValue}?`;
     } else if (taal === "Nederlands") {
       this.surveyModel.getQuestionByName(question1).title = `Je antwoordde net dat de Zon maximaal ${value} keer in de afstand tussen de Aarde en de Zon past. Hoe zeker ben je ervan dat het juiste antwoord tussen ${minValue} en ${maxValue} ligt?`;
       //this.surveyModel.getQuestionByName(question1).title = 'Hoe zeker ben je van deze antwoorden?';  //THIS IS FOR 2026 VERSION, SWITCH BACK 

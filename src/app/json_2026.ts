@@ -196,7 +196,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "first_concept_cartoon_apparentmoon",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize_AI6people.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/CC_moon_english.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -245,7 +245,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_equator",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'equator'",
-                    "html": "<img src='assets/maan_evenaar.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_equator.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -462,7 +462,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_refraction",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'refraction'",
-                    "html": "<img src='assets/maan_atmosfeer.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_atmosphere.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -618,7 +618,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "first_concept_cartoon_apparentsun",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize_AI6people.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/CC_sun_english.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -666,7 +666,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_overtime.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_overtime.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -739,7 +739,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_hemisphere",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'hemisphere'",
-                    "html": "<img src='assets/apparentsun_hemispheres.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_hemispheres.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -883,7 +883,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_refraction_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'refraction'",
-                    "html": "<img src='assets/apparentsun_refraction.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_atmosphere.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -1170,7 +1170,7 @@ export const json = {
                         {
                             "type": "expression",
                             "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
-                            "expression": "{Akkoord_afstanden_34bis}"
+                            "expression": "{Akkoord_afstanden_34bis}
                         }
                     ]
                 },
@@ -1463,7 +1463,8 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_12",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "You previously indicated that the Moon is smaller than the Earth. How many times smaller is the diameter of the Moon than the diameter of the Earth according to you?",
+                    "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1477,7 +1478,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Extra_vraag_12",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "How many times does the Earth maximally fit in the distance between the Earth and the Moon?",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1498,7 +1499,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "If we draw your previous answer to scale, it looks like this. The blue sphere on the right represents the Earth, and the smaller gray sphere on the left represents the Moon. Both the sizes of the spheres and the distance between them are drawn to scale. Do you agree with this visualization, or would you prefer to change your answer?",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
@@ -1517,7 +1518,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_12",
                     "visibleIf": "{Akkoord_groottes_12} = true && {Gok_groottes_12} = false",    
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -1538,7 +1539,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_extravraag_12",
                     "visibleIf": "{Akkoord_groottes_12} = true && {Gok_extravraag_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This questino is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -1547,7 +1548,7 @@ export const json = {
                 }
 
             ],
-            "description": "Deel 3/4",
+            "description": "Part 3/4",
 
         },
         //SIZES 1 VERSUS 2 (2)
@@ -1558,7 +1559,8 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_12bis",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "If you do not agree with the previous scaled drawing, what do you think would be a better answer? How many times smaller is the diameter of the Moon than the diameter of the Earth?",
+                    "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
                     "validators": [
                         {
@@ -1572,10 +1574,8 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Extra_vraag_12bis",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "Here, you can enter a new answer to the question: how many times does the Earth maximally fit in the distance between the Earth and the Moon?",
                     "inputType": "number",
-                    //"setValueExpression": "{firstguessdistance}",
-                    //"setValueIf": "{Extra_vraag_12bis} empty or {Extra_vraag_12bis} = {firstguessdistance}",
                     "validators": [
                         {
                             "type": "numeric",
@@ -1589,7 +1589,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_12bis",
                     "visibleIf": "{Groottes_12bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "Now that you've given a new answer, this is what it looks like to scale. The blue sphere on the right still represents the Earth, and the smaller gray sphere on the left represents the Moon. Both the sizes of the spheres and the distance between them are drawn to scale. Do you now agree with this visualization? If not, adjust your answer above until you're satisfied with the drawing.",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
@@ -1615,7 +1615,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_groottes_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -1636,7 +1636,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_extravraag_12bis",
                     "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_extravraag_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -1697,7 +1697,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_variatie_maanafstand",
                     "visibleIf": "{Akkoord_variatie_maanafstand} = true && {Gok_variatie_maanafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -1758,7 +1758,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_variatie_maanafstandbis",
                     "visibleIf": "{Akkoord_variatie_maanafstandbis} = true && {Gok_variatie_maanafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -1782,7 +1782,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "second_concept_cartoon_apparentmoon",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize_AI6people.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/CC_moon_english.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -1831,7 +1831,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_equator",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'equator'",
-                    "html": "<img src='assets/maan_evenaar.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_equator.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -2047,7 +2047,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_refraction",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'refraction'",
-                    "html": "<img src='assets/maan_atmosfeer.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_atmosphere.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -2200,7 +2200,8 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_23",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "You previously indicated that the Earth is smaller than the Sun. How many times smaller is the diameter of the Earth than the diameter of the Sun according to you?",
+                    "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2214,7 +2215,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Extra_vraag_23",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "How many times does the Sun maximally fit in the distance between the Sun and the Earth?",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2236,7 +2237,7 @@ export const json = {
                 {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "If we draw your previous answer to scale, it looks like this. The yellow sphere on the right represents the Sun, and the smaller blue sphere on the left represents the Earth. Both the sizes of the spheres and the distance between them are drawn to scale. Do you agree with this visualization, or would you prefer to change your answer?",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
@@ -2255,7 +2256,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_23",
                     "visibleIf": "{Akkoord_groottes_23} = true && {Gok_groottes_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -2276,7 +2277,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_extravraag_23",
                     "visibleIf": "{Akkoord_groottes_23} = true && {Gok_extravraag_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -2297,7 +2298,8 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Groottes_23bis",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "If you do not agree with the previous scaled drawing, what do you think would be a better answer? How many times smaller is the diameter of the Earth than the diameter of the Sun?",
+                    "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2311,7 +2313,7 @@ export const json = {
                 {
                     "type": "text",
                     "name": "Extra_vraag_23bis",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "Here, you can enter a new answer to the question: how many times does the Earth maximally fit in the distance between the Earth and the Moon?",
                     "inputType": "number",
                     "validators": [
                         {
@@ -2326,7 +2328,7 @@ export const json = {
                     "type": "boolean",
                     "name": "Akkoord_groottes_23bis",
                     "visibleIf": "{Groottes_23bis} notempty && {Extra_vraag_23bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts",
+                    "title": "Now that you've given a new answer, this is what it looks like to scale. The yellow sphere on the right still represents the Sun, and the smaller blue sphere on the left represents the Earth. Both the sizes of the spheres and the distance between them are drawn to scale. Do you now agree with this visualization? If not, adjust your answer above until you're satisfied with the drawing.",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
                     "labelFalse": "Reconsider",
@@ -2352,7 +2354,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_groottes_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_groottes_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -2373,7 +2375,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_extravraag_23bis",
                     "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_extravraag_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -2434,7 +2436,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_variatie_zonafstand",
                     "visibleIf": "{Akkoord_variatie_zonafstand} = true && {Gok_variatie_zonafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -2495,7 +2497,7 @@ export const json = {
                     "type": "text",
                     "name": "Zekerheid_variatie_zonafstandbis",
                     "visibleIf": "{Akkoord_variatie_zonafstandbis} = true && {Gok_variatie_zonafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "How certain are you of your answer?",
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -2518,7 +2520,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "second_concept_cartoon_apparentsun",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize_AI6people.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/CC_sun_english.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -2566,7 +2568,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_overtime.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_overtime.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -2639,7 +2641,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_hemisphere",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'hemisphere'",
-                    "html": "<img src='assets/apparentsun_hemispheres.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_hemispheres.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -2783,7 +2785,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_refraction_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'refraction'",
-                    "html": "<img src='assets/apparentsun_refraction.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_atmosphere.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -2939,7 +2941,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "third_concept_cartoon_apparentmoon",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentmoonsize_AI6people.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/CC_moon_english.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -2989,7 +2991,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_equator",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'equator'",
-                    "html": "<img src='assets/maan_evenaar.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_equator.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -3205,7 +3207,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_refraction",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'refraction'",
-                    "html": "<img src='assets/maan_atmosfeer.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_atmosphere.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -3363,7 +3365,7 @@ export const json = {
                 {
                     "type": "html",
                     "name": "third_concept_cartoon_apparentsun",
-                    "html": "<div class='fullwidth-image-wrap'><img src='assets/conceptcartoon_apparentsunsize_AI6people.png' class='fullwidth-image' /></div>"
+                    "html": "<div class='fullwidth-image-wrap'><img src='assets/CC_sun_english.png' class='fullwidth-image' /></div>"
                 },
                 {
                     "type": "checkbox",
@@ -3413,7 +3415,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
-                    "html": "<img src='assets/apparentsun_overtime.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_overtime.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -3486,7 +3488,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_hemisphere",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'hemisphere'",
-                    "html": "<img src='assets/apparentsun_hemispheres.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_hemispheres.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -3630,7 +3632,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_refraction_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'refraction'",
-                    "html": "<img src='assets/apparentsun_refraction.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_atmosphere.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
