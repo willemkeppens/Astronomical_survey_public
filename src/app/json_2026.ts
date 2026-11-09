@@ -4,7 +4,7 @@ export const json = {
     "width": "900px",
     "pages": [
         {
-            "name": "consentpage",
+            "name": "consentpage",    //INFORMED CONSENT PAGE
             "elements": [
                 
                 {
@@ -23,14 +23,14 @@ export const json = {
                 {
                     "type" : "text",
                     "name" : "email",
-                    "title" : "Enter your email adress below. This email adress will only be used to communicate the results of this research.",
+                    "title" : "Enter your email adress below. This email adress will only be used to communicate the results of this research.",               //OPTIONAL: LEAVE EMAIL ADRESS FOR UPDATES ABOUT THE STUDY
                     "visibleIf": "{contactinfo} contains Yes",
                 },
 
                 {
                     "type" : "checkbox",
                     "name" : "Consent",
-                    "title" : "I have read and understood the information above, and I have received answers to all my questions regarding this study. I agree to participate.",
+                    "title" : "I have read and understood the information above, and I have received answers to all my questions regarding this study. I agree to participate.",   //MANDATORY TO GIVE CONSENT BEFORE STARTING THE SURVEY
                     "choices" : ["I agree"],
                     "isRequired": true,
                 }
@@ -39,7 +39,7 @@ export const json = {
         },
 
         {
-            "name": "page1",
+            "name": "page1",                    //INTRODUCTORY PAGE WITH DEMOGRAPHIC QUESTIONS
             "elements": [
                 {
                     "type": "expression",
@@ -103,7 +103,7 @@ export const json = {
             "title": "Survey: Astronomical knowledge of secondary school students"
         },
         {
-            "name":"Initial_input_page_moon",
+            "name":"Initial_input_page_moon",  //INITIAL MULTIPLE-CHOICE QUESTION ON APPARENT MOON SIZE. 
             "elements": [
                 {
               "type": "checkbox",
@@ -123,7 +123,7 @@ export const json = {
             ]
         },
         {
-            "name": "Initial_explanation_page_moon",
+            "name": "Initial_explanation_page_moon",       //IF STUDENTS INDICATED THAT THE APPARENT MOON SIZE VARIES, THEY CAN EXPLAIN AND DRAW THEIR REASONING HERE
             "visibleIf": "{Initial_question_apparentmoon} contains 'No, it varies through time' || {Initial_question_apparentmoon} contains 'No, it varies depending where you are on Earth' || {Initial_question_apparentmoon} contains 'No, it depends on where in the sky you see the Moon' || {Initial_question_apparentmoon} contains 'No, for another reason'",
             "elements": [
             {
@@ -137,7 +137,6 @@ export const json = {
                 "type": "html",
                 "name": "canvas_question_apparentmoon",
                 "html": "<div id='canvas-container'></div>",
-                //"visibleIf": "{Initial_question_apparentmoon} notempty",  //DOES NOT WORK, TO FI
             }
 
             ],
@@ -145,7 +144,7 @@ export const json = {
 
         },
        {
-            "name":"Initial_input_page_sun",
+            "name":"Initial_input_page_sun",     //INITIAL MULTIPLE-CHOICE QUESTION ON APPARENT SUN SIZE
             "elements": [
                 {
               "type": "checkbox",
@@ -165,7 +164,7 @@ export const json = {
         ],
     },
     {
-        "name": "Initial_explanation_page_sun",
+        "name": "Initial_explanation_page_sun",                         //IF STUDENTS INDICATED THAT THE APPARENT SUN SIZE VARIES, THEY CAN EXPLAIN AND DRAW THEIR REASONING HERE
         "visibleIf": "{Initial_question_apparentsun} contains 'No, it varies through time' || {Initial_question_apparentsun} contains 'No, it varies depending where you are on Earth' || {Initial_question_apparentsun} contains 'No, it depends on where in the sky you see the Sun' || {Initial_question_apparentsun} contains 'No, for another reason'",
         "elements": [
             {
@@ -178,7 +177,6 @@ export const json = {
             {
                 "type": "html",
                 "name": "canvas_question_apparentsun",
-                //"visibleIf": "count({Initial_question_apparentsun}) > 0",
                 "html": "<div id='canvas-container'></div>",
             }
             ],
@@ -186,7 +184,7 @@ export const json = {
         },
 
         {
-            "name": "Concept_cartoon_apparentMoon1",
+            "name": "Concept_cartoon_apparentMoon1",              //FIRST ITERATION OF THE MOON CONCEPT CARTOON
             "elements": [
                 {
                 "type": "expression",
@@ -239,7 +237,7 @@ export const json = {
 
         },
         {
-            "name": "Evaluation_apparentmoon1",
+            "name": "Evaluation_apparentmoon1",                   //QUANTIFY THE SELECTED OPTIONS FROM THE FIRST MOON CONCEPT CARTOON: EFFECT SIZE ESTIMATION WITH SUPPORTING VISUALS
             "elements": [
                 {
                     "type": "html",
@@ -318,7 +316,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_equator",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'horizon'",
-                    "html": "<img src='assets/maan_horizon.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_horizon.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -390,7 +388,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_elliptic",
                     "visibleIf": "{checkbox_apparent_moonsize_variation1} contains 'elliptic'",
-                    "html": "<img src='assets/maan_eccentric.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_eccentric.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -608,11 +606,11 @@ export const json = {
 
         },
         {
-            "name": "Concept_cartoon_apparentSun1",
+            "name": "Concept_cartoon_apparentSun1",                                            //FIRST ITERATION OF THE SUN CONCEPT CARTOON
             "elements": [
                 {
                 "type": "expression",
-                "name": "uitleg_conceptcartoon_Sun1",
+                "name": "explanation_conceptcartoon_Sun1",
                 "title": "The teacher also asked the students whether they thought the Sun appeared to be the same size always and everywhere. She also asked them to illustrate their answers with a sketch, noting that they did not need to worry about the accuracy of the scale in their drawings. Alex (A), Bob (B), Celine (C), Dirk (D), Els (E), and Finn (F) each provided a different answer. Read the students' responses below and examine their sketches (zoom in if necessary)."
                 },
                 {
@@ -650,8 +648,8 @@ export const json = {
                         "text": "Finn (F)"
                       },
                       {
-                        "value": "weet_niet",
-                        "text": "Ik weet het echt niet"
+                        "value": "dont_know",
+                        "text": "I really don't know"
                     }
                     ],
                     "isRequired": true
@@ -660,7 +658,7 @@ export const json = {
         "description": "Part 2/4",
         },
         {
-            "name": "Evaluation_apparentsun1",
+            "name": "Evaluation_apparentsun1",                                                    //QUANTIFY THE SELECTED OPTIONS FROM THE FIRST SUN CONCEPT CARTOON: EFFECT SIZE ESTIMATION WITH SUPPORTING VISUALS
             "elements": [
                 {
                     "type": "html",
@@ -702,12 +700,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{First_image_equator_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{First_image_equator_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -774,12 +772,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{First_image_hemisphere_evaluation} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{First_image_hemisphere_evaluation} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -811,7 +809,7 @@ export const json = {
                     "type": "html",
                     "name": "first_image_elliptic_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation1} contains 'elliptic'",
-                    "html": "<img src='assets/apparentsun_elliptic.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_elliptic.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -846,12 +844,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{First_image_elliptic_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{First_image_elliptic_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -918,12 +916,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{First_image_refraction_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{First_image_refraction_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -992,12 +990,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{First_image_other_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{First_image_other_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -1029,40 +1027,21 @@ export const json = {
 
         },
 
-        //RANKING QUESTIONS
+        //RANKING QUESTION
         {
             "name": "page2",
             "elements": [
-
-                /*
-                {
-                    "type": "radiogroup",
-                    "name": "rangschikking_afstanden",
-                    "title": "Welke van de twee onderstaande afstanden is het grootst?",
-                    //"description": "Met 'Volgende ster' bedoelen we de ster die het dichtst bij de Zon staat van alle sterren in het heelal.",
-                    "choices": [
-                        "Aarde - Zon",
-                        //"Zon - Neptunus",
-                        //"Zon - Volgende ster",
-                        "Aarde - Maan"
-                    ],
-                    "isRequired": true,
-                    "choicesOrder": "random",
-                },
-                */
                 
                 {
                     "type": "ranking",
-                    "name": "rangschikking_groottes",
+                    "name": "ranking_sizes",
                     "title": "Rank the following objects in space from SMALLEST (1) TO LARGEST (3) by dragging them up or down.",
                     "choices": [
                         "Earth",
                         "Moon",
                         "Sun",
-                        //"Volgende ster"
                     ],
                     "isRequired": true,
-                    //"choicesOrder": "random",
                 }
             ],
             "description": "Part 3/4",
@@ -1070,8 +1049,8 @@ export const json = {
 
         
         {
-            "name": "page200",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "name": "page200",                                                    //RANKING QUESTION OF MOON, EARTH AND SUN. SELECTIVE QUESTION FOR ALL OTHER SCALE-RELATED QUESTIONS.
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
              {
               "type": "expression",
@@ -1082,387 +1061,14 @@ export const json = {
             ]
         },
 
-        /*
-        //DISTANCES 3 VERSUS 4 (1)
-        {
-            "name": "page3",
-            "elements": [
-                {
-                    "type": "text",
-                    "name": "Afstanden_34",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
-                        }
-                    ],
-                    "isRequired": true
-                }
-            ]
-        },
-        {
-            "name": "page4",
-            "elements": [
-                {
-                    "type": "boolean",
-                    "name": "Akkoord_afstanden_34",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
-                    "isRequired": true
-                },
-                {
-                    "type": "boolean",
-                    "name": "Gok_afstanden_34",
-                    "visibleIf": "{Akkoord_afstanden_34} = true",
-                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
-                    "isRequired": true
-                },
-                {
-                    "type": "text",
-                    "name": "Zekerheid_afstanden_34",
-                    "visibleIf": "{Akkoord_afstanden_34} = true && {Gok_afstanden_34} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
-                    "defaultValue": 464,
-                    "inputType": "range",
-                    "min": 1,
-                    "max": 1000,
-                    "isRequired": true
-                }
-            ]
-        },
-        //DISTANCES 3 VERSUS 4 (2)
-        {
-            "name": "page5",
-            "visibleIf": "{Akkoord_afstanden_34} = false",   //nieuwe kans om fractie in te geven
-            "elements": [
-                {
-                    "type": "text",
-                    "name": "Afstanden_34bis",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
-                        }
-                    ],
-                    "isRequired": true
-                },
-                {
-                    "type": "boolean",
-                    "name": "Akkoord_afstanden_34bis",
-                    "visibleIf": "{Afstanden_34bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
-                    "isRequired": true,
-                    "validators": [
-                        {
-                            "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
-                            "expression": "{Akkoord_afstanden_34bis}
-                        }
-                    ]
-                },
-                {
-                    "type": "boolean",
-                    "name": "Gok_afstanden_34bis",
-                    "visibleIf": "{Akkoord_afstanden_34bis} = true",
-                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
-                    "isRequired": true
-                },
-                {
-                    "type": "text",
-                    "name": "Zekerheid_afstanden_34bis",
-                    "visibleIf": "{Akkoord_afstanden_34bis} = true && {Gok_afstanden_34bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
-                    "defaultValue": 464,
-                    "inputType": "range",
-                    "min": 1,
-                    "max": 1000,
-                    "isRequired": true
-                }
-            ]
-
-        },
-        //DISTANCES 2 VERSUS 3 (1)
-        {
-            "name": "page6",
-            "elements": [
-                {
-                    "type": "text",
-                    "name": "Afstanden_23",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
-                        }
-                    ],
-                    "isRequired": true
-                }
-            ]
-        },
-        {
-            "name": "page7",
-            "elements": [
-                {
-                    "type": "boolean",
-                    "name": "Akkoord_afstanden_23",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
-                    "isRequired": true
-                },
-                {
-                    "type": "boolean",
-                    "name": "Gok_afstanden_23",
-                    "visibleIf": "{Akkoord_afstanden_23} = true",
-                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
-                    "isRequired": true
-                },
-                {
-                    "type": "text",
-                    "name": "Zekerheid_afstanden_23",
-                    "visibleIf": "{Akkoord_afstanden_23} = true && {Gok_afstanden_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
-                    "inputType": "range",
-                    "min": "0",
-                    "max": "1000",
-                    "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
-                }
-            ]
-
-        },
-        //DISTANCES 2 VERSUS 3 (2)
-        {
-            "name": "page8",
-            "visibleIf": "{Akkoord_afstanden_23} = false",   //nieuwe kans om fractie in te geven
-            "elements": [
-                {
-                    "type": "text",
-                    "name": "Afstanden_23bis",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
-                        }
-                    ],
-                    "isRequired": true
-                },
-                {
-                    "type": "boolean",
-                    "name": "Akkoord_afstanden_23bis",
-                    "visibleIf": "{Afstanden_23bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
-                    "isRequired": true,
-                    "validators": [
-                        {
-                            "type": "expression",
-                            "text": "Pas uw antwoord hierboven aan tot u tevreden bent met de visualisatie. Selecteer dan 'Akkoord' op deze vraag.", //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
-                            "expression": "{Akkoord_afstanden_23bis}"
-                        }
-                    ]
-                },
-                {
-                    "type": "boolean",
-                    "name": "Gok_afstanden_23bis",
-                    "visibleIf": "{Akkoord_afstanden_23bis} = true",
-                    "title": "Zou je zeggen dat je antwoord een compleet willekeurige gok was of eerder een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
-                    "isRequired": true
-                },
-                {
-                    "type": "text",
-                    "name": "Zekerheid_afstanden_23bis",
-                    "visibleIf": "{Akkoord_afstanden_23bis} = true && {Gok_afstanden_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
-                    "inputType": "range",
-                    "min": "0",
-                    "max": "1000",
-                    "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
-                }
-            ]
-
-        },
-        
-        //DISTANCES 1 VERSUS 2 (1)
-        {
-            "name": "page9",
-            "elements": [
-                {
-                    "type": "text",
-                    "name": "Afstanden_12",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
-                        }
-                    ],
-                    "isRequired": true
-                }
-            ],
-        "description": "Deel 3/4",
-
-        },
-        {
-            "name": "page10",
-            "elements": [
-                {
-                    "type": "boolean",
-                    "name": "Akkoord_afstanden_12",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
-                    "isRequired": true
-                },
-                {
-                    "type": "boolean",
-                    "name": "Gok_afstanden_12",
-                    "visibleIf": "{Akkoord_afstanden_12} = true",
-                    "title": "Was je antwoord een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
-                    "isRequired": true
-                },
-                {
-                    "type": "text",
-                    "name": "Zekerheid_afstanden_12",
-                    "visibleIf": "{Akkoord_afstanden_12} = true && {Gok_afstanden_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
-                    "inputType": "range",
-                    "min": "0",
-                    "max": "1000",
-                    "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
-                }
-            ],
-        "description": "Deel 3/4",
-
-        },
-        //DISTANCES 1 VERSUS 2 (2)
-        {
-            "name": "page11",
-            "visibleIf": "{Akkoord_afstanden_12} = false",   //nieuwe kans om fractie in te geven
-            "elements": [
-                {
-                    "type": "text",
-                    "name": "Afstanden_12bis",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "inputType": "number",
-                    //"setValueExpression": "{firstguess}",
-                    //"setValueIf": "{Afstanden_12bis} empty or not {Afstanden_12.isModified}",
-                    "validators": [
-                        {
-                            "type": "numeric",
-                            "minValue": 1,
-                            "text": "Voer een getal groter dan 1 in."
-                        }
-                    ],
-                    "isRequired": true
-                },
-                {
-                    "type": "boolean",
-                    "name": "Akkoord_afstanden_12bis",
-                    "visibleIf": "{Afstanden_12bis} notempty",
-                    "title": "Wordt geformuleerd in app.component.ts",
-                    "description": "Met 'Akkoord' bedoelen we hier dat deze tekening in jouw ogen een realistische voorstelling op schaal is.",
-                    "labelTrue": "Akkoord",
-                    "labelFalse": "Veranderen",
-                    "isRequired": true,
-                    "validators": [
-                        {
-                            "type": "expression",
-                            "text": "Pas je antwoord hierboven aan tot je tevreden bent met de tekening. Selecteer dan 'Akkoord' op deze vraag.",    //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
-                            "expression": "{Akkoord_afstanden_12bis}"
-                        }
-                    ]
-                },
-                {
-                    "type": "boolean",
-                    "name": "Gok_afstanden_12bis",
-                    "visibleIf": "{Akkoord_afstanden_12bis} = true",
-                    "title": "Was je antwoord een compleet willekeurige gok of een beredeneerde inschatting?",
-                    "labelTrue": "Gok",
-                    "labelFalse": "Inschatting",
-                    "isRequired": true
-                },
-                {
-                    "type": "text",
-                    "name": "Zekerheid_afstanden_12bis",
-                    "visibleIf": "{Akkoord_afstanden_12bis} = true && {Gok_afstanden_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "Hoe zeker ben je van je antwoord?",
-                    "description": "(Links = heel onzeker, Rechts = heel zeker)",
-                    "inputType": "range",
-                    "min": "0",
-                    "max": "1000",
-                    "isRequired": true,
-                    "startText": "Heel onzeker",  //Deze dingen werken niet, tekst verschijnt niet bij de range vraag..
-                    "endText": "Heel zeker"
-                }
-            ],
-            "description": "Deel 3/4",
-        },
-        
-        
-        {
-            "name": "page300",
-            "elements": [
-             {
-              "type": "expression",
-              "name": "Info_scherm_groottes_fracties",
-              "title": "In de volgende vragen gaan we wat dieper in op je vorige rangschikking over de groottes van verschillende objecten in de ruimte. Je krijgt regelmatig de kans om een antwoord te herzien en om aan te geven of je antwoord een gok was. Als je antwoord geen gok was maar eerder een (ruwe) inschatting, dan geven we je weer steeds de kans om aan te geven hoe zeker je bent van je antwoord.",
-              "description": "Met een gok bedoelen we steeds dat je antwoord compleet willekeurig was, dat je dus zomaar iets gezegd hebt zonder dat er een idee of redenering achter zit. Van zodra je wel een redenering maakt, is het dus geen gok meer. Een redenering is bijvoorbeeld ook: 'Ik herinner me dat ik ooit heb gelezen dat object X veel groter is dan object Y, maar ik ben vergeten hoeveel groter precies dus ik heb gewoon een groot getal ingegeven'."
-             }
-            ]
-        },
-        */
-
-        //SIZES 1 VERSUS 2 (1)
+        //SIZES AND DISTANCE MOON AND EARTH (1)
         {
             "name": "page15",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
                     "type": "text",
-                    "name": "Groottes_12",
+                    "name": "Sizes_Earth_Moon",
                     "title": "You previously indicated that the Moon is smaller than the Earth. How many times smaller is the diameter of the Moon than the diameter of the Earth according to you?",
                     "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
@@ -1477,7 +1083,7 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Extra_vraag_12",
+                    "name": "Distance_Earth_Moon",
                     "title": "How many times does the Earth maximally fit in the distance between the Earth and the Moon?",
                     "inputType": "number",
                     "validators": [
@@ -1493,12 +1099,12 @@ export const json = {
             "description": "Part 3/4",
         },
         {
-            "name": "page16",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "name": "page16",                                               //VISUALIZATION OF EARTH-MOON SCALE MODEL. IF STUDENTS AGREE, ASSESSMENT OF GUESS/ESTIMATE AND CERTAINTY LEVEL
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
                     "type": "boolean",
-                    "name": "Akkoord_groottes_12",
+                    "name": "Agree_sizes_Earth_Moon",
                     "title": "If we draw your previous answer to scale, it looks like this. The blue sphere on the right represents the Earth, and the smaller gray sphere on the left represents the Moon. Both the sizes of the spheres and the distance between them are drawn to scale. Do you agree with this visualization, or would you prefer to change your answer?",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -1507,8 +1113,8 @@ export const json = {
                 },
                 {
                     "type": "boolean",
-                    "name": "Gok_groottes_12",
-                    "visibleIf": "{Akkoord_groottes_12} = true",
+                    "name": "Guess_sizes_Earth_Moon",
+                    "visibleIf": "{Agree_sizes_Earth_Moon} = true",
                     "title": "Was your answer about the relative sizes of the Earth and the Moon a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -1516,8 +1122,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_groottes_12",
-                    "visibleIf": "{Akkoord_groottes_12} = true && {Gok_groottes_12} = false",    
+                    "name": "Certainty_sizes_Earth_Moon",
+                    "visibleIf": "{Agree_sizes_Earth_Moon} = true && {Guess_sizes_Earth_Moon} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -1528,8 +1134,8 @@ export const json = {
                 
                 {
                     "type": "boolean",
-                    "name": "Gok_extravraag_12",
-                    "visibleIf": "{Akkoord_groottes_12} = true",
+                    "name": "Guess_distance_Earth_Moon",
+                    "visibleIf": "{Agree_sizes_Earth_Moon} = true",
                     "title": "Was your answer about the distance between the Earth and the Moon a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -1537,9 +1143,9 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_extravraag_12",
-                    "visibleIf": "{Akkoord_groottes_12} = true && {Gok_extravraag_12} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
-                    "title": "This questino is formulated in app.component.ts.",
+                    "name": "Certainty_distance_Earth_Moon",
+                    "visibleIf": "{Agree_sizes_Earth_Moon} = true && {Guess_distance_Earth_Moon} = false",    
+                    "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
                     "min": "0",
@@ -1551,14 +1157,14 @@ export const json = {
             "description": "Part 3/4",
 
         },
-        //SIZES 1 VERSUS 2 (2)
+        //SIZES AND DISTANCE MOON AND EARTH (2)
         {
             "name": "page17",
-            "visibleIf": "{Akkoord_groottes_12} = false",   //nieuwe kans om fractie in te geven
+            "visibleIf": "{Agree_sizes_Earth_Moon} = false",                           //IF STUDENTS DID NOT AGREE WITH PREVIOUS VISUALIZATION, THEY CAN ENTER NEW ANSWERS HERE
             "elements": [
                 {
                     "type": "text",
-                    "name": "Groottes_12bis",
+                    "name": "Sizes_Earth_Moon_bis",
                     "title": "If you do not agree with the previous scaled drawing, what do you think would be a better answer? How many times smaller is the diameter of the Moon than the diameter of the Earth?",
                     "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
@@ -1573,7 +1179,7 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Extra_vraag_12bis",
+                    "name": "Distance_Earth_Moon_bis",
                     "title": "Here, you can enter a new answer to the question: how many times does the Earth maximally fit in the distance between the Earth and the Moon?",
                     "inputType": "number",
                     "validators": [
@@ -1587,8 +1193,8 @@ export const json = {
                 },
                 {
                     "type": "boolean",
-                    "name": "Akkoord_groottes_12bis",
-                    "visibleIf": "{Groottes_12bis} notempty",
+                    "name": "Agree_sizes_Earth_Moon_bis",                         //NEW VISUALIZATION, STUDENTS CAN CONTINUE ADJUSTING ANSWERS TO SEE THE IMAGE CHANGE IN REAL-TIME.
+                    "visibleIf": "{Sizes_Earth_moon_bis} notempty",
                     "title": "Now that you've given a new answer, this is what it looks like to scale. The blue sphere on the right still represents the Earth, and the smaller gray sphere on the left represents the Moon. Both the sizes of the spheres and the distance between them are drawn to scale. Do you now agree with this visualization? If not, adjust your answer above until you're satisfied with the drawing.",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -1597,15 +1203,15 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
-                            "expression": "{Akkoord_groottes_12bis}"
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",      //EVENTUALLY, STUDENTS ARE OBLIGED TO AGREE WITH THE VISUALIZATION BEFORE MOVING ON.
+                            "expression": "{Agree_sizes_Earth_Moon_bis}"
                         }
                     ]
                 },
                 {
                     "type": "boolean",
-                    "name": "Gok_groottes_12bis",
-                    "visibleIf": "{Akkoord_groottes_12bis} = true",
+                    "name": "Guess_sizes_Earth_Moon_bis",
+                    "visibleIf": "{Agree_sizes_Earth_Moon_bis} = true",                    //ASSESSMENTS OF GUESS/ESTIMATE AND CERTAINTY LEVEL AFTER STUDENTS (EVENTUALLY) AGREED WITH VISUALIZATION
                     "title": "Was your answer about the relative sizes of the Earth and the Moon a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -1613,8 +1219,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_groottes_12bis",
-                    "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_groottes_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_sizes_Earth_Moon_bis",
+                    "visibleIf": "{Agree_sizes_Earth_Moon_bis} = true && {Guess_sizes_Earth_Moon_bis} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -1625,8 +1231,8 @@ export const json = {
 
                 {
                     "type": "boolean",
-                    "name": "Gok_extravraag_12bis",
-                    "visibleIf": "{Akkoord_groottes_12bis} = true",
+                    "name": "Guess_distance_Earth_Moon_bis",
+                    "visibleIf": "{Agree_sizes_Earth_Moon_bis} = true",
                     "title": "Was your answer about the distance between the Earth and the Moon a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -1634,8 +1240,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_extravraag_12bis",
-                    "visibleIf": "{Akkoord_groottes_12bis} = true && {Gok_extravraag_12bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_distance_Earth_Moon_bis",
+                    "visibleIf": "{Agree_sizes_Earth_Moon_bis} = true && {Guess_distance_Earth_Moon_bis} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -1648,14 +1254,14 @@ export const json = {
         },
 
 
-        //VARIATION IN MOON-EARTH DISTANCE
+        //VARIATION IN MOON-EARTH DISTANCE (1)
         {
             "name": "variation_moon_inputpage",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
-                    "type": "text",
-                    "name": "First_variation_moondistance",
+                    "type": "text",                                              //ASSESSMENT OF STUDENTS ESTIMATES OF THE VARIATION IN DISTANCE BETWEEN EARTH AND MOON (EXPRESSED IN A PERCENTAGE)
+                    "name": "Variation_moondistance",
                     "title": "If this is the maximum distance between the Earth and the Moon, by what percentage can it decrease (over the course of a month) to reach the minimum distance? If you believe the distance does not vary, enter 0. If you believe the Moon can approach the Earth entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
@@ -1673,11 +1279,11 @@ export const json = {
 
         {
             "name": "first_visualisation_moondistance",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
-                {
+                {                                                           //NEW VISUALIZATION, ADDING A SECOND MOON TO SHOW VARIATION IN DISTANCE OVER THE COURSE OF A MONTH
                     "type": "boolean",
-                    "name": "Akkoord_variatie_maanafstand",
+                    "name": "Agree_variation_moondistance",
                     "title": "Your previous answer looks like this when drawn to scale. The blue sphere on the right still represents the Earth. The dark grey sphere on the left represents the Moon at its maximum distance from the Earth. The transparent sphere to the right of that represents the Moon at its minimum distance from the Earth. Do you agree with this drawing to scale, or would you rather like to reconsider your previous answer?",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -1685,9 +1291,9 @@ export const json = {
                     "isRequired": true
                 },
                 {
-                    "type": "boolean",
-                    "name": "Gok_variatie_maanafstand",
-                    "visibleIf": "{Akkoord_variatie_maanafstand} = true",
+                    "type": "boolean",                                     //IF STUDENTS AGREE WITH THE VISUALIZATION, ASSESSMENT OF GUESS/ESTIMATE AND CERTAINTY LEVEL
+                    "name": "Guess_variation_moondistance",
+                    "visibleIf": "{Agree_variation_moondistance} = true",
                     "title": "Was your previous answer a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -1695,8 +1301,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_variatie_maanafstand",
-                    "visibleIf": "{Akkoord_variatie_maanafstand} = true && {Gok_variatie_maanafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_variation_moondistance",
+                    "visibleIf": "{Agree_variation_moondistance} = true && {Guess_variation_moondistance} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -1708,14 +1314,14 @@ export const json = {
             "description": "Part 3/4",
 
         },
-        //VARIATION MOON DISTANCE (2)
+        //VARIATION MOON-EARTH DISTANCE (2)
         {
             "name": "second_visualisation_moondistance",
-            "visibleIf": "{Akkoord_variatie_maanafstand} = false",   //nieuwe kans om fractie in te geven
+            "visibleIf": "{Agree_variation_moondistance} = false",                   //IF STUDENTS DID NOT AGREE WITH PREVIOUS VISLUALIZATION, THEY CAN ENTER A NEW ANSWER HERE ON THE VARIATION IN EARTH-MOON DISTANCE
             "elements": [
                 {
                     "type": "text",
-                    "name": "Second_variation_moondistance",
+                    "name": "Variation_moondistance_bis",
                     "title": "If you do not agree with the previous representation, what would be a better answer? By what percentage can the maximum distance between the Earth and the Moon decrease (over the course of a month) to reach the minimum distance? If you believe that this distance does not vary, enter 0. If you believe the Moon can approach the Earth entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
@@ -1730,8 +1336,8 @@ export const json = {
                 },
                 {
                     "type": "boolean",
-                    "name": "Akkoord_variatie_maanafstandbis",
-                    "visibleIf": "{Second_variation_moondistance} notempty",
+                    "name": "Agree_variation_moondistance_bis",                         //NEW VISUALIZATION SHOWING THE NEW ANSWER OF VARIATION IN EARTH-MOON DISTANCE
+                    "visibleIf": "{Variation_moondistance_bis} notempty",
                     "title": "When you enter a new answer (and press Enter), you will see the representation above change. The blue sphere on the right still represents the Earth. The dark-grey sphere on the left represents the Moon at its maximum distance from the Earth. The transparent sphere to the right of that represents the Moon at its minimum distance from the Earth. Do you now agree with this representation? If not, adjust your answer above until you are satisfied with the drawing.",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -1740,15 +1346,15 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",  
-                            "expression": "{Akkoord_variatie_maanafstandbis}"
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",      //EVENTUALLY, STUDENTS MUST AGREE WITH THE VISUALIZATION BEFORE MOVING ON.
+                            "expression": "{Agree_variation_moondistance_bis}"
                         }
                     ]
                 },
                 {
                     "type": "boolean",
-                    "name": "Gok_variatie_maanafstandbis",
-                    "visibleIf": "{Akkoord_variatie_maanafstandbis} = true",
+                    "name": "Guess_variation_moondistance_bis",                        //WHEN STUDENTS (EVENTUALLY) AGREED WITH THE VISUALIZATION: ASSESSMENT OF GUESS/ESTIMATE AND CERTAINTY LEVEL
+                    "visibleIf": "{Agree_variation_moondistance_bis} = true",
                     "title": "Was your previous answer a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -1756,8 +1362,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_variatie_maanafstandbis",
-                    "visibleIf": "{Akkoord_variatie_maanafstandbis} = true && {Gok_variatie_maanafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_variation_moondistance_bis",
+                    "visibleIf": "{Agree_variation_moondistance_bis} = true && {Guess_variation_moondistance_bis} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -1771,12 +1377,12 @@ export const json = {
 
 
         {
-            "name": "Concept_cartoon_apparentMoon2",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "name": "Concept_cartoon_apparentMoon2",                            //SECOND ITERATION OF MOON CONCEPT CARTOON, SIMULTANEOUSLY SHOWING THE STUDENTS' PERSONAL SCALE MODEL OF THE EARTH-MOON SYSTEM
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
                 "type": "expression",
-                "name": "uitleg_conceptcartoon2",
+                "name": "explanation_conceptcartoon2",
                 "title": "Above, we continue to display the scale model of the Earth-Moon system, based on the relative distances and sizes you just specified. Let's revisit the earlier explanations provided by the students regarding the apparent size of the Moon. Review these explanations once more, keeping your scale model of the Earth and the Moon in mind (zoom in if necessary)."
                 },
                 {
@@ -1825,7 +1431,7 @@ export const json = {
         },
         {
             "name": "Evaluation_apparentmoon2",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "visibleIf": "{correct_ranking_sizes} = true",                               //QUANTIFY THE SELECTED OPTIONS FROM THE SECOND MOON CONCEPT CARTOON: EFFECT SIZE ESTIMATION WITH SUPPORTING VISUALS
             "elements": [
                 {
                     "type": "html",
@@ -1903,7 +1509,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_horizon",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'horizon'",
-                    "html": "<img src='assets/maan_horizon.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_horizon.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -1975,7 +1581,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_elliptic",
                     "visibleIf": "{checkbox_apparent_moonsize_variation2} contains 'elliptic'",
-                    "html": "<img src='assets/maan_eccentric.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_eccentric.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -2191,15 +1797,17 @@ export const json = {
             ],
             "description": "Part 3/4",
         },
-//SIZES 2 VERSUS 3 (1)
+
+
+//SIZES AND DISTANCE SUN AND EARTH (1)
         {
             "name": "page12",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
 
                 {
-                    "type": "text",
-                    "name": "Groottes_23",
+                    "type": "text",                                             //ESTIMATES OF THE RELATIVE SIZES AND DISTANCE BETWEEN THE EARTH AND THE SUN
+                    "name": "Sizes_Earth_Sun",
                     "title": "You previously indicated that the Earth is smaller than the Sun. How many times smaller is the diameter of the Earth than the diameter of the Sun according to you?",
                     "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
@@ -2214,7 +1822,7 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Extra_vraag_23",
+                    "name": "Distance_Earth_Sun",
                     "title": "How many times does the Sun maximally fit in the distance between the Sun and the Earth?",
                     "inputType": "number",
                     "validators": [
@@ -2231,12 +1839,12 @@ export const json = {
             "description": "Part 3/4",
         },
         {
-            "name": "page13",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "name": "page13",                                            //VISUALIZATION OF THE EARTH AND THE SUN ACCORDING TO THE SCALE ESTIMATES OF THE STUDENTS
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
                     "type": "boolean",
-                    "name": "Akkoord_groottes_23",
+                    "name": "Agree_sizes_Earth_Sun",
                     "title": "If we draw your previous answer to scale, it looks like this. The yellow sphere on the right represents the Sun, and the smaller blue sphere on the left represents the Earth. Both the sizes of the spheres and the distance between them are drawn to scale. Do you agree with this visualization, or would you prefer to change your answer?",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -2244,9 +1852,9 @@ export const json = {
                     "isRequired": true
                 },
                 {
-                    "type": "boolean",
-                    "name": "Gok_groottes_23",
-                    "visibleIf": "{Akkoord_groottes_23} = true",
+                    "type": "boolean",                                    //IF STUDENTS AGREE WITH THE VISUALIZATION: ASSESSMENT OF GUESS/ESTIMATE AND CERTAINTY LEVEL
+                    "name": "Guess_sizes_Earth_Sun",
+                    "visibleIf": "{Agree_sizes_Earth_Sun} = true",
                     "title": "Was your answer about the relative sizes of the Earth and the Sun a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -2254,8 +1862,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_groottes_23",
-                    "visibleIf": "{Akkoord_groottes_23} = true && {Gok_groottes_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_sizes_Earth_Sun",
+                    "visibleIf": "{Agree_sizes_Earth_Sun} = true && {Guess_sizes_Earth_Sun} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -2266,8 +1874,8 @@ export const json = {
 
                 {
                     "type": "boolean",
-                    "name": "Gok_extravraag_23",
-                    "visibleIf": "{Akkoord_groottes_23} = true",
+                    "name": "Guess_distance_Earth_Sun",
+                    "visibleIf": "{Agree_sizes_Earth_Sun} = true",
                     "title": "Was your answer about the distance between the Earth and the Sun a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -2275,8 +1883,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_extravraag_23",
-                    "visibleIf": "{Akkoord_groottes_23} = true && {Gok_extravraag_23} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_distance_Earth_Sun",
+                    "visibleIf": "{Agree_sizes_Earth_Sun} = true && {Guess_distance_Earth_Sun} = false",   
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -2289,15 +1897,15 @@ export const json = {
 
         },
 
-        //SIZES 2 VERSUS 3 (2)
+        //SIZES AND DISTANCE SUN AND EARTH (2)
         {
             "name": "page14",
-            "visibleIf": "{Akkoord_groottes_23} = false",   //nieuwe kans om fractie in te geven
+            "visibleIf": "{Agree_sizes_Earth_Sun} = false",  
             "elements": [
 
                 {
-                    "type": "text",
-                    "name": "Groottes_23bis",
+                    "type": "text",                                            //IF STUDENTS DID NOT AGREE WITH THE PREVIOUS VISUALIZATION, THEY CAN ENTER NEW ANSWERS TO THE RELATIVE SIZES AND DISTANCE BETWEEN THE EARTH AND THE SUN
+                    "name": "Sizes_Earth_Sun_bis",
                     "title": "If you do not agree with the previous scaled drawing, what do you think would be a better answer? How many times smaller is the diameter of the Earth than the diameter of the Sun?",
                     "description": "Illustrative example: the diameter of a tennis ball (± 6cm) is about 4 times smaller than the diameter of a basketball (± 24cm).",
                     "inputType": "number",
@@ -2312,7 +1920,7 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Extra_vraag_23bis",
+                    "name": "Distance_Earth_Sun_bis",
                     "title": "Here, you can enter a new answer to the question: how many times does the Earth maximally fit in the distance between the Earth and the Moon?",
                     "inputType": "number",
                     "validators": [
@@ -2325,9 +1933,9 @@ export const json = {
                     "isRequired": true
                 },
                 {
-                    "type": "boolean",
-                    "name": "Akkoord_groottes_23bis",
-                    "visibleIf": "{Groottes_23bis} notempty && {Extra_vraag_23bis} notempty",
+                    "type": "boolean",                                                     //NEW VISUALIZATION OF THE EARTH-SUN SYSTEM, SHOWING THE NEW ANSWERS OF THE STUDENTS. STUDENTS CAN CONTINUE CHANGING THEIR ANSWERS AND SEE THE SCALE MODEL ADOPT IN REAL-TIME.
+                    "name": "Agree_sizes_Earth_Sun_bis",
+                    "visibleIf": "{Sizes_Earth_Sun_bis} notempty && {Distance_Earth_Sun_bis} notempty",
                     "title": "Now that you've given a new answer, this is what it looks like to scale. The yellow sphere on the right still represents the Sun, and the smaller blue sphere on the left represents the Earth. Both the sizes of the spheres and the distance between them are drawn to scale. Do you now agree with this visualization? If not, adjust your answer above until you're satisfied with the drawing.",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -2336,15 +1944,15 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",   //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
-                            "expression": "{Akkoord_groottes_23bis}"
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",     //EVENTUALLY, STUDENTS MUST AGREE WITH THE SCALE MODEL
+                            "expression": "{Agree_sizes_Earth_Sun_bis}"
                         }
                     ]
                 },
                 {
                     "type": "boolean",
-                    "name": "Gok_groottes_23bis",
-                    "visibleIf": "{Akkoord_groottes_23bis} = true",
+                    "name": "Guess_sizes_Earth_Sun_bis",                             //WHEN STUDENTS (EVENTUALLY) AGREED WITH THE SCALE MODEL: ASSESSMENT OF GUESS/ESTIMATE AND CERTAINTY LEVEL.
+                    "visibleIf": "{Agree_sizes_Earth_Sun_bis} = true",
                     "title": "Was your answer about the relative sizes of the Earth and the Sun a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -2352,8 +1960,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_groottes_23bis",
-                    "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_groottes_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_sizes_Earth_Sun_bis",
+                    "visibleIf": "{Agree_sizes_Earth_Sun_bis} = true && {Guess_sizes_Earth_Sun_bis} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -2364,8 +1972,8 @@ export const json = {
 
                 {
                     "type": "boolean",
-                    "name": "Gok_extravraag_23bis",
-                    "visibleIf": "{Akkoord_groottes_23bis} = true",
+                    "name": "Guess_distance_Earth_Sun_bis",
+                    "visibleIf": "{Agree_sizes_Earth_Sun_bis} = true",
                     "title": "Was your answer about the distance between the Earth and the Sun a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -2373,8 +1981,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_extravraag_23bis",
-                    "visibleIf": "{Akkoord_groottes_23bis} = true && {Gok_extravraag_23bis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_distance_Earth_Sun_bis",
+                    "visibleIf": "{Agree_sizes_Earth_Sun_bis} = true && {Guess_distance_Earth_Sun_bis} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -2387,14 +1995,14 @@ export const json = {
 
         },
 
-        //VARIATION IN SUN-EARTH DISTANCE
+        //VARIATION IN SUN-EARTH DISTANCE (1)
         {
             "name": "variation_sun_inputpage",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
-                    "type": "text",
-                    "name": "First_variation_sundistance",
+                    "type": "text",                                                      //ASSESSING STUDENTS' ESTIMATES ON THE VARIATION IN DISTANCE BETWEEN THE EARTH AND THE SUN (EXPRESSED IN PERCENTAGE OVER THE COURSE OF A YEAR)
+                    "name": "Variation_sundistance",
                     "title": "If this is the maximum distance between the Earth and the Sun, by what percentage can it decrease (over the course of a year) to reach the minimum distance? If you believe the distance does not vary, enter 0. If you believe the Earth can approach the Sun entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
@@ -2411,12 +2019,12 @@ export const json = {
         },
 
         {
-            "name": "first_visualisation_sundistance",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "name": "first_visualisation_sundistance",                             //SHOWING A NEW VISUALIZATION, ADDING A SECOND EARTH TO THE SCALE MODEL TO INDICATE THE AMOUNT OF VARIATION IN EARTH-SUN DISTANCE
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
                     "type": "boolean",
-                    "name": "Akkoord_variatie_zonafstand",
+                    "name": "Agree_variation_sundistance",
                     "title": "Your previous answer looks like this when drawn to scale. The yellow sphere on the right still represents the Sun. The blue sphere on the left represents the Earth at its maximum distance from the Sun. The transparent sphere to the right of that represents the Earth at its minimum distance from the Sun. Do you agree with this drawing to scale, or would you rather like to reconsider your previous answer?",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -2425,8 +2033,8 @@ export const json = {
                 },
                 {
                     "type": "boolean",
-                    "name": "Gok_variatie_zonafstand",
-                    "visibleIf": "{Akkoord_variatie_zonafstand} = true",
+                    "name": "Guess_variation_sundistance",                      //IF STUDENTS AGREE WITH THE VISUALIZATION: ASSESSMENT OF GUESS/ESTIMATE AND CERTAINTY LEVEL
+                    "visibleIf": "{Agree_variation_sundistance} = true",
                     "title": "Was your previous answer a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -2434,8 +2042,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_variatie_zonafstand",
-                    "visibleIf": "{Akkoord_variatie_zonafstand} = true && {Gok_variatie_zonafstand} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_variation_sundistance",
+                    "visibleIf": "{Agree_variation_sundistance} = true && {Guess_variation_sundistance} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -2447,14 +2055,14 @@ export const json = {
             "description": "Part 3/4",
 
         },
-        //VARIATION SUN DISTANCE (2)
+        //VARIATION IN SUN-EARTH DISTANCE (2)
         {
             "name": "second_visualisation_sundistance",
-            "visibleIf": "{Akkoord_variatie_zonafstand} = false",   //nieuwe kans om fractie in te geven
+            "visibleIf": "{Agree_variation_sundistance} = false",   
             "elements": [
                 {
-                    "type": "text",
-                    "name": "Second_variation_sundistance",
+                    "type": "text",                                                   //IF STUDENTS DO NOT AGREE WITH THE PREVIOUS VISUALIZATION, THEY CAN ENTER A NEW ANSWER ON THE VARIATION IN SUN-EARTH DISTANCE
+                    "name": "Variation_sundistance_bis",
                     "title": "If you do not agree with the previous representation, what would be a better answer? By what percentage can the maximum distance between the Earth and the Sun decrease (over the course of a year) to reach the minimum distance? If you believe that this distance does not vary, enter 0. If you believe the Earth can approach the Sun entirely, enter 100.",
                     "inputType": "number",
                     "validators": [
@@ -2469,8 +2077,8 @@ export const json = {
                 },
                 {
                     "type": "boolean",
-                    "name": "Akkoord_variatie_zonafstandbis",
-                    "visibleIf": "{Second_variation_sundistance} notempty",
+                    "name": "Agree_variation_sundistance_bis",                        //NEW VISUALIZATION, SHOWING THE ADJUSTED ANSWER OF THE STUDENTS. STUDENTS CAN KEEP ADJUSTING THEIR ANSWER AND SEE THE VISUALIZATION CHANGE IN REAL-TIME.
+                    "visibleIf": "{Variation_sundistance_bis} notempty",
                     "title": "When you enter a new answer (and press Enter), you will see the representation above change. The yellow sphere on the right still represents the Sun. The blue sphere on the left represents the Earth at its maximum distance from the Sun. The transparent sphere to the right of that represents the Earth at its minimum distance from the Sun. Do you now agree with this representation? If not, adjust your answer above until you are satisfied with the drawing.",
                     "description": "By 'Agree', we here mean that, in your view, this drawing is a realistic representation to scale.",
                     "labelTrue": "Agree",
@@ -2479,15 +2087,15 @@ export const json = {
                     "validators": [
                         {
                             "type": "expression",
-                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",  //Uiteindelijk moet de leerling wel akkoord gaan met visualisatie.
-                            "expression": "{Akkoord_variatie_zonafstandbis}"
+                            "text": "Adjust your answer above until you are satisfied with the drawing. Then select 'Agree' to this question.",     //EVENTUALLY, STUDENTS MUST AGREE WITH THE VISUALIZATION BEFORE MOVING ON.
+                            "expression": "{Agree_variation_sundistance_bis}"
                         }
                     ]
                 },
                 {
                     "type": "boolean",
-                    "name": "Gok_variatie_zonafstandbis",
-                    "visibleIf": "{Akkoord_variatie_zonafstandbis} = true",
+                    "name": "Guess_variation_sundistance_bis",                        //WHEN STUDENTS (EVENTUALLY) AGREED WITH THE VISUALIZATION: ASSESSMENT OF GUESS/ESTIMATE AND CERTAINTY LEVEL
+                    "visibleIf": "{Agree_variation_sundistance_bis} = true",
                     "title": "Was your previous answer a completely random guess or a reasoned estimate?",
                     "labelTrue": "Guess",
                     "labelFalse": "Estimate",
@@ -2495,8 +2103,8 @@ export const json = {
                 },
                 {
                     "type": "text",
-                    "name": "Zekerheid_variatie_zonafstandbis",
-                    "visibleIf": "{Akkoord_variatie_zonafstandbis} = true && {Gok_variatie_zonafstandbis} = false",    //Pas zekerheid polsen als deelnemer akkoord is met visualisatie
+                    "name": "Certainty_variation_sundistance_bis",
+                    "visibleIf": "{Agree_variation_sundistance_bis} = true && {Guess_variation_sundistance_bis} = false",    
                     "title": "This question is formulated in app.component.ts.",
                     "description": "(Left = very uncertain, right = very certain)",
                     "inputType": "range",
@@ -2509,12 +2117,12 @@ export const json = {
         },
         
         {
-            "name": "Concept_cartoon_apparentSun2",
-            "visibleIf": "{juiste_rangschikking_groottes} = true",
+            "name": "Concept_cartoon_apparentSun2",                                   //SECOND ITERATION OF THE SUN CONCEPT CARTOON, SHOWING THE STUDENTS' PERSONAL SCALE MODEL OF THE EARTH-SUN SYSTEM
+            "visibleIf": "{correct_ranking_sizes} = true",
             "elements": [
                 {
                 "type": "expression",
-                "name": "uitleg_conceptcartoon_Sun2",
+                "name": "explanation_conceptcartoon_Sun2",
                 "title": "Above, we continue to display the scale model of the Earth-Sun system, based on the relative distances and sizes you just specified. Let's revisit the earlier explanations provided by the students regarding the apparent size of the Sun. Review these explanations once more, keeping your scale model of the Earth and the Sun in mind (zoom in if necessary)."
                 },
                 {
@@ -2562,7 +2170,7 @@ export const json = {
             "description": "Deel 3/4",
         },
         {
-            "name": "Evaluation_apparentsun2",
+            "name": "Evaluation_apparentsun2",                                                //QUANTIFY THE SELECTED OPTIONS FROM THE SECOND SUN CONCEPT CARTOON: EFFECT SIZE ESTIMATION WITH SUPPORTING VISUALS
             "elements": [
                 {
                     "type": "html",
@@ -2604,12 +2212,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_equator_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_equator_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -2676,12 +2284,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_hemisphere_evaluation} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_hemisphere_evaluation} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -2713,7 +2321,7 @@ export const json = {
                     "type": "html",
                     "name": "second_image_elliptic_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation2} contains 'elliptic'",
-                    "html": "<img src='assets/apparentsun_elliptic.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_elliptic.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -2748,12 +2356,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_elliptic_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_elliptic_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -2820,12 +2428,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_refraction_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_refraction_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -2894,12 +2502,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_other_evaluation_apparentsun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Second_image_other_evaluation_apparentsun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -2931,11 +2539,11 @@ export const json = {
         },
 
         {
-            "name": "Concept_cartoon_apparentMoon3",
+            "name": "Concept_cartoon_apparentMoon3",                                                      //THIRD ITERATION OF THE MOON CONCEPT CARTOON, SHOWING THE SCIENTIFICALLY ACCURATE SCALE MODEL OF THE EARTH-MOON SYSTEM
             "elements": [
                 {
                 "type": "expression",
-                "name": "uitleg_conceptcartoon3",
+                "name": "explanation_conceptcartoon3",
                 "title": "Above, we now present the Earth-Moon system using the CORRECT SCALE PROPORTIONS (the Earth is on the right; the Moon is on the left, shown at its maximum and minimum distances over the course of a month). Let's revisit the students' explanations regarding the apparent size of the Moon one last time. Review these explanations while keeping this correct scale model of the Earth and Moon in mind (zoom in if necessary)."
                 },
                 {
@@ -2988,7 +2596,7 @@ export const json = {
             "name": "Evaluation_apparentmoon3",
             "elements": [
                 {
-                    "type": "html",
+                    "type": "html",                                                                                           //QUANTIFY THE SELECTED OPTIONS FROM THE THIRD MOON CONCEPT CARTOON: EFFECT SIZE ESTIMATION WITH SUPPORTING VISUALS
                     "name": "third_image_equator",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'equator'",
                     "html": "<img src='assets/moon_equator.png' style='max-width:100%;' />"
@@ -3063,7 +2671,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_horizon",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'horizon'",
-                    "html": "<img src='assets/maan_horizon.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_horizon.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -3135,7 +2743,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_elliptic",
                     "visibleIf": "{checkbox_apparent_moonsize_variation3} contains 'elliptic'",
-                    "html": "<img src='assets/maan_eccentric.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/moon_eccentric.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -3350,16 +2958,15 @@ export const json = {
                 }, 
             ],
             "description": "Deel 4/4",
-            //"title": "Verklarin(en) Maan met correcte schaalmodel",
 
         },
 
         {
-            "name": "Concept_cartoon_apparentSun3",
+            "name": "Concept_cartoon_apparentSun3",                                                             //THIRD ITERATION OF THE SUN CONCEPT CARTOON, SHOWING THE SCIENTIFICALLY CORRECT SCALE MODEL OF THE SUN-EARTH SYSTEM
             "elements": [
                 {
                 "type": "expression",
-                "name": "uitleg_conceptcartoon_Sun3",
+                "name": "explanation_conceptcartoon_Sun3",
                 "title": "Above, we now present the Earth-Sun system using the CORRECT SCALE PROPORTIONS (the Sun is on the right; the Earth is on the left, shown at its maximum and minimum distances throughout the year). As noted in the text box above, the Earth should actually be drawn even smaller. Let's revisit the students' explanations regarding the apparent size of the Sun one last time. Review these explanations while keeping this correct scale model of the Earth and Sun in mind (zoom in if necessary)."
                 },
                 {
@@ -3412,7 +3019,7 @@ export const json = {
             "name": "Evaluation_apparentsun3",
             "elements": [
                 {
-                    "type": "html",
+                    "type": "html",                                                                                //QUANTIFY THE SELECTED OPTIONS FROM THE THIRD SUN CONCEPT CARTOON: EFFECT SIZE ESTIMATION WITH SUPPORTING VISUALS
                     "name": "third_image_equatorsun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'equator'",
                     "html": "<img src='assets/sun_overtime.png' style='max-width:100%;' />"
@@ -3451,12 +3058,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_equator_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_equator_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -3523,12 +3130,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_hemisphere_evaluation} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_hemisphere_evaluation} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -3560,7 +3167,7 @@ export const json = {
                     "type": "html",
                     "name": "third_image_elliptic_sun",
                     "visibleIf": "{checkbox_apparent_sunsize_variation3} contains 'elliptic'",
-                    "html": "<img src='assets/apparentsun_elliptic.png' style='max-width:100%;' />"
+                    "html": "<img src='assets/sun_elliptic.png' style='max-width:100%;' />"
                 },
                 {
                      "type": "rating",
@@ -3595,12 +3202,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_elliptic_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_elliptic_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -3667,12 +3274,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_refraction_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_refraction_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",
@@ -3741,12 +3348,12 @@ export const json = {
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_other_evaluation_sun} = '1'",
-                    "html": "<img id = 'suns_factor12' src='assets/suns_factor12.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor12' src='assets/suns_factor1,2.png' style='max-width:100%;' />"
                 },   
                 {
                     "type": "html",
                     "visibleIf": "{Third_image_other_evaluation_sun} = '2'",
-                    "html": "<img id = 'suns_factor15' src='assets/suns_factor15.png' style='max-width:100%;' />"
+                    "html": "<img id = 'suns_factor15' src='assets/suns_factor1,5.png' style='max-width:100%;' />"
                 }, 
                 {
                     "type": "html",

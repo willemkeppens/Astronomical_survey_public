@@ -75,64 +75,6 @@
   position:absolute;
 }
 
-
-  
-  // LIJNEN
-
-  .containerlijn {
-    margin-top: 50px;
-    background-color: #F3F3F3;
-    border: black solid 1px;
-    display: flex;
-    position: relative;
-    justify-content: center;
-    align-items: center;
-    height: 200px;
-  }
-  
-  .linelijn {
-    position: absolute;
-    top: calc(50% - 2.5px);
-    left: 5px;
-    right: 5px;
-    bottom: 0;
-    height: 5px;
-    background-color: black;
-    width: calc(100% - 10px);
-  }
-  
-  .end-right {
-    position: absolute;
-    top: calc(50% - 35px);
-    right: 5px;
-    bottom: 0;
-    height: 70px;
-    background-color: black;
-    width: 1.5px;
-    z-index: 1;
-  }
-  
-  .end-left{
-    position: absolute;
-    top: calc(50% - 35px);
-    left: 5px;
-    bottom: 0;
-    height: 70px;
-    background-color: black;
-    width: 1.5px;
-    z-index: 1;
-  }
-  
-  .indicatorlijn {
-    position: absolute;
-    top: calc(50% - 25px);
-    right: calc(50% - 25px);
-    bottom: 0;
-    height: 50px;
-    background-color: red;
-    width: 1px;
-    z-index: 1;
-  }
   
   body {
   margin: 0;
