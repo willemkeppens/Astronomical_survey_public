@@ -259,7 +259,7 @@ If you use or adapt this survey, please cite:
 Keppens, W. (2026).
 Interactive Survey on Apparent Moon and Sun Size Variations.
 GitHub repository.
-https://github.com/willemkeppens/[repository]
+https://github.com/willemkeppens/survey_astronomical_CU
 ```
 
 If this instrument is used in a publication, please also cite the original study administering this survey: [to be added]
