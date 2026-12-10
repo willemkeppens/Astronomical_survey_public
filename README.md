@@ -76,6 +76,23 @@ Together, these files determine how participants interact with the customized sc
 
 ---
 
+### Data Processing
+
+#### `Survey_data_processing.ipynb`
+
+Jupyter notebook (Python) used to perform the initial processing and formatting of survey data exported from MongoDB.
+
+Typical tasks include:
+
+- loading raw survey response data;
+- cleaning and formatting variables;
+- generating derived variables;
+- preparing data for subsequent analysis and visualization.
+
+Researchers wishing to reproduce or adapt the data processing pipeline are adviced to begin with this notebook.
+
+---
+
 ## System Architecture
 
 The application consists of four main layers:
@@ -98,6 +115,15 @@ Survey Logic
      |
      V
 MongoDB Database
+     |
+     V
+Data export
+     |
+     V
+Survey_data_processing.ipynb
+     |
+     V
+Anlysis Dataset
 ```
 
 ---
