@@ -12,7 +12,7 @@ app.listen(3000, () => {
 });
 
 mongoose.connect(
-  `mongodb+srv://willemkeppens:Gp7hBbyMNr7C7J0p@survey.79xm7o7.mongodb.net/`
+  `mongodb+srv://[enter connection string here]/`
 );
 
 const answerModel = new mongoose.Schema({any: {}}, {strict: false});
