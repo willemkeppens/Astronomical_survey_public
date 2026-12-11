@@ -154,8 +154,8 @@ You will need:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/willemkeppens/Astronomical_survey_public.git
+cd Astronomical_survey_public
 ```
 
 ### 2. Install Dependencies
